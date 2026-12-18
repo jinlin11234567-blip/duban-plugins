@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-gruvbox-material-light-medium",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Gruvbox Material Light, Medium",
+  "author": "Mayush Kumar sainnhe",
+  "description": "由 base16 配色方案「Gruvbox Material Light, Medium」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#fbf1c7",
+      "ink": "#282828",
+      "ink-soft": "#665c54",
+      "ink-faint": "#898471",
+      "line": "#cebd9d",
+      "surface": "#f2e5bc",
+      "surface-2": "#d5c4a1",
+      "accent": "#45707a",
+      "accent-soft": "#dedcbb",
+      "sel": "#d7d7b8",
+      "hl": "#e2c485",
+      "ok": "#6c782e",
+      "bad": "#c14a4a",
+      "on-accent": "#fbf1c7"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-aztec",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Aztec",
+  "author": "TheNeverMan (github.com/TheNeverMan)",
+  "description": "由 base16 配色方案「Aztec」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#101600",
+      "ink": "#ffeba0",
+      "ink-soft": "#ffd129",
+      "ink-faint": "#706b40",
+      "line": "#272804",
+      "surface": "#1a1e01",
+      "surface-2": "#242604",
+      "accent": "#ee8800",
+      "accent-soft": "#3c2d00",
+      "sel": "#25252d",
+      "hl": "#534800",
+      "ok": "#63d932",
+      "bad": "#ee2e00",
+      "on-accent": "#101600"
+    }
+  }
+}

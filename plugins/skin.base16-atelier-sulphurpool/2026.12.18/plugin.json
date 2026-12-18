@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-atelier-sulphurpool",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Atelier Sulphurpool",
+  "author": "Bram de Haan",
+  "description": "由 base16 配色方案「Atelier Sulphurpool」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#202746",
+      "ink": "#f5f7ff",
+      "ink-soft": "#979db4",
+      "ink-faint": "#71768c",
+      "line": "#626a8b",
+      "surface": "#293256",
+      "surface-2": "#5e6687",
+      "accent": "#3d8fd1",
+      "accent-soft": "#263c62",
+      "sel": "#28446d",
+      "hl": "#50453f",
+      "ok": "#ac9739",
+      "bad": "#c94922",
+      "on-accent": "#000000"
+    }
+  }
+}

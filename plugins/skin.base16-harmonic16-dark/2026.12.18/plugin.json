@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-harmonic16-dark",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Harmonic16 Dark",
+  "author": "Jannik Siebert",
+  "description": "由 base16 配色方案「Harmonic16 Dark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#0b1c2c",
+      "ink": "#f7f9fb",
+      "ink-soft": "#aabcce",
+      "ink-faint": "#627e99",
+      "line": "#4a6683",
+      "surface": "#223b54",
+      "surface-2": "#405c79",
+      "accent": "#8b56bf",
+      "accent-soft": "#252849",
+      "sel": "#2f2c55",
+      "hl": "#314d39",
+      "ok": "#56bf8b",
+      "bad": "#bf8b56",
+      "on-accent": "#f7f9fb"
+    }
+  }
+}

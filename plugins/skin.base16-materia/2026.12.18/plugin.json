@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-materia",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Materia",
+  "author": "Defman21",
+  "description": "由 base16 配色方案「Materia」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#263238",
+      "ink": "#ffffff",
+      "ink-soft": "#c9ccd3",
+      "ink-faint": "#788084",
+      "line": "#48565e",
+      "surface": "#2c393f",
+      "surface-2": "#37474f",
+      "accent": "#89ddff",
+      "accent-soft": "#3a5460",
+      "sel": "#426270",
+      "hl": "#676027",
+      "ok": "#8bd649",
+      "bad": "#ec5f67",
+      "on-accent": "#263238"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-lime",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "lime",
+  "author": "limelier",
+  "description": "由 base16 配色方案「lime」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1a1a2f",
+      "ink": "#fff8e1",
+      "ink-soft": "#fff2d1",
+      "ink-faint": "#716e73",
+      "line": "#2c2c3f",
+      "surface": "#202030",
+      "surface-2": "#2a2a3f",
+      "accent": "#2b926f",
+      "accent-soft": "#1d323c",
+      "sel": "#1f3c41",
+      "hl": "#5f513d",
+      "ok": "#8cd97c",
+      "bad": "#ff662a",
+      "on-accent": "#000000"
+    }
+  }
+}

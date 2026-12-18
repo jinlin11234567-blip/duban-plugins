@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-madrid",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Madrid",
+  "author": "xscriptor",
+  "description": "由 base16 配色方案「Madrid」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#fafafa",
+      "ink": "#121212",
+      "ink-soft": "#686868",
+      "ink-faint": "#4d4d4d",
+      "line": "#b3b3b3",
+      "surface": "#eaeaea",
+      "surface-2": "#dfdfdf",
+      "accent": "#007a9e",
+      "accent-soft": "#d2e6eb",
+      "sel": "#c8e0e8",
+      "hl": "#d3c6a5",
+      "ok": "#007a28",
+      "bad": "#990026",
+      "on-accent": "#fafafa"
+    }
+  }
+}

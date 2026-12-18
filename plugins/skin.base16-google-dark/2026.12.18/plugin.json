@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-google-dark",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Google Dark",
+  "author": "Seth Wright",
+  "description": "由 base16 配色方案「Google Dark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1d1f21",
+      "ink": "#ffffff",
+      "ink-soft": "#b4b7b4",
+      "ink-faint": "#969896",
+      "line": "#54575b",
+      "surface": "#282a2e",
+      "surface-2": "#373b41",
+      "accent": "#3971ed",
+      "accent-soft": "#232f4a",
+      "sel": "#25365a",
+      "hl": "#604821",
+      "ok": "#198844",
+      "bad": "#cc342b",
+      "on-accent": "#000000"
+    }
+  }
+}

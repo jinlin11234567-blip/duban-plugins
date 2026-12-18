@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-silk-dark",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Silk Dark",
+  "author": "Gabriel Fontes",
+  "description": "由 base16 配色方案「Silk Dark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#0e3c46",
+      "ink": "#d2faff",
+      "ink-soft": "#9dc8cd",
+      "ink-faint": "#608c94",
+      "line": "#385a5d",
+      "surface": "#1d494e",
+      "surface-2": "#2a5054",
+      "accent": "#46bddd",
+      "accent-soft": "#195664",
+      "sel": "#1e6070",
+      "hl": "#556e57",
+      "ok": "#73d8ad",
+      "bad": "#fb6953",
+      "on-accent": "#0e3c46"
+    }
+  }
+}

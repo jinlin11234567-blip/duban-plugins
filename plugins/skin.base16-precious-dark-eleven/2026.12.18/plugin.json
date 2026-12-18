@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-precious-dark-eleven",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Precious Dark Eleven",
+  "author": "4lex4",
+  "description": "由 base16 配色方案「Precious Dark Eleven」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1c1e20",
+      "ink": "#b8b7b6",
+      "ink-soft": "#a8a8a7",
+      "ink-faint": "#858585",
+      "line": "#4e5051",
+      "surface": "#292b2d",
+      "surface-2": "#37393a",
+      "accent": "#68b0ee",
+      "accent-soft": "#2b3b49",
+      "sel": "#31475a",
+      "hl": "#4f452a",
+      "ok": "#95b658",
+      "bad": "#ff8782",
+      "on-accent": "#1c1e20"
+    }
+  }
+}

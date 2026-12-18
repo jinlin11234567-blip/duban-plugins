@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-catppuccin-mocha",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Catppuccin Mocha",
+  "author": "（方案没写作者）",
+  "description": "由 base16 配色方案「Catppuccin Mocha」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1e1e2e",
+      "ink": "#f5e0dc",
+      "ink-soft": "#cdd6f4",
+      "ink-faint": "#746c74",
+      "line": "#37384b",
+      "surface": "#181825",
+      "surface-2": "#313244",
+      "accent": "#89b4fa",
+      "accent-soft": "#333c57",
+      "sel": "#3c4867",
+      "hl": "#605955",
+      "ok": "#a6e3a1",
+      "bad": "#f38ba8",
+      "on-accent": "#1e1e2e"
+    }
+  }
+}

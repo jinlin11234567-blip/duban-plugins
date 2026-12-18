@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-chinoiserie-morandi",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Chinoiserie Morandi",
+  "author": "Di Wang",
+  "description": "由 base16 配色方案「Chinoiserie Morandi」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1d1d1d",
+      "ink": "#fffef9",
+      "ink-soft": "#bdaead",
+      "ink-faint": "#918072",
+      "line": "#524d49",
+      "surface": "#282828",
+      "surface-2": "#373737",
+      "accent": "#839ec9",
+      "accent-soft": "#31373f",
+      "sel": "#3a414d",
+      "hl": "#594d3c",
+      "ok": "#8ca07b",
+      "bad": "#c06061",
+      "on-accent": "#1d1d1d"
+    }
+  }
+}

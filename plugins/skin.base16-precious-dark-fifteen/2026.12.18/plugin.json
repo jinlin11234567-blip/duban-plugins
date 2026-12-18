@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-precious-dark-fifteen",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Precious Dark Fifteen",
+  "author": "4lex4",
+  "description": "由 base16 配色方案「Precious Dark Fifteen」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#23262b",
+      "ink": "#bab9b6",
+      "ink-soft": "#abaaa8",
+      "ink-faint": "#898989",
+      "line": "#555659",
+      "surface": "#303337",
+      "surface-2": "#3e4044",
+      "accent": "#66b0ef",
+      "accent-soft": "#304252",
+      "sel": "#354b5f",
+      "hl": "#4f4632",
+      "ok": "#95b659",
+      "bad": "#ff8782",
+      "on-accent": "#23262b"
+    }
+  }
+}

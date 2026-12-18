@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-praha",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Praha",
+  "author": "xscriptor",
+  "description": "由 base16 配色方案「Praha」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1a1a1a",
+      "ink": "#ffffff",
+      "ink-soft": "#989898",
+      "ink-faint": "#6272a4",
+      "line": "#434756",
+      "surface": "#2a2a2a",
+      "surface-2": "#353535",
+      "accent": "#bd93f9",
+      "accent-soft": "#3b3247",
+      "sel": "#483c58",
+      "hl": "#5f5743",
+      "ok": "#b8e6a0",
+      "bad": "#ff5555",
+      "on-accent": "#1a1a1a"
+    }
+  }
+}

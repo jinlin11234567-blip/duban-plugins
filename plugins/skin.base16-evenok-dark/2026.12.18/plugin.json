@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-evenok-dark",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Evenok Dark",
+  "author": "Mekeor Melire",
+  "description": "由 base16 配色方案「Evenok Dark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#000000",
+      "ink": "#ffffff",
+      "ink-soft": "#b0b0b0",
+      "ink-faint": "#616161",
+      "line": "#3a3a3a",
+      "surface": "#202020",
+      "surface-2": "#303030",
+      "accent": "#00aff2",
+      "accent-soft": "#002330",
+      "sel": "#003144",
+      "hl": "#373100",
+      "ok": "#54bc5c",
+      "bad": "#f5708a",
+      "on-accent": "#000000"
+    }
+  }
+}

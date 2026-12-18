@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-twilight",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Twilight",
+  "author": "David Hart",
+  "description": "由 base16 配色方案「Twilight」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1e1e1e",
+      "ink": "#ffffff",
+      "ink-soft": "#a7a7a7",
+      "ink-faint": "#6f6f6f",
+      "line": "#4e5055",
+      "surface": "#323537",
+      "surface-2": "#464b50",
+      "accent": "#7587a6",
+      "accent-soft": "#2f3339",
+      "sel": "#363b44",
+      "hl": "#605c43",
+      "ok": "#8f9d6a",
+      "bad": "#cf6a4c",
+      "on-accent": "#000000"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-shades-of-purple",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Shades of Purple",
+  "author": "Iolar Demartini Junior based on Shades of Purple Theme",
+  "description": "由 base16 配色方案「Shades of Purple」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1e1e3f",
+      "ink": "#ffffff",
+      "ink-soft": "#c7c7c7",
+      "ink-faint": "#808080",
+      "line": "#cfb826",
+      "surface": "#328231",
+      "surface-2": "#7d6e23",
+      "accent": "#ff2c70",
+      "accent-soft": "#4b2149",
+      "sel": "#332875",
+      "hl": "#625a2c",
+      "ok": "#3ad900",
+      "bad": "#d90429",
+      "on-accent": "#000000"
+    }
+  }
+}

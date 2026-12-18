@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-tomorrow",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Tomorrow",
+  "author": "Chris Kempson",
+  "description": "由 base16 配色方案「Tomorrow」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#ffffff",
+      "ink": "#1d1f21",
+      "ink-soft": "#373b41",
+      "ink-faint": "#8e8f90",
+      "line": "#c0c3c1",
+      "surface": "#e0e0e0",
+      "surface-2": "#c5c8c6",
+      "accent": "#4271ae",
+      "accent-soft": "#e1e8f2",
+      "sel": "#d9e3ef",
+      "hl": "#f8e6a6",
+      "ok": "#718c00",
+      "bad": "#c82829",
+      "on-accent": "#ffffff"
+    }
+  }
+}

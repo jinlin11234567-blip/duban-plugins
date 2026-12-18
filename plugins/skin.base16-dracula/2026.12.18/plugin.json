@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-dracula",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Dracula",
+  "author": "clach04",
+  "description": "由 base16 配色方案「Dracula」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#282a36",
+      "ink": "#ffffff",
+      "ink-soft": "#9ea8c7",
+      "ink-faint": "#7a7b82",
+      "line": "#4d5470",
+      "surface": "#21222c",
+      "surface-2": "#44475a",
+      "accent": "#bd93f9",
+      "accent-soft": "#463f5d",
+      "sel": "#52476d",
+      "hl": "#646850",
+      "ok": "#50fa7b",
+      "bad": "#ff5555",
+      "on-accent": "#282a36"
+    }
+  }
+}

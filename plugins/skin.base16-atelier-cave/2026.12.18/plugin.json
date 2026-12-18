@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-atelier-cave",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Atelier Cave",
+  "author": "Bram de Haan",
+  "description": "由 base16 配色方案「Atelier Cave」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#19171c",
+      "ink": "#efecf4",
+      "ink-soft": "#8b8792",
+      "ink-faint": "#6a686e",
+      "line": "#5c5664",
+      "surface": "#26232a",
+      "surface-2": "#585260",
+      "accent": "#576ddb",
+      "accent-soft": "#252842",
+      "sel": "#2a2f51",
+      "hl": "#423125",
+      "ok": "#2a9292",
+      "bad": "#be4678",
+      "on-accent": "#000000"
+    }
+  }
+}

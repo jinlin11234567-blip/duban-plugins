@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-penumbra-dark",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Penumbra Dark",
+  "author": "Neal McKee",
+  "description": "由 base16 配色方案「Penumbra Dark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#2c2e31",
+      "ink": "#efe8dd",
+      "ink-soft": "#b4b1ad",
+      "ink-faint": "#7e7c79",
+      "line": "#4f5154",
+      "surface": "#383a3d",
+      "surface-2": "#484a4d",
+      "accent": "#b3763e",
+      "accent-soft": "#473c34",
+      "sel": "#204556",
+      "hl": "#4b4a2b",
+      "ok": "#4f9158",
+      "bad": "#ba616a",
+      "on-accent": "#000000"
+    }
+  }
+}

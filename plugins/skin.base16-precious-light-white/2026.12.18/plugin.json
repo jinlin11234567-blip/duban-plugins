@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-precious-light-white",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Precious Light White",
+  "author": "4lex4",
+  "description": "由 base16 配色方案「Precious Light White」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#ffffff",
+      "ink": "#555555",
+      "ink-soft": "#636363",
+      "ink-faint": "#848484",
+      "line": "#c1c1c1",
+      "surface": "#ededed",
+      "surface-2": "#dbdbdb",
+      "accent": "#186daa",
+      "accent-soft": "#dae8f1",
+      "sel": "#d1e2ee",
+      "hl": "#d7ccaa",
+      "ok": "#557301",
+      "bad": "#af4947",
+      "on-accent": "#ffffff"
+    }
+  }
+}

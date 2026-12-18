@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-isotope",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Isotope",
+  "author": "Jan T. Sott",
+  "description": "由 base16 配色方案「Isotope」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#000000",
+      "ink": "#ffffff",
+      "ink-soft": "#c0c0c0",
+      "ink-faint": "#808080",
+      "line": "#6a6a6a",
+      "surface": "#404040",
+      "surface-2": "#606060",
+      "accent": "#0066ff",
+      "accent-soft": "#001433",
+      "sel": "#001d47",
+      "hl": "#4d002e",
+      "ok": "#33ff00",
+      "bad": "#ff0000",
+      "on-accent": "#ffffff"
+    }
+  }
+}

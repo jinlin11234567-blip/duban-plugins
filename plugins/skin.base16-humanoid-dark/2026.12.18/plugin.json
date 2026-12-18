@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-humanoid-dark",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Humanoid dark",
+  "author": "Thomas (tasmo) Friese",
+  "description": "由 base16 配色方案「Humanoid dark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#232629",
+      "ink": "#fcfcfc",
+      "ink-soft": "#c0c0bd",
+      "ink-faint": "#757779",
+      "line": "#4f5457",
+      "surface": "#333b3d",
+      "surface-2": "#484e54",
+      "accent": "#00a6fb",
+      "accent-soft": "#1c4053",
+      "sel": "#194a64",
+      "hl": "#655128",
+      "ok": "#02d849",
+      "bad": "#f11235",
+      "on-accent": "#232629"
+    }
+  }
+}

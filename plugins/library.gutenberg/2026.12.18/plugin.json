@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "id": "library.gutenberg",
+  "type": "library",
+  "version": "2026.12.18",
+  "name": "古腾堡计划",
+  "author": "读伴插件机器人",
+  "description": "七万多本公版书，英文为主，也有法文、德文和一些中文古籍。都是版权已过期的经典作品。",
+  "homepage": "https://www.gutenberg.org/",
+  "license": "CC0-1.0",
+  "library": {
+    "url": "https://www.gutenberg.org/ebooks.opds/",
+    "domains": [
+      "*.gutenberg.org"
+    ],
+    "lang": [
+      "en",
+      "fr",
+      "de",
+      "zh"
+    ]
+  }
+}

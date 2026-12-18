@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-paris",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Paris",
+  "author": "xscriptor",
+  "description": "由 base16 配色方案「Paris」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1a0a30",
+      "ink": "#f9f4ff",
+      "ink-soft": "#9489a2",
+      "ink-faint": "#c4bdff",
+      "line": "#605380",
+      "surface": "#291a3e",
+      "surface-2": "#352649",
+      "accent": "#a3f3ff",
+      "accent-soft": "#353959",
+      "sel": "#404b6a",
+      "hl": "#5e4c40",
+      "ok": "#7bd88f",
+      "bad": "#fc618d",
+      "on-accent": "#1a0a30"
+    }
+  }
+}

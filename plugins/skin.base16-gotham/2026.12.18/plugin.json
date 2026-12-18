@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-gotham",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Gotham",
+  "author": "Andrea Leopardi (arranged by Brett Jones)",
+  "description": "由 base16 配色方案「Gotham」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#0c1014",
+      "ink": "#d3ebe9",
+      "ink-soft": "#599cab",
+      "ink-faint": "#5c6869",
+      "line": "#092636",
+      "surface": "#11151c",
+      "surface-2": "#091f2e",
+      "accent": "#888ca6",
+      "accent-soft": "#252931",
+      "sel": "#10232b",
+      "hl": "#504122",
+      "ok": "#33859e",
+      "bad": "#c23127",
+      "on-accent": "#0c1014"
+    }
+  }
+}

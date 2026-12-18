@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-vesper",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Vesper",
+  "author": "FormalSnake",
+  "description": "由 base16 配色方案「Vesper」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#101010",
+      "ink": "#d5d5d5",
+      "ink-soft": "#999999",
+      "ink-faint": "#676767",
+      "line": "#272727",
+      "surface": "#232323",
+      "surface-2": "#222222",
+      "accent": "#8eaaaa",
+      "accent-soft": "#292f2f",
+      "sel": "#333b3b",
+      "hl": "#584739",
+      "ok": "#5f8787",
+      "bad": "#de6e6e",
+      "on-accent": "#101010"
+    }
+  }
+}

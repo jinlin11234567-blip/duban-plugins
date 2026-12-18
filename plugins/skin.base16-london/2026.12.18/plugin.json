@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-london",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "London",
+  "author": "xscriptor",
+  "description": "由 base16 配色方案「London」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#ffffff",
+      "ink": "#242424",
+      "ink-soft": "#333333",
+      "ink-faint": "#333333",
+      "line": "#b1b1b1",
+      "surface": "#f1f1f1",
+      "surface-2": "#e7e7e7",
+      "accent": "#666666",
+      "accent-soft": "#e7e7e7",
+      "sel": "#e0e0e0",
+      "hl": "#c4c4c4",
+      "ok": "#444444",
+      "bad": "#333333",
+      "on-accent": "#ffffff"
+    }
+  }
+}

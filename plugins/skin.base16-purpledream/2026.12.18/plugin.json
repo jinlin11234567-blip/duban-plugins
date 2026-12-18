@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-purpledream",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Purpledream",
+  "author": "malet",
+  "description": "由 base16 配色方案「Purpledream」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#100510",
+      "ink": "#fff0ff",
+      "ink-soft": "#bbb0bb",
+      "ink-faint": "#6b5e6b",
+      "line": "#4a3a4a",
+      "surface": "#302030",
+      "surface-2": "#403040",
+      "accent": "#00a0f0",
+      "accent-soft": "#0d243d",
+      "sel": "#0c304f",
+      "hl": "#53043b",
+      "ok": "#14cc64",
+      "bad": "#ff1d0d",
+      "on-accent": "#100510"
+    }
+  }
+}

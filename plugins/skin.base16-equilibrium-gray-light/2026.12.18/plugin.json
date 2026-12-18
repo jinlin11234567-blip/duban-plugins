@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-equilibrium-gray-light",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Equilibrium Gray Light",
+  "author": "Carlo Abelli",
+  "description": "由 base16 配色方案「Equilibrium Gray Light」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#f1f1f1",
+      "ink": "#1b1b1b",
+      "ink-soft": "#5e5e5e",
+      "ink-faint": "#777777",
+      "line": "#b8b8b8",
+      "surface": "#e2e2e2",
+      "surface-2": "#d4d4d4",
+      "accent": "#0073b5",
+      "accent-soft": "#cadde7",
+      "sel": "#c1d8e5",
+      "hl": "#d4c49d",
+      "ok": "#637200",
+      "bad": "#d02023",
+      "on-accent": "#ffffff"
+    }
+  }
+}

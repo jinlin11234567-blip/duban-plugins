@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-gruvbox-dark-pale",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Gruvbox dark, pale",
+  "author": "Dawid Kurek (dawikur@gmail.com), morhetz",
+  "description": "由 base16 配色方案「Gruvbox dark, pale」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#262626",
+      "ink": "#ebdbb2",
+      "ink-soft": "#949494",
+      "ink-faint": "#8a8a8a",
+      "line": "#606060",
+      "surface": "#3a3a3a",
+      "surface-2": "#4e4e4e",
+      "accent": "#83adad",
+      "accent-soft": "#394141",
+      "sel": "#404c4c",
+      "hl": "#674f1b",
+      "ok": "#afaf00",
+      "bad": "#d75f5f",
+      "on-accent": "#262626"
+    }
+  }
+}

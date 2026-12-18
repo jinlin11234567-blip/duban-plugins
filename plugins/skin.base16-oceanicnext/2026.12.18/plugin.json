@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-oceanicnext",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "OceanicNext",
+  "author": "（方案没写作者）",
+  "description": "由 base16 配色方案「OceanicNext」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1b2b34",
+      "ink": "#d8dee9",
+      "ink-soft": "#a7adba",
+      "ink-faint": "#6e7a84",
+      "line": "#56626d",
+      "surface": "#343d46",
+      "surface-2": "#4f5b66",
+      "accent": "#6699cc",
+      "accent-soft": "#2a4152",
+      "sel": "#304a5f",
+      "hl": "#5e5a42",
+      "ok": "#99c794",
+      "bad": "#ec5f67",
+      "on-accent": "#1b2b34"
+    }
+  }
+}

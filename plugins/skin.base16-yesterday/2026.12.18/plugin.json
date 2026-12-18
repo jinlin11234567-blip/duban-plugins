@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-yesterday",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Yesterday",
+  "author": "FroZnShiva",
+  "description": "由 base16 配色方案「Yesterday」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1d1f21",
+      "ink": "#ffffff",
+      "ink-soft": "#8e908c",
+      "ink-faint": "#969896",
+      "line": "#636462",
+      "surface": "#282a2e",
+      "surface-2": "#4d4d4c",
+      "accent": "#4271ae",
+      "accent-soft": "#242f3d",
+      "sel": "#273648",
+      "hl": "#5b4d17",
+      "ok": "#718c00",
+      "bad": "#cb3334",
+      "on-accent": "#ffffff"
+    }
+  }
+}

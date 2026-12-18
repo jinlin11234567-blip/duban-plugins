@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-espresso",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Espresso",
+  "author": "Unknown. Maintained by Alex Mirrington",
+  "description": "由 base16 配色方案「Espresso」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#2d2d2d",
+      "ink": "#ffffff",
+      "ink-soft": "#b4b7b4",
+      "ink-faint": "#7d7d7d",
+      "line": "#5c5c5c",
+      "surface": "#393939",
+      "surface-2": "#515151",
+      "accent": "#6c99bb",
+      "accent-soft": "#3a4349",
+      "sel": "#3f4b55",
+      "hl": "#6c5b40",
+      "ok": "#a5c261",
+      "bad": "#d25252",
+      "on-accent": "#000000"
+    }
+  }
+}

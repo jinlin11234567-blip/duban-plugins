@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-terracotta",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Terracotta",
+  "author": "Alexander Rossell Hayes",
+  "description": "由 base16 配色方案「Terracotta」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#efeae8",
+      "ink": "#241c19",
+      "ink-soft": "#59453d",
+      "ink-faint": "#857f7c",
+      "line": "#cbbbb4",
+      "surface": "#dfd6d1",
+      "surface-2": "#d0c1bb",
+      "accent": "#625574",
+      "accent-soft": "#d8d2d5",
+      "sel": "#d3ccd1",
+      "hl": "#e3ccad",
+      "ok": "#7a894a",
+      "bad": "#a75045",
+      "on-accent": "#efeae8"
+    }
+  }
+}

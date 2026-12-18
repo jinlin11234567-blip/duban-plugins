@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-atelier-estuary",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Atelier Estuary",
+  "author": "Bram de Haan",
+  "description": "由 base16 配色方案「Atelier Estuary」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#22221b",
+      "ink": "#f4f3ec",
+      "ink-soft": "#929181",
+      "ink-faint": "#72716a",
+      "line": "#636252",
+      "surface": "#302f27",
+      "surface-2": "#5f5e4e",
+      "accent": "#36a166",
+      "accent-soft": "#263b2a",
+      "sel": "#284630",
+      "hl": "#494517",
+      "ok": "#7d9726",
+      "bad": "#ba6236",
+      "on-accent": "#22221b"
+    }
+  }
+}

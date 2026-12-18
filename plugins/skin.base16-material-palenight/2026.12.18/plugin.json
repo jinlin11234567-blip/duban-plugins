@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-material-palenight",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Material Palenight",
+  "author": "Nate Peterson",
+  "description": "由 base16 配色方案「Material Palenight」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#292d3e",
+      "ink": "#ffffff",
+      "ink-soft": "#8796b0",
+      "ink-faint": "#7a7d87",
+      "line": "#424863",
+      "surface": "#444267",
+      "surface-2": "#32374d",
+      "accent": "#82aaff",
+      "accent-soft": "#3b4665",
+      "sel": "#425074",
+      "hl": "#695c4c",
+      "ok": "#c3e88d",
+      "bad": "#f07178",
+      "on-accent": "#292d3e"
+    }
+  }
+}

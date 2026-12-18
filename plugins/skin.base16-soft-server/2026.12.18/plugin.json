@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-soft-server",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Soft Server",
+  "author": "FredHappyface",
+  "description": "由 base16 配色方案「Soft Server」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#211e2a",
+      "ink": "#ffffff",
+      "ink-soft": "#e4dee9",
+      "ink-faint": "#716f77",
+      "line": "#4d475f",
+      "surface": "#2c2737",
+      "surface-2": "#3f3951",
+      "accent": "#95a6f4",
+      "accent-soft": "#383952",
+      "sel": "#414463",
+      "hl": "#5e5841",
+      "ok": "#b1f2a7",
+      "bad": "#e965a5",
+      "on-accent": "#211e2a"
+    }
+  }
+}

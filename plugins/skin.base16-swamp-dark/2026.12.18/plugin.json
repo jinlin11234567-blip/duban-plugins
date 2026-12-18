@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-swamp-dark",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Swamp Dark",
+  "author": "Masroof Maindak",
+  "description": "由 base16 配色方案「Swamp Dark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#242015",
+      "ink": "#f1e9d0",
+      "ink-soft": "#b8a58c",
+      "ink-faint": "#767060",
+      "line": "#524437",
+      "surface": "#3a3124",
+      "surface-2": "#4d3f32",
+      "accent": "#c1666b",
+      "accent-soft": "#432e26",
+      "sel": "#50342d",
+      "hl": "#4c2429",
+      "ok": "#7a7653",
+      "bad": "#db930d",
+      "on-accent": "#000000"
+    }
+  }
+}

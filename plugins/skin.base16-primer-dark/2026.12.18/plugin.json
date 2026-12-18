@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-primer-dark",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Primer Dark",
+  "author": "Jimmy Lin",
+  "description": "由 base16 配色方案「Primer Dark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#010409",
+      "ink": "#f0f6fc",
+      "ink-soft": "#8b949e",
+      "ink-faint": "#5c6065",
+      "line": "#373e45",
+      "surface": "#21262d",
+      "surface-2": "#30363d",
+      "accent": "#58a6ff",
+      "accent-soft": "#12243a",
+      "sel": "#19314e",
+      "hl": "#403111",
+      "ok": "#3fb950",
+      "bad": "#ff7b72",
+      "on-accent": "#010409"
+    }
+  }
+}

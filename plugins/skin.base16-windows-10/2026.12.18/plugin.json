@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-windows-10",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Windows 10",
+  "author": "Fergus Collins",
+  "description": "由 base16 配色方案「Windows 10」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#0c0c0c",
+      "ink": "#f2f2f2",
+      "ink-soft": "#b9b9b9",
+      "ink-faint": "#767676",
+      "line": "#5e5e5e",
+      "surface": "#2f2f2f",
+      "surface-2": "#535353",
+      "accent": "#3b78ff",
+      "accent-soft": "#15223d",
+      "sel": "#192a50",
+      "hl": "#53513a",
+      "ok": "#16c60c",
+      "bad": "#e74856",
+      "on-accent": "#0c0c0c"
+    }
+  }
+}

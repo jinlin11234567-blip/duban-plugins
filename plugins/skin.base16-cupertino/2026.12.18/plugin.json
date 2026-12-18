@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-cupertino",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Cupertino",
+  "author": "Defman21",
+  "description": "由 base16 配色方案「Cupertino」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#ffffff",
+      "ink": "#404040",
+      "ink-soft": "#5e5e5e",
+      "ink-faint": "#808080",
+      "line": "#adadad",
+      "surface": "#c0c0c0",
+      "surface-2": "#c0c0c0",
+      "accent": "#0000ff",
+      "accent-soft": "#d6d6ff",
+      "sel": "#ccccff",
+      "hl": "#d3cbb4",
+      "ok": "#007400",
+      "bad": "#c41a15",
+      "on-accent": "#ffffff"
+    }
+  }
+}

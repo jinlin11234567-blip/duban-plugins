@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-arroz-con-dulce",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Arroz con Dulce",
+  "author": "Richard Martinez",
+  "description": "由 base16 配色方案「Arroz con Dulce」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#fff8e7",
+      "ink": "#21110b",
+      "ink-soft": "#765b45",
+      "ink-faint": "#94897d",
+      "line": "#e0c8a5",
+      "surface": "#f7ebd3",
+      "surface-2": "#ead6b8",
+      "accent": "#5940a0",
+      "accent-soft": "#e4dbdc",
+      "sel": "#ded3d9",
+      "hl": "#d4bf96",
+      "ok": "#a2380c",
+      "bad": "#a11d48",
+      "on-accent": "#fff8e7"
+    }
+  }
+}

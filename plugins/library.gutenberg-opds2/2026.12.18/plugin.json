@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "library.gutenberg-opds2",
+  "type": "library",
+  "version": "2026.12.18",
+  "name": "古腾堡计划（新版书目）",
+  "author": "读伴插件机器人",
+  "description": "古腾堡计划正在试用的新版书目（OPDS 2），按书架和分类浏览，书和上面的一样。",
+  "homepage": "https://www.gutenberg.org/",
+  "license": "CC0-1.0",
+  "library": {
+    "url": "https://opds-test.pglaf.org/opds/",
+    "domains": [
+      "*.gutenberg.org",
+      "*.pglaf.org"
+    ],
+    "lang": [
+      "en",
+      "fr",
+      "de",
+      "zh"
+    ]
+  }
+}

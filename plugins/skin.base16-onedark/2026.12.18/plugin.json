@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-onedark",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "OneDark",
+  "author": "Lalit Magant",
+  "description": "由 base16 配色方案「OneDark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#282c34",
+      "ink": "#c8ccd4",
+      "ink-soft": "#abb2bf",
+      "ink-faint": "#757981",
+      "line": "#454a56",
+      "surface": "#353b45",
+      "surface-2": "#3e4451",
+      "accent": "#61afef",
+      "accent-soft": "#334659",
+      "sel": "#385168",
+      "hl": "#5b5447",
+      "ok": "#98c379",
+      "bad": "#e06c75",
+      "on-accent": "#282c34"
+    }
+  }
+}

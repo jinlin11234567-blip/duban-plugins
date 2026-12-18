@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-zenbones",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Zenbones",
+  "author": "mcchrish",
+  "description": "由 base16 配色方案「Zenbones」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#191919",
+      "ink": "#bbbbbb",
+      "ink-soft": "#6099c0",
+      "ink-faint": "#b77e64",
+      "line": "#919268",
+      "surface": "#683b41",
+      "surface-2": "#434d39",
+      "accent": "#cf86c1",
+      "accent-soft": "#3d2f3b",
+      "sel": "#4c3848",
+      "hl": "#3b4631",
+      "ok": "#d68c67",
+      "bad": "#696667",
+      "on-accent": "#191919"
+    }
+  }
+}

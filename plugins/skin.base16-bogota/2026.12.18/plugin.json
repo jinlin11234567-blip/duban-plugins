@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-bogota",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Bogota",
+  "author": "xscriptor",
+  "description": "由 base16 配色方案「Bogota」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#200b0a",
+      "ink": "#f9f4ff",
+      "ink-soft": "#968a91",
+      "ink-faint": "#726467",
+      "line": "#413334",
+      "surface": "#2f1b1b",
+      "surface-2": "#3a2727",
+      "accent": "#47e6ff",
+      "accent-soft": "#28373b",
+      "sel": "#2b484f",
+      "hl": "#634f30",
+      "ok": "#7bd88f",
+      "bad": "#fc618d",
+      "on-accent": "#200b0a"
+    }
+  }
+}

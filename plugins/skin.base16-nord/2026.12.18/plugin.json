@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-nord",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Nord",
+  "author": "arcticicestudio",
+  "description": "由 base16 配色方案「Nord」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#2e3440",
+      "ink": "#eceff4",
+      "ink-soft": "#d8dee9",
+      "ink-faint": "#7e838c",
+      "line": "#464f62",
+      "surface": "#3b4252",
+      "surface-2": "#434c5e",
+      "accent": "#81a1c1",
+      "accent-soft": "#3f4a5a",
+      "sel": "#455364",
+      "hl": "#676157",
+      "ok": "#a3be8c",
+      "bad": "#bf616a",
+      "on-accent": "#2e3440"
+    }
+  }
+}

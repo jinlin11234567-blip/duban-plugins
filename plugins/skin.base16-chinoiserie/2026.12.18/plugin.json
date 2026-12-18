@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-chinoiserie",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Chinoiserie",
+  "author": "Di Wang",
+  "description": "由 base16 配色方案「Chinoiserie」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#ffffff",
+      "ink": "#131124",
+      "ink-soft": "#4a4035",
+      "ink-faint": "#80766e",
+      "line": "#bcb9b7",
+      "surface": "#e0e0e0",
+      "surface-2": "#d6d6d6",
+      "accent": "#815c94",
+      "accent-soft": "#ebe5ee",
+      "sel": "#e6deea",
+      "hl": "#f1deb0",
+      "ok": "#428675",
+      "bad": "#c04851",
+      "on-accent": "#ffffff"
+    }
+  }
+}

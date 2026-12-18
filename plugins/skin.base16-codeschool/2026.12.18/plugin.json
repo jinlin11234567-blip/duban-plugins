@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-codeschool",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Codeschool",
+  "author": "blockloop",
+  "description": "由 base16 配色方案「Codeschool」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#232c31",
+      "ink": "#b5d8f6",
+      "ink-soft": "#9ea7a6",
+      "ink-faint": "#667b8c",
+      "line": "#303a3d",
+      "surface": "#1c3657",
+      "surface-2": "#2a343a",
+      "accent": "#c59820",
+      "accent-soft": "#43422e",
+      "sel": "#2d3545",
+      "hl": "#49312b",
+      "ok": "#2a7e8c",
+      "bad": "#4d75aa",
+      "on-accent": "#232c31"
+    }
+  }
+}

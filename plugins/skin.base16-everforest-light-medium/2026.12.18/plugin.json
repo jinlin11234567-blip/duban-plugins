@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-everforest-light-medium",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Everforest Light (Medium)",
+  "author": "Márcio Sobel",
+  "description": "由 base16 配色方案「Everforest Light (Medium)」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#fdf6e3",
+      "ink": "#2d353b",
+      "ink-soft": "#5c6a72",
+      "ink-faint": "#898a85",
+      "line": "#cdceba",
+      "surface": "#f4f0d9",
+      "surface-2": "#e6e2cc",
+      "accent": "#398fbe",
+      "accent-soft": "#dee6dd",
+      "sel": "#d6e2dd",
+      "hl": "#f3d894",
+      "ok": "#839607",
+      "bad": "#f85552",
+      "on-accent": "#000000"
+    }
+  }
+}

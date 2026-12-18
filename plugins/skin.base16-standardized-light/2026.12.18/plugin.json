@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-standardized-light",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "standardized-light",
+  "author": "ali",
+  "description": "由 base16 配色方案「standardized-light」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#ffffff",
+      "ink": "#222222",
+      "ink-soft": "#767676",
+      "ink-faint": "#767676",
+      "line": "#b2b2b2",
+      "surface": "#eeeeee",
+      "surface-2": "#cccccc",
+      "accent": "#3173c5",
+      "accent-soft": "#dee9f6",
+      "sel": "#d6e3f3",
+      "hl": "#e2d3a6",
+      "ok": "#31861f",
+      "bad": "#d03e3e",
+      "on-accent": "#ffffff"
+    }
+  }
+}

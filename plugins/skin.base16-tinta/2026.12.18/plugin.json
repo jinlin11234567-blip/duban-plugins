@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-tinta",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Tinta",
+  "author": "Teshre",
+  "description": "由 base16 配色方案「Tinta」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#101012",
+      "ink": "#eeece6",
+      "ink-soft": "#9d9c9d",
+      "ink-faint": "#646463",
+      "line": "#3c3c41",
+      "surface": "#202023",
+      "surface-2": "#2c2c30",
+      "accent": "#8a9ab0",
+      "accent-soft": "#282c32",
+      "sel": "#32373e",
+      "hl": "#47422c",
+      "ok": "#9aa890",
+      "bad": "#d0726a",
+      "on-accent": "#101012"
+    }
+  }
+}

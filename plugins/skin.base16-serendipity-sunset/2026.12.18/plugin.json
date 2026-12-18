@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-serendipity-sunset",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Serendipity Sunset",
+  "author": "Micheal Andreuzza",
+  "description": "由 base16 配色方案「Serendipity Sunset」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#202231",
+      "ink": "#dee0ef",
+      "ink-soft": "#8a8c9b",
+      "ink-faint": "#8d8f9e",
+      "line": "#464857",
+      "surface": "#272938",
+      "surface-2": "#272938",
+      "accent": "#a0b6e8",
+      "accent-soft": "#3a4056",
+      "sel": "#444b64",
+      "hl": "#474464",
+      "ok": "#709bbd",
+      "bad": "#d1918f",
+      "on-accent": "#202231"
+    }
+  }
+}

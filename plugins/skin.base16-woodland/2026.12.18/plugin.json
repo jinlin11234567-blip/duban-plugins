@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-woodland",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Woodland",
+  "author": "Jay Cornwall",
+  "description": "由 base16 配色方案「Woodland」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#231e18",
+      "ink": "#e4d4c8",
+      "ink-soft": "#b4a490",
+      "ink-faint": "#9d8b70",
+      "line": "#62574a",
+      "surface": "#302b25",
+      "surface-2": "#48413a",
+      "accent": "#88a4d3",
+      "accent-soft": "#37393d",
+      "sel": "#3f444c",
+      "hl": "#5c4917",
+      "ok": "#b7ba53",
+      "bad": "#d35c5c",
+      "on-accent": "#231e18"
+    }
+  }
+}

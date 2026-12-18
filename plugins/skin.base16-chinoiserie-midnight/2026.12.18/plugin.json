@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-chinoiserie-midnight",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Chinoiserie Midnight",
+  "author": "Di Wang",
+  "description": "由 base16 配色方案「Chinoiserie Midnight」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1d1d1d",
+      "ink": "#fffef9",
+      "ink-soft": "#bdaead",
+      "ink-faint": "#918072",
+      "line": "#524d49",
+      "surface": "#282828",
+      "surface-2": "#373737",
+      "accent": "#81a2a2",
+      "accent-soft": "#313838",
+      "sel": "#394242",
+      "hl": "#604c2e",
+      "ok": "#aeb831",
+      "bad": "#ed5a56",
+      "on-accent": "#1d1d1d"
+    }
+  }
+}

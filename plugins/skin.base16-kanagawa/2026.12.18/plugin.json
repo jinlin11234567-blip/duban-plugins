@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-kanagawa",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Kanagawa",
+  "author": "Tommaso Laurenzi",
+  "description": "由 base16 配色方案「Kanagawa」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1f1f28",
+      "ink": "#dcd7ba",
+      "ink-soft": "#c8c093",
+      "ink-faint": "#727068",
+      "line": "#313c54",
+      "surface": "#16161d",
+      "surface-2": "#223249",
+      "accent": "#7e9cd8",
+      "accent-soft": "#32384b",
+      "sel": "#3a4259",
+      "hl": "#4f473d",
+      "ok": "#76946a",
+      "bad": "#c34043",
+      "on-accent": "#1f1f28"
+    }
+  }
+}

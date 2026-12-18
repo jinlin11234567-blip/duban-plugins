@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-selenized-black",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "selenized-black",
+  "author": "Jan Warchol / adapted to base16 by ali",
+  "description": "由 base16 配色方案「selenized-black」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#181818",
+      "ink": "#dedede",
+      "ink-soft": "#b9b9b9",
+      "ink-faint": "#777777",
+      "line": "#4d4d4d",
+      "surface": "#252525",
+      "surface-2": "#3b3b3b",
+      "accent": "#368aeb",
+      "accent-soft": "#1e2f42",
+      "sel": "#203853",
+      "hl": "#53471e",
+      "ok": "#70b433",
+      "bad": "#ed4a46",
+      "on-accent": "#181818"
+    }
+  }
+}

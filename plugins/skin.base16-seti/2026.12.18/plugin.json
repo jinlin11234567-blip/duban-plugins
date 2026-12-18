@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-seti",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Seti UI",
+  "author": "（方案没写作者）",
+  "description": "由 base16 配色方案「Seti UI」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#151718",
+      "ink": "#ffffff",
+      "ink-soft": "#43a5d5",
+      "ink-faint": "#696b6b",
+      "line": "#3d6b7d",
+      "surface": "#282a2b",
+      "surface-2": "#3b758c",
+      "accent": "#55b5db",
+      "accent-soft": "#22373f",
+      "sel": "#27434f",
+      "hl": "#544e30",
+      "ok": "#9fca56",
+      "bad": "#cd3f45",
+      "on-accent": "#151718"
+    }
+  }
+}

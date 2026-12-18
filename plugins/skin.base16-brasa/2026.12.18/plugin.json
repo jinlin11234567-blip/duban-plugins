@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-brasa",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Brasa",
+  "author": "Teshre",
+  "description": "由 base16 配色方案「Brasa」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1a0f0a",
+      "ink": "#fbead8",
+      "ink-soft": "#b59d88",
+      "ink-faint": "#7a6150",
+      "line": "#55382a",
+      "surface": "#2b1c14",
+      "surface-2": "#45261a",
+      "accent": "#9aa6e0",
+      "accent-soft": "#342d35",
+      "sel": "#3e3946",
+      "hl": "#5a4018",
+      "ok": "#b8c24a",
+      "bad": "#f2685a",
+      "on-accent": "#1a0f0a"
+    }
+  }
+}

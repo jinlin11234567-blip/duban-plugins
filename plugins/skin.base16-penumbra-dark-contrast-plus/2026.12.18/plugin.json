@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-penumbra-dark-contrast-plus",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Penumbra Dark Contrast Plus",
+  "author": "Neal McKee",
+  "description": "由 base16 配色方案「Penumbra Dark Contrast Plus」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1d2024",
+      "ink": "#efe8dd",
+      "ink-soft": "#999999",
+      "ink-faint": "#71706e",
+      "line": "#484a4e",
+      "surface": "#292b30",
+      "surface-2": "#404246",
+      "accent": "#008fc6",
+      "accent-soft": "#173644",
+      "sel": "#153f51",
+      "hl": "#454423",
+      "ok": "#58a061",
+      "bad": "#cd6b76",
+      "on-accent": "#000000"
+    }
+  }
+}

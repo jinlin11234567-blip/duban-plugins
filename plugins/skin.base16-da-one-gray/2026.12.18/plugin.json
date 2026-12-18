@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-da-one-gray",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Da One Gray",
+  "author": "NNB",
+  "description": "由 base16 配色方案「Da One Gray」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#181818",
+      "ink": "#ffffff",
+      "ink-soft": "#c8c8c8",
+      "ink-faint": "#888888",
+      "line": "#666666",
+      "surface": "#282828",
+      "surface-2": "#585858",
+      "accent": "#6bb8ff",
+      "accent-soft": "#293846",
+      "sel": "#2f4559",
+      "hl": "#5d3d32",
+      "ok": "#98c379",
+      "bad": "#fa7883",
+      "on-accent": "#181818"
+    }
+  }
+}

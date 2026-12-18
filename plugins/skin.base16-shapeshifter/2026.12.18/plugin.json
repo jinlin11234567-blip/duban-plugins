@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-shapeshifter",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Shapeshifter",
+  "author": "Tyler Benziger",
+  "description": "由 base16 配色方案「Shapeshifter」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#f9f9f9",
+      "ink": "#000000",
+      "ink-soft": "#343434",
+      "ink-faint": "#555555",
+      "line": "#919191",
+      "surface": "#e0e0e0",
+      "surface-2": "#ababab",
+      "accent": "#3b48e3",
+      "accent-soft": "#dbddf5",
+      "sel": "#d3d6f5",
+      "hl": "#efefa9",
+      "ok": "#0ba22b",
+      "bad": "#e92f2f",
+      "on-accent": "#f9f9f9"
+    }
+  }
+}

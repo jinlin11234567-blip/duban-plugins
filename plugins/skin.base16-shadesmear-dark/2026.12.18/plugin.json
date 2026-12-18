@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-shadesmear-dark",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "ShadeSmear Dark",
+  "author": "Kyle Giammarco",
+  "description": "由 base16 配色方案「ShadeSmear Dark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#232323",
+      "ink": "#e4e4e4",
+      "ink-soft": "#dbdbdb",
+      "ink-faint": "#c0c0c0",
+      "line": "#707070",
+      "surface": "#1c1c1c",
+      "surface-2": "#4e4e4e",
+      "accent": "#d7ab54",
+      "accent-soft": "#473e2d",
+      "sel": "#29353f",
+      "hl": "#273d3d",
+      "ok": "#71983b",
+      "bad": "#cc5450",
+      "on-accent": "#232323"
+    }
+  }
+}

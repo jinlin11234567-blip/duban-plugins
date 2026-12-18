@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-summerfruit-dark",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Summerfruit Dark",
+  "author": "Christopher Corley",
+  "description": "由 base16 配色方案「Summerfruit Dark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#151515",
+      "ink": "#ffffff",
+      "ink-soft": "#b0b0b0",
+      "ink-faint": "#696969",
+      "line": "#3a3a3a",
+      "surface": "#202020",
+      "surface-2": "#303030",
+      "accent": "#3777e6",
+      "accent-soft": "#1c293f",
+      "sel": "#1f3050",
+      "hl": "#42410f",
+      "ok": "#00c918",
+      "bad": "#ff0086",
+      "on-accent": "#000000"
+    }
+  }
+}

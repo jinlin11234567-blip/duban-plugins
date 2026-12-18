@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-windows-95",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Windows 95",
+  "author": "Fergus Collins",
+  "description": "由 base16 配色方案「Windows 95」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#000000",
+      "ink": "#fcfcfc",
+      "ink-soft": "#7e7e7e",
+      "ink-faint": "#606060",
+      "line": "#404040",
+      "surface": "#1c1c1c",
+      "surface-2": "#383838",
+      "accent": "#5454fc",
+      "accent-soft": "#111132",
+      "sel": "#181847",
+      "hl": "#4c4c19",
+      "ok": "#54fc54",
+      "bad": "#fc5454",
+      "on-accent": "#fcfcfc"
+    }
+  }
+}

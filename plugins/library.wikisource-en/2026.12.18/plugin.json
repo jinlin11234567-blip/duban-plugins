@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "id": "library.wikisource-en",
+  "type": "library",
+  "version": "2026.12.18",
+  "name": "英文维基文库",
+  "author": "读伴插件机器人",
+  "description": "英文维基文库里整理好、可以导出的书，都是公版或自由授权的文本，由维基文库导出工具现场生成 EPUB。",
+  "homepage": "https://en.wikisource.org/",
+  "license": "CC0-1.0",
+  "library": {
+    "url": "https://ws-export.wmcloud.org/opds/en/Ready_for_export.xml",
+    "domains": [
+      "*.ws-export.wmcloud.org"
+    ],
+    "lang": [
+      "en"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-spacemacs",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Spacemacs",
+  "author": "Nasser Alshammari",
+  "description": "由 base16 配色方案「Spacemacs」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1f2022",
+      "ink": "#f8f8f8",
+      "ink-soft": "#b8b8b8",
+      "ink-faint": "#717273",
+      "line": "#4a4856",
+      "surface": "#282828",
+      "surface-2": "#444155",
+      "accent": "#4f97d7",
+      "accent-soft": "#293846",
+      "sel": "#2c4155",
+      "hl": "#4b4321",
+      "ok": "#67b11d",
+      "bad": "#f2241f",
+      "on-accent": "#1f2022"
+    }
+  }
+}

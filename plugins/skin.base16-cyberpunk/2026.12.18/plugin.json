@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-cyberpunk",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Cyberpunk",
+  "author": "benjujo",
+  "description": "由 base16 配色方案「Cyberpunk」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#000000",
+      "ink": "#ffffff",
+      "ink-soft": "#8b8989",
+      "ink-faint": "#616161",
+      "line": "#3f3f3f",
+      "surface": "#2b2b2b",
+      "surface-2": "#383838",
+      "accent": "#4c83ff",
+      "accent-soft": "#0f1a33",
+      "sel": "#152547",
+      "hl": "#4d4d00",
+      "ok": "#61ce3c",
+      "bad": "#ff0000",
+      "on-accent": "#000000"
+    }
+  }
+}

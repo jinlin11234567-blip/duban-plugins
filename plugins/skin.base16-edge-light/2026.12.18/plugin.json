@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-edge-light",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Edge Light",
+  "author": "cjayross Tinted Theming",
+  "description": "由 base16 配色方案「Edge Light」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#fafafa",
+      "ink": "#2e2e38",
+      "ink-soft": "#5e646f",
+      "ink-faint": "#8c8c91",
+      "line": "#a4a9b2",
+      "surface": "#e3e5e8",
+      "surface-2": "#acb1b9",
+      "accent": "#6587bf",
+      "accent-soft": "#e2e8f1",
+      "sel": "#dce3ee",
+      "hl": "#f5eaac",
+      "ok": "#78994a",
+      "bad": "#db7070",
+      "on-accent": "#000000"
+    }
+  }
+}

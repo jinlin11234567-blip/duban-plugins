@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-heetch",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Heetch Dark",
+  "author": "Geoffrey Teale (tealeg@gmail.com)",
+  "description": "由 base16 配色方案「Heetch Dark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#190134",
+      "ink": "#feffff",
+      "ink-soft": "#9c92a8",
+      "ink-faint": "#7b6d8b",
+      "line": "#645477",
+      "surface": "#392551",
+      "surface-2": "#5a496e",
+      "accent": "#5ba2b6",
+      "accent-soft": "#26214e",
+      "sel": "#47013c",
+      "hl": "#3c2152",
+      "ok": "#c33678",
+      "bad": "#27d9d5",
+      "on-accent": "#190134"
+    }
+  }
+}

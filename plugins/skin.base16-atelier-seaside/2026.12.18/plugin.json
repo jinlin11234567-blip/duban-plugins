@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-atelier-seaside",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Atelier Seaside",
+  "author": "Bram de Haan",
+  "description": "由 base16 配色方案「Atelier Seaside」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#131513",
+      "ink": "#f4fbf4",
+      "ink-soft": "#809980",
+      "ink-faint": "#687d68",
+      "line": "#617361",
+      "surface": "#242924",
+      "surface-2": "#5e6e5e",
+      "accent": "#3d62f5",
+      "accent-soft": "#1b2440",
+      "sel": "#1f2b52",
+      "hl": "#3b3c15",
+      "ok": "#29a329",
+      "bad": "#e6193c",
+      "on-accent": "#f4fbf4"
+    }
+  }
+}

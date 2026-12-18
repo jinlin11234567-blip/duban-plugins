@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-precious-light-warm",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Precious Light Warm",
+  "author": "4lex4",
+  "description": "由 base16 配色方案「Precious Light Warm」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#fff5e5",
+      "ink": "#4e5359",
+      "ink-soft": "#5d6065",
+      "ink-faint": "#7f8080",
+      "line": "#bebab2",
+      "surface": "#ece4d6",
+      "surface-2": "#d9d3c8",
+      "accent": "#246da5",
+      "accent-soft": "#dcdfdb",
+      "sel": "#d3dad8",
+      "hl": "#d9c89d",
+      "ok": "#557300",
+      "bad": "#b14745",
+      "on-accent": "#fff5e5"
+    }
+  }
+}

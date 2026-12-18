@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-kimber",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Kimber",
+  "author": "Mishka Nguyen",
+  "description": "由 base16 配色方案「Kimber」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#222222",
+      "ink": "#ffffe6",
+      "ink-soft": "#dedee7",
+      "ink-faint": "#727269",
+      "line": "#5a5651",
+      "surface": "#313131",
+      "surface-2": "#555d55",
+      "accent": "#537c9c",
+      "accent-soft": "#2c343a",
+      "sel": "#303b44",
+      "hl": "#594e39",
+      "ok": "#99c899",
+      "bad": "#c88c8c",
+      "on-accent": "#000000"
+    }
+  }
+}

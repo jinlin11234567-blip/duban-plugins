@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-unikitty-light",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Unikitty Light",
+  "author": "Josh W Lewis (@joshwlewis)",
+  "description": "由 base16 配色方案「Unikitty Light」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#ffffff",
+      "ink": "#322d34",
+      "ink-soft": "#6c696e",
+      "ink-faint": "#908e91",
+      "line": "#bbbabc",
+      "surface": "#e1e1e2",
+      "surface-2": "#c4c3c5",
+      "accent": "#775dff",
+      "accent-soft": "#e9e5ff",
+      "sel": "#e4dfff",
+      "hl": "#f3d6ab",
+      "ok": "#18a793",
+      "bad": "#d8137f",
+      "on-accent": "#000000"
+    }
+  }
+}

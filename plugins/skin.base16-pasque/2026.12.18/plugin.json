@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-pasque",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Pasque",
+  "author": "Gabriel Fontes",
+  "description": "由 base16 配色方案「Pasque」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#271c3a",
+      "ink": "#edeaef",
+      "ink-soft": "#bebcbf",
+      "ink-faint": "#766e82",
+      "line": "#473a5f",
+      "surface": "#100323",
+      "surface-2": "#3e2d5c",
+      "accent": "#8e7dc6",
+      "accent-soft": "#3c2f56",
+      "sel": "#443761",
+      "hl": "#422b5d",
+      "ok": "#c6914b",
+      "bad": "#b74a76",
+      "on-accent": "#000000"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-atelier-dune",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Atelier Dune",
+  "author": "Bram de Haan",
+  "description": "由 base16 配色方案「Atelier Dune」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#20201d",
+      "ink": "#fefbec",
+      "ink-soft": "#999580",
+      "ink-faint": "#7d7a68",
+      "line": "#737061",
+      "surface": "#292824",
+      "surface-2": "#6e6b5e",
+      "accent": "#6684e1",
+      "accent-soft": "#2e3444",
+      "sel": "#343c54",
+      "hl": "#4b431a",
+      "ok": "#60ac39",
+      "bad": "#d73737",
+      "on-accent": "#20201d"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-tender",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "tender",
+  "author": "Jacobo Tabernero",
+  "description": "由 base16 配色方案「tender」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#282828",
+      "ink": "#feffff",
+      "ink-soft": "#b8b8b8",
+      "ink-faint": "#797a7a",
+      "line": "#494949",
+      "surface": "#383838",
+      "surface-2": "#484848",
+      "accent": "#b3deef",
+      "accent-soft": "#444c50",
+      "sel": "#4f5b60",
+      "hl": "#695633",
+      "ok": "#c9d05c",
+      "bad": "#f43753",
+      "on-accent": "#282828"
+    }
+  }
+}

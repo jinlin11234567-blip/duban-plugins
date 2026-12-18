@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-tango",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Tango",
+  "author": "@Schnouki, based on the Tango Desktop Project",
+  "description": "由 base16 配色方案「Tango」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#2e3436",
+      "ink": "#eeeeec",
+      "ink-soft": "#729fcf",
+      "ink-faint": "#7f8282",
+      "line": "#cabd50",
+      "surface": "#4e7135",
+      "surface-2": "#6c6a3e",
+      "accent": "#06989a",
+      "accent-soft": "#26484a",
+      "sel": "#304255",
+      "hl": "#5b5426",
+      "ok": "#4e9a06",
+      "bad": "#d85353",
+      "on-accent": "#000000"
+    }
+  }
+}

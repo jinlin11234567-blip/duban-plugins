@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-atlas",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Atlas",
+  "author": "Alex Lende",
+  "description": "由 base16 配色方案「Atlas」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#002635",
+      "ink": "#fafaf8",
+      "ink-soft": "#869696",
+      "ink-faint": "#6c8b91",
+      "line": "#59838e",
+      "surface": "#00384d",
+      "surface-2": "#497684",
+      "accent": "#9a70a4",
+      "accent-soft": "#1f354b",
+      "sel": "#063c49",
+      "hl": "#4d582d",
+      "ok": "#7fc06e",
+      "bad": "#ff5a67",
+      "on-accent": "#000000"
+    }
+  }
+}

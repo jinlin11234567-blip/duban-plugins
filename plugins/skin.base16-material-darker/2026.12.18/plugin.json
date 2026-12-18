@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-material-darker",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Material Darker",
+  "author": "Nate Peterson",
+  "description": "由 base16 配色方案「Material Darker」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#212121",
+      "ink": "#ffffff",
+      "ink-soft": "#b2ccd6",
+      "ink-faint": "#717171",
+      "line": "#3b3b3b",
+      "surface": "#303030",
+      "surface-2": "#353535",
+      "accent": "#82aaff",
+      "accent-soft": "#343c4d",
+      "sel": "#3c475f",
+      "hl": "#645437",
+      "ok": "#c3e88d",
+      "bad": "#f07178",
+      "on-accent": "#212121"
+    }
+  }
+}

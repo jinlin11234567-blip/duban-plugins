@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-da-one-white",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Da One White",
+  "author": "NNB",
+  "description": "由 base16 配色方案「Da One White」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#ffffff",
+      "ink": "#000000",
+      "ink-soft": "#282828",
+      "ink-faint": "#585858",
+      "line": "#7a7a7a",
+      "surface": "#c8c8c8",
+      "surface-2": "#888888",
+      "accent": "#de5d6e",
+      "accent-soft": "#fae5e8",
+      "sel": "#dee9fe",
+      "hl": "#e4cac1",
+      "ok": "#70a058",
+      "bad": "#de5d6e",
+      "on-accent": "#000000"
+    }
+  }
+}

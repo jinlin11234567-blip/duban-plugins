@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-tarot",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "tarot",
+  "author": "ed",
+  "description": "由 base16 配色方案「tarot」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#0e091d",
+      "ink": "#dc8f7c",
+      "ink-soft": "#c4686d",
+      "ink-faint": "#855754",
+      "line": "#57255b",
+      "surface": "#2a153c",
+      "surface-2": "#4b2054",
+      "accent": "#6e6080",
+      "accent-soft": "#211a31",
+      "sel": "#292139",
+      "hl": "#562533",
+      "ok": "#a68e5a",
+      "bad": "#c53253",
+      "on-accent": "#ffffff"
+    }
+  }
+}

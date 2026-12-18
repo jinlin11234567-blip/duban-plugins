@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-pico",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Pico",
+  "author": "PICO-8",
+  "description": "由 base16 配色方案「Pico」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#000000",
+      "ink": "#fff1e8",
+      "ink-soft": "#c2c3c7",
+      "ink-faint": "#008751",
+      "line": "#584252",
+      "surface": "#1d2b53",
+      "surface-2": "#7e2553",
+      "accent": "#83769c",
+      "accent-soft": "#1a181f",
+      "sel": "#25212c",
+      "hl": "#4d480b",
+      "ok": "#00e756",
+      "bad": "#ff004d",
+      "on-accent": "#000000"
+    }
+  }
+}

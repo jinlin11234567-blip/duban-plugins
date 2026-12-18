@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-embers",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Embers",
+  "author": "Jannik Siebert",
+  "description": "由 base16 配色方案「Embers」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#16130f",
+      "ink": "#dbd6d1",
+      "ink-soft": "#8a8075",
+      "ink-faint": "#696560",
+      "line": "#4a4138",
+      "surface": "#2c2620",
+      "surface-2": "#433b32",
+      "accent": "#828257",
+      "accent-soft": "#2c291d",
+      "sel": "#2e262f",
+      "hl": "#303425",
+      "ok": "#57826d",
+      "bad": "#826d57",
+      "on-accent": "#16130f"
+    }
+  }
+}

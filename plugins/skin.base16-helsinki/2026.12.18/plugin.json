@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-helsinki",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Helsinki",
+  "author": "xscriptor",
+  "description": "由 base16 配色方案「Helsinki」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#f8fafe",
+      "ink": "#000000",
+      "ink-soft": "#544d40",
+      "ink-faint": "#8b8c8e",
+      "line": "#d4d3d0",
+      "surface": "#edeef1",
+      "surface-2": "#e4e5e7",
+      "accent": "#b55a0f",
+      "accent-soft": "#ede0d8",
+      "sel": "#ebdace",
+      "hl": "#b1cae2",
+      "ok": "#733d9a",
+      "bad": "#1da296",
+      "on-accent": "#ffffff"
+    }
+  }
+}

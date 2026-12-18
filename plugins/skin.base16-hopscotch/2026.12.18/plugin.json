@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-hopscotch",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Hopscotch",
+  "author": "Jan T. Sott",
+  "description": "由 base16 配色方案「Hopscotch」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#322931",
+      "ink": "#ffffff",
+      "ink-soft": "#989498",
+      "ink-faint": "#807a7f",
+      "line": "#655d64",
+      "surface": "#433b42",
+      "surface-2": "#5c545b",
+      "accent": "#1290bf",
+      "accent-soft": "#2c3e4d",
+      "sel": "#294659",
+      "hl": "#6f5a3d",
+      "ok": "#8fc13e",
+      "bad": "#dd464c",
+      "on-accent": "#000000"
+    }
+  }
+}

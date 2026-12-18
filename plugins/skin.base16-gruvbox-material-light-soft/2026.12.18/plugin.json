@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-gruvbox-material-light-soft",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Gruvbox Material Light, Soft",
+  "author": "Mayush Kumar sainnhe",
+  "description": "由 base16 配色方案「Gruvbox Material Light, Soft」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#f2e5bc",
+      "ink": "#282828",
+      "ink-soft": "#665c54",
+      "ink-faint": "#817b69",
+      "line": "#bfaf93",
+      "surface": "#ebdbb2",
+      "surface-2": "#c9b99a",
+      "accent": "#45707a",
+      "accent-soft": "#d6d2b1",
+      "sel": "#cfceaf",
+      "hl": "#dcbc7d",
+      "ok": "#6c782e",
+      "bad": "#c14a4a",
+      "on-accent": "#ffffff"
+    }
+  }
+}

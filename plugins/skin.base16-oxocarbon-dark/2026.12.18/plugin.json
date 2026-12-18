@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-oxocarbon-dark",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Oxocarbon Dark",
+  "author": "shaunsingh/IBM, Tinted Theming",
+  "description": "由 base16 配色方案「Oxocarbon Dark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#161616",
+      "ink": "#ffffff",
+      "ink-soft": "#dde1e6",
+      "ink-faint": "#6a6a6a",
+      "line": "#414141",
+      "surface": "#262626",
+      "surface-2": "#393939",
+      "accent": "#33b1ff",
+      "accent-soft": "#1c3545",
+      "sel": "#1e4157",
+      "hl": "#5c310f",
+      "ok": "#42be65",
+      "bad": "#ee5396",
+      "on-accent": "#161616"
+    }
+  }
+}

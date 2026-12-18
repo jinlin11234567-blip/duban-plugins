@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-kanagawa-dragon",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Kanagawa Dragon",
+  "author": "Stefan Weigl-Bosker Tommaso Laurenzi",
+  "description": "由 base16 配色方案「Kanagawa Dragon」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#181616",
+      "ink": "#c5c9c5",
+      "ink-soft": "#c8c093",
+      "ink-faint": "#686866",
+      "line": "#454341",
+      "surface": "#282727",
+      "surface-2": "#393836",
+      "accent": "#8ba4b0",
+      "accent-soft": "#2f3235",
+      "sel": "#383e41",
+      "hl": "#4c4539",
+      "ok": "#8a9a7b",
+      "bad": "#c4746e",
+      "on-accent": "#181616"
+    }
+  }
+}

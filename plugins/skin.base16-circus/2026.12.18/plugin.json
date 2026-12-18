@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-circus",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Circus",
+  "author": "Stephan Boyer and Esther Wang",
+  "description": "由 base16 配色方案「Circus」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#191919",
+      "ink": "#ffffff",
+      "ink-soft": "#a7a7a7",
+      "ink-faint": "#6c6c6c",
+      "line": "#3e3d3e",
+      "surface": "#202020",
+      "surface-2": "#303030",
+      "accent": "#639ee4",
+      "accent-soft": "#283442",
+      "sel": "#2e3e52",
+      "hl": "#4c492f",
+      "ok": "#84b97c",
+      "bad": "#dc657d",
+      "on-accent": "#191919"
+    }
+  }
+}

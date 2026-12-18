@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-miami",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Miami",
+  "author": "xscriptor",
+  "description": "由 base16 配色方案「Miami」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#000000",
+      "ink": "#f9f4ff",
+      "ink-soft": "#88858c",
+      "ink-faint": "#69676c",
+      "line": "#353336",
+      "surface": "#111112",
+      "surface-2": "#1e1d1f",
+      "accent": "#00ffa8",
+      "accent-soft": "#003322",
+      "sel": "#00472f",
+      "hl": "#4d4117",
+      "ok": "#7fffd4",
+      "bad": "#ff4c8b",
+      "on-accent": "#000000"
+    }
+  }
+}

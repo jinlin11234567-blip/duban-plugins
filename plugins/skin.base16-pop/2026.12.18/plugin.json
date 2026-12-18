@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-pop",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Pop",
+  "author": "Chris Kempson",
+  "description": "由 base16 配色方案「Pop」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#000000",
+      "ink": "#ffffff",
+      "ink-soft": "#b0b0b0",
+      "ink-faint": "#616161",
+      "line": "#3a3a3a",
+      "surface": "#202020",
+      "surface-2": "#303030",
+      "accent": "#b31e8d",
+      "accent-soft": "#24061c",
+      "sel": "#041929",
+      "hl": "#4a3d05",
+      "ok": "#37b349",
+      "bad": "#eb008a",
+      "on-accent": "#ffffff"
+    }
+  }
+}

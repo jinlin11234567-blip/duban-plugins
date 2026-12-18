@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-atelier-forest-light",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Atelier Forest Light",
+  "author": "Bram de Haan",
+  "description": "由 base16 配色方案「Atelier Forest Light」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#f1efee",
+      "ink": "#1b1918",
+      "ink-soft": "#68615e",
+      "ink-faint": "#868483",
+      "line": "#a49d9b",
+      "surface": "#e6e2e0",
+      "surface-2": "#a8a19f",
+      "accent": "#407ee7",
+      "accent-soft": "#d5dded",
+      "sel": "#ced8ed",
+      "hl": "#e1caa3",
+      "ok": "#769125",
+      "bad": "#f22c40",
+      "on-accent": "#000000"
+    }
+  }
+}

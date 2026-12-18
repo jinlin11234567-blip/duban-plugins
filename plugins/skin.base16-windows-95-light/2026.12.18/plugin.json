@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-windows-95-light",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Windows 95 Light",
+  "author": "Fergus Collins",
+  "description": "由 base16 配色方案「Windows 95 Light」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#fcfcfc",
+      "ink": "#000000",
+      "ink-soft": "#545454",
+      "ink-faint": "#8d8d8d",
+      "line": "#bcbcbc",
+      "surface": "#e0e0e0",
+      "surface-2": "#c4c4c4",
+      "accent": "#0000a8",
+      "accent-soft": "#d4d4ef",
+      "sel": "#cacaeb",
+      "hl": "#dfc1a4",
+      "ok": "#00a800",
+      "bad": "#a80000",
+      "on-accent": "#fcfcfc"
+    }
+  }
+}

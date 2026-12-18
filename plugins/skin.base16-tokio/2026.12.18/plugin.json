@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-tokio",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Tokio",
+  "author": "xscriptor",
+  "description": "由 base16 配色方案「Tokio」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1c1c1d",
+      "ink": "#f9f4ff",
+      "ink-soft": "#949199",
+      "ink-faint": "#78757c",
+      "line": "#4a494c",
+      "surface": "#2b2b2d",
+      "surface-2": "#363638",
+      "accent": "#fd9353",
+      "accent-soft": "#493428",
+      "sel": "#5b3d2c",
+      "hl": "#5f5833",
+      "ok": "#7bd88f",
+      "bad": "#fc618d",
+      "on-accent": "#1c1c1d"
+    }
+  }
+}

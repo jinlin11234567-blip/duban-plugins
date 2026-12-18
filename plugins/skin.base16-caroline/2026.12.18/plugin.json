@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-caroline",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "caroline",
+  "author": "ed",
+  "description": "由 base16 配色方案「caroline」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1c1213",
+      "ink": "#e3a68c",
+      "ink-soft": "#a87569",
+      "ink-faint": "#835f52",
+      "line": "#5d3d3b",
+      "surface": "#3a2425",
+      "surface-2": "#563837",
+      "accent": "#6b6566",
+      "accent-soft": "#2c2324",
+      "sel": "#312227",
+      "hl": "#5c332f",
+      "ok": "#806c61",
+      "bad": "#c24f57",
+      "on-accent": "#ffffff"
+    }
+  }
+}

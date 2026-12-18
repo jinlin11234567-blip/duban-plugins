@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-chicago-night",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Chicago Night",
+  "author": "Wendell, Ryan",
+  "description": "由 base16 配色方案「Chicago Night」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1e2a24",
+      "ink": "#dbe3de",
+      "ink-soft": "#8a9a91",
+      "ink-faint": "#6d7872",
+      "line": "#42584c",
+      "surface": "#2a3b32",
+      "surface-2": "#364c40",
+      "accent": "#e27ea6",
+      "accent-soft": "#453b3e",
+      "sel": "#2d2844",
+      "hl": "#606219",
+      "ok": "#009b3a",
+      "bad": "#cb425c",
+      "on-accent": "#1e2a24"
+    }
+  }
+}

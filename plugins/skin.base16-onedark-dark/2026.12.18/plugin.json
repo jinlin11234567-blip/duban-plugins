@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-onedark-dark",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "OneDark Dark",
+  "author": "olimorris",
+  "description": "由 base16 配色方案「OneDark Dark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#000000",
+      "ink": "#c8ccd4",
+      "ink-soft": "#abb2bf",
+      "ink-faint": "#5c5e62",
+      "line": "#333841",
+      "surface": "#1c1f24",
+      "surface-2": "#2c313a",
+      "accent": "#61afef",
+      "accent-soft": "#132330",
+      "sel": "#1b3143",
+      "hl": "#453a25",
+      "ok": "#89ca78",
+      "bad": "#ef596f",
+      "on-accent": "#000000"
+    }
+  }
+}

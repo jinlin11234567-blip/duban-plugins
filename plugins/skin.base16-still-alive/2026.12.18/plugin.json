@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-still-alive",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Still Alive",
+  "author": "Derrick McKee (derrick.mckee@gmail.com), Tinted Theming",
+  "description": "由 base16 配色方案「Still Alive」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#f0f0f0",
+      "ink": "#140c0d",
+      "ink-soft": "#605758",
+      "ink-faint": "#868383",
+      "line": "#b5b5b5",
+      "surface": "#d6d6d6",
+      "surface-2": "#bdbdbd",
+      "accent": "#365eff",
+      "accent-soft": "#d2d9f2",
+      "sel": "#cbd3f3",
+      "hl": "#f5f0a4",
+      "ok": "#2d9858",
+      "bad": "#d80000",
+      "on-accent": "#ffffff"
+    }
+  }
+}

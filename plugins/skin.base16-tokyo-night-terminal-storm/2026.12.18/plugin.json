@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-tokyo-night-terminal-storm",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Tokyo Night Terminal Storm",
+  "author": "Michaël Ball",
+  "description": "由 base16 配色方案「Tokyo Night Terminal Storm」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#24283b",
+      "ink": "#d5d6db",
+      "ink-soft": "#cbccd1",
+      "ink-faint": "#757885",
+      "line": "#393f59",
+      "surface": "#1a1b26",
+      "surface-2": "#343a52",
+      "accent": "#7aa2f7",
+      "accent-soft": "#354061",
+      "sel": "#3c4a70",
+      "hl": "#5c5149",
+      "ok": "#41a6b5",
+      "bad": "#f7768e",
+      "on-accent": "#24283b"
+    }
+  }
+}

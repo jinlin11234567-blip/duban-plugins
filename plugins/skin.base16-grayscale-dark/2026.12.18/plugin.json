@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-grayscale-dark",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Grayscale Dark",
+  "author": "Alexandre Gavioli",
+  "description": "由 base16 配色方案「Grayscale Dark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#101010",
+      "ink": "#f7f7f7",
+      "ink-soft": "#ababab",
+      "ink-faint": "#686868",
+      "line": "#4a4a4a",
+      "surface": "#252525",
+      "surface-2": "#464646",
+      "accent": "#686868",
+      "accent-soft": "#222222",
+      "sel": "#292929",
+      "hl": "#3b3b3b",
+      "ok": "#8e8e8e",
+      "bad": "#7c7c7c",
+      "on-accent": "#f7f7f7"
+    }
+  }
+}

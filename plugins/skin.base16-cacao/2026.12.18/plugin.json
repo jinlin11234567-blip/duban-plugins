@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-cacao",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Cacao",
+  "author": "Teshre",
+  "description": "由 base16 配色方案「Cacao」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#160f0c",
+      "ink": "#f4e6d6",
+      "ink-soft": "#af9b8b",
+      "ink-faint": "#766052",
+      "line": "#4c392e",
+      "surface": "#241913",
+      "surface-2": "#3a281e",
+      "accent": "#a89ad0",
+      "accent-soft": "#332b33",
+      "sel": "#3f3643",
+      "hl": "#553d1f",
+      "ok": "#9ac97a",
+      "bad": "#e0705c",
+      "on-accent": "#160f0c"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-darkmoss",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "darkmoss",
+  "author": "Gabriel Avanzi",
+  "description": "由 base16 配色方案「darkmoss」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#171e1f",
+      "ink": "#e1eaef",
+      "ink-soft": "#818f80",
+      "ink-faint": "#687072",
+      "line": "#404647",
+      "surface": "#252c2d",
+      "surface-2": "#373c3d",
+      "accent": "#498091",
+      "accent-soft": "#213236",
+      "sel": "#25393f",
+      "hl": "#5c4a1f",
+      "ok": "#499180",
+      "bad": "#ff4658",
+      "on-accent": "#000000"
+    }
+  }
+}

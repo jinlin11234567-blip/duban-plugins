@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-gruvbox-light-medium",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Gruvbox light, medium",
+  "author": "Dawid Kurek (dawikur@gmail.com), morhetz",
+  "description": "由 base16 配色方案「Gruvbox light, medium」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#fbf1c7",
+      "ink": "#282828",
+      "ink-soft": "#665c54",
+      "ink-faint": "#898471",
+      "line": "#cebd9d",
+      "surface": "#ebdbb2",
+      "surface-2": "#d5c4a1",
+      "accent": "#076678",
+      "accent-soft": "#d4dbba",
+      "sel": "#cad5b7",
+      "hl": "#e3c688",
+      "ok": "#79740e",
+      "bad": "#9d0006",
+      "on-accent": "#fbf1c7"
+    }
+  }
+}

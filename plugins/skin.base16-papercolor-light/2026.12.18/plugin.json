@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-papercolor-light",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "PaperColor Light",
+  "author": "Jon Leopard Tinted Theming based on PaperColor Theme",
+  "description": "由 base16 配色方案「PaperColor Light」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#eeeeee",
+      "ink": "#444444",
+      "ink-soft": "#6b6b6b",
+      "ink-faint": "#818181",
+      "line": "#979797",
+      "surface": "#c4c4c4",
+      "surface-2": "#b6b6b6",
+      "accent": "#005f87",
+      "accent-soft": "#c8d7de",
+      "sel": "#bed1d9",
+      "hl": "#e6bc9b",
+      "ok": "#008700",
+      "bad": "#d70000",
+      "on-accent": "#eeeeee"
+    }
+  }
+}

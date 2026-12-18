@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-selenized-light",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "selenized-light",
+  "author": "Jan Warchol / adapted to base16 by ali",
+  "description": "由 base16 配色方案「selenized-light」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#fbf3db",
+      "ink": "#3a4d53",
+      "ink-soft": "#53676d",
+      "ink-faint": "#7f8984",
+      "line": "#c0bdac",
+      "surface": "#ece3cc",
+      "surface-2": "#d5cdb6",
+      "accent": "#006dce",
+      "accent-soft": "#d3ded9",
+      "sel": "#c9d8d8",
+      "hl": "#decc8e",
+      "ok": "#428b00",
+      "bad": "#cc1729",
+      "on-accent": "#fbf3db"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-eris",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "eris",
+  "author": "ed Tinted Theming",
+  "description": "由 base16 配色方案「eris」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#0a0920",
+      "ink": "#9aaae5",
+      "ink-soft": "#7986c5",
+      "ink-faint": "#58608a",
+      "line": "#282a62",
+      "surface": "#13133a",
+      "surface-2": "#23255a",
+      "accent": "#258fc4",
+      "accent-soft": "#0f2441",
+      "sel": "#122f4e",
+      "hl": "#463e33",
+      "ok": "#a2faa8",
+      "bad": "#f768a3",
+      "on-accent": "#0a0920"
+    }
+  }
+}

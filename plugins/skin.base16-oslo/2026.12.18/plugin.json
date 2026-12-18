@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-oslo",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Oslo",
+  "author": "xscriptor",
+  "description": "由 base16 配色方案「Oslo」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#3f4451",
+      "ink": "#ffffff",
+      "ink-soft": "#abb2bf",
+      "ink-faint": "#93969e",
+      "line": "#565b68",
+      "surface": "#474c59",
+      "surface-2": "#4c515e",
+      "accent": "#4aa5f0",
+      "accent-soft": "#415771",
+      "sel": "#425f7e",
+      "hl": "#6b5b51",
+      "ok": "#8cc265",
+      "bad": "#e56f79",
+      "on-accent": "#000000"
+    }
+  }
+}

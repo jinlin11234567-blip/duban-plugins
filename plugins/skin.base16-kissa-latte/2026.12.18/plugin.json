@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-kissa-latte",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Kissa Latte",
+  "author": "rwendell",
+  "description": "由 base16 配色方案「Kissa Latte」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#f5f4f0",
+      "ink": "#1f1c16",
+      "ink-soft": "#746c62",
+      "ink-faint": "#8a8883",
+      "line": "#c1bcb4",
+      "surface": "#e8e7e3",
+      "surface-2": "#d5d2cb",
+      "accent": "#3468a8",
+      "accent-soft": "#d6dee4",
+      "sel": "#ced8e2",
+      "hl": "#cbc3a7",
+      "ok": "#387050",
+      "bad": "#9e3e3e",
+      "on-accent": "#f5f4f0"
+    }
+  }
+}

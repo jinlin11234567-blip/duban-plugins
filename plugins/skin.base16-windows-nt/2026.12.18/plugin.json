@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-windows-nt",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Windows NT",
+  "author": "Fergus Collins",
+  "description": "由 base16 配色方案「Windows NT」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#000000",
+      "ink": "#ffffff",
+      "ink-soft": "#a1a1a1",
+      "ink-faint": "#808080",
+      "line": "#626262",
+      "surface": "#2a2a2a",
+      "surface-2": "#555555",
+      "accent": "#ff00ff",
+      "accent-soft": "#330033",
+      "sel": "#000047",
+      "hl": "#4d4d00",
+      "ok": "#00ff00",
+      "bad": "#ff0000",
+      "on-accent": "#000000"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-greenscreen",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Green Screen",
+  "author": "Chris Kempson",
+  "description": "由 base16 配色方案「Green Screen」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#001100",
+      "ink": "#00ff00",
+      "ink-soft": "#009900",
+      "ink-faint": "#007700",
+      "line": "#005f00",
+      "surface": "#003300",
+      "surface-2": "#005500",
+      "accent": "#009900",
+      "accent-soft": "#002c00",
+      "sel": "#003700",
+      "hl": "#003000",
+      "ok": "#00bb00",
+      "bad": "#007700",
+      "on-accent": "#001100"
+    }
+  }
+}

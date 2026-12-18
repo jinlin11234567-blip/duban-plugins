@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-mellow-purple",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Mellow Purple",
+  "author": "gidsi",
+  "description": "由 base16 配色方案「Mellow Purple」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1e0528",
+      "ink": "#ffeeff",
+      "ink-soft": "#f8c0ff",
+      "ink-faint": "#735e7a",
+      "line": "#331254",
+      "surface": "#1a092d",
+      "surface-2": "#331354",
+      "accent": "#8991bb",
+      "accent-soft": "#332145",
+      "sel": "#2d043a",
+      "hl": "#421f61",
+      "ok": "#05cb0d",
+      "bad": "#00d9e9",
+      "on-accent": "#1e0528"
+    }
+  }
+}

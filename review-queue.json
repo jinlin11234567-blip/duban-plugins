@@ -1,0 +1,141 @@
+{
+  "generatedAt": "2026-12-18T16:49:39Z",
+  "items": [
+    {
+      "id": "style.child",
+      "type": "readingStyle",
+      "name": "讲给孩子听",
+      "version": "2026.12.18",
+      "file": "plugins/style.child/2026.12.18/plugin.json",
+      "sha256": "8240685783eaa93015cd58fb426672387b4a28541f24f54ed6d0c97c25c90249",
+      "size": 1220,
+      "permissions": {
+        "domains": []
+      },
+      "reason": "读法包要人工看过、用人工钥匙签名才能上架",
+      "checks": [
+        {
+          "name": "格式",
+          "ok": true
+        },
+        {
+          "name": "许可证",
+          "ok": true,
+          "detail": "CC0-1.0"
+        },
+        {
+          "name": "文字",
+          "ok": true,
+          "detail": "没有网址、邮箱，长度合规"
+        }
+      ],
+      "source": {
+        "kind": "own",
+        "url": "https://github.com/jinlin11234567-blip/duban-plugins/blob/main/sources/reading-styles/child.json"
+      },
+      "approvalMessage": "duban-plugin-approval/1\nstyle.child\nreadingStyle\n2026.12.18\n8240685783eaa93015cd58fb426672387b4a28541f24f54ed6d0c97c25c90249\n"
+    },
+    {
+      "id": "style.debate",
+      "type": "readingStyle",
+      "name": "辩论对手",
+      "version": "2026.12.18",
+      "file": "plugins/style.debate/2026.12.18/plugin.json",
+      "sha256": "1938a12bf4932aa0ca7d5f0f91cdaa99d9edc93e401ab674d64dab8c77c08935",
+      "size": 1382,
+      "permissions": {
+        "domains": []
+      },
+      "reason": "读法包要人工看过、用人工钥匙签名才能上架",
+      "checks": [
+        {
+          "name": "格式",
+          "ok": true
+        },
+        {
+          "name": "许可证",
+          "ok": true,
+          "detail": "CC0-1.0"
+        },
+        {
+          "name": "文字",
+          "ok": true,
+          "detail": "没有网址、邮箱，长度合规"
+        }
+      ],
+      "source": {
+        "kind": "own",
+        "url": "https://github.com/jinlin11234567-blip/duban-plugins/blob/main/sources/reading-styles/debate.json"
+      },
+      "approvalMessage": "duban-plugin-approval/1\nstyle.debate\nreadingStyle\n2026.12.18\n1938a12bf4932aa0ca7d5f0f91cdaa99d9edc93e401ab674d64dab8c77c08935\n"
+    },
+    {
+      "id": "style.feynman",
+      "type": "readingStyle",
+      "name": "费曼复述",
+      "version": "2026.12.18",
+      "file": "plugins/style.feynman/2026.12.18/plugin.json",
+      "sha256": "7253f7f8f9003388767d2fe0ee4a49fede8f28ae3b0781fa4452a5fa5cd33512",
+      "size": 1487,
+      "permissions": {
+        "domains": []
+      },
+      "reason": "读法包要人工看过、用人工钥匙签名才能上架",
+      "checks": [
+        {
+          "name": "格式",
+          "ok": true
+        },
+        {
+          "name": "许可证",
+          "ok": true,
+          "detail": "CC0-1.0"
+        },
+        {
+          "name": "文字",
+          "ok": true,
+          "detail": "没有网址、邮箱，长度合规"
+        }
+      ],
+      "source": {
+        "kind": "own",
+        "url": "https://github.com/jinlin11234567-blip/duban-plugins/blob/main/sources/reading-styles/feynman.json"
+      },
+      "approvalMessage": "duban-plugin-approval/1\nstyle.feynman\nreadingStyle\n2026.12.18\n7253f7f8f9003388767d2fe0ee4a49fede8f28ae3b0781fa4452a5fa5cd33512\n"
+    },
+    {
+      "id": "style.socratic",
+      "type": "readingStyle",
+      "name": "苏格拉底追问",
+      "version": "2026.12.18",
+      "file": "plugins/style.socratic/2026.12.18/plugin.json",
+      "sha256": "2ba77a4181f762da946a6950041d9eb9186eecd1799f85e52f23670fb8ebbd59",
+      "size": 1358,
+      "permissions": {
+        "domains": []
+      },
+      "reason": "读法包要人工看过、用人工钥匙签名才能上架",
+      "checks": [
+        {
+          "name": "格式",
+          "ok": true
+        },
+        {
+          "name": "许可证",
+          "ok": true,
+          "detail": "CC0-1.0"
+        },
+        {
+          "name": "文字",
+          "ok": true,
+          "detail": "没有网址、邮箱，长度合规"
+        }
+      ],
+      "source": {
+        "kind": "own",
+        "url": "https://github.com/jinlin11234567-blip/duban-plugins/blob/main/sources/reading-styles/socratic.json"
+      },
+      "approvalMessage": "duban-plugin-approval/1\nstyle.socratic\nreadingStyle\n2026.12.18\n2ba77a4181f762da946a6950041d9eb9186eecd1799f85e52f23670fb8ebbd59\n"
+    }
+  ]
+}

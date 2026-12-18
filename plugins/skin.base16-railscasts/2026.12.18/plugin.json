@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-railscasts",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Railscasts",
+  "author": "Ryan Bates",
+  "description": "由 base16 配色方案「Railscasts」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#2b2b2b",
+      "ink": "#f9f7f3",
+      "ink-soft": "#d4cfc9",
+      "ink-faint": "#797977",
+      "line": "#444b61",
+      "surface": "#272935",
+      "surface-2": "#3a4055",
+      "accent": "#6d9cbe",
+      "accent-soft": "#384248",
+      "sel": "#3d4b54",
+      "hl": "#6b5a3f",
+      "ok": "#a5c261",
+      "bad": "#da4939",
+      "on-accent": "#2b2b2b"
+    }
+  }
+}

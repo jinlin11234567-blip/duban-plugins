@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-atelier-dune-light",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Atelier Dune Light",
+  "author": "Bram de Haan",
+  "description": "由 base16 配色方案「Atelier Dune Light」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#fefbec",
+      "ink": "#20201d",
+      "ink-soft": "#6e6b5e",
+      "ink-faint": "#8b8980",
+      "line": "#a29e88",
+      "surface": "#e8e4cf",
+      "surface-2": "#a6a28c",
+      "accent": "#6684e1",
+      "accent-soft": "#e6e8ea",
+      "sel": "#e0e3ea",
+      "hl": "#e2d7a0",
+      "ok": "#5a9e36",
+      "bad": "#d73737",
+      "on-accent": "#20201d"
+    }
+  }
+}

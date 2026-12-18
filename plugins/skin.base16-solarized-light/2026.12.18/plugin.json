@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-solarized-light",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Solarized Light",
+  "author": "Ethan Schoonover (modified by aramisgithub)",
+  "description": "由 base16 配色方案「Solarized Light」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#fdf6e3",
+      "ink": "#002b36",
+      "ink-soft": "#586e75",
+      "ink-faint": "#798c89",
+      "line": "#8e9d9e",
+      "surface": "#eee8d5",
+      "surface-2": "#93a1a1",
+      "accent": "#268bd2",
+      "accent-soft": "#dbe5e0",
+      "sel": "#d2e1e0",
+      "hl": "#e4d094",
+      "ok": "#7e9403",
+      "bad": "#dc322f",
+      "on-accent": "#000000"
+    }
+  }
+}

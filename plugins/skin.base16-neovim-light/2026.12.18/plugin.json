@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-neovim-light",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Neovim Light",
+  "author": "（方案没写作者）",
+  "description": "由 base16 配色方案「Neovim Light」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#e0e2ea",
+      "ink": "#07080d",
+      "ink-soft": "#2c2e33",
+      "ink-faint": "#4f5258",
+      "line": "#84878d",
+      "surface": "#eef1f8",
+      "surface-2": "#9b9ea4",
+      "accent": "#004c73",
+      "accent-soft": "#bccad7",
+      "sel": "#b3c4d2",
+      "hl": "#b7b098",
+      "ok": "#005523",
+      "bad": "#590008",
+      "on-accent": "#e0e2ea"
+    }
+  }
+}

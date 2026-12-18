@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-humanoid-light",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Humanoid light",
+  "author": "Thomas (tasmo) Friese",
+  "description": "由 base16 配色方案「Humanoid light」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#f8f8f2",
+      "ink": "#070708",
+      "ink-soft": "#60615d",
+      "ink-faint": "#898986",
+      "line": "#d5d5d0",
+      "surface": "#efefe9",
+      "surface-2": "#deded8",
+      "accent": "#0082c9",
+      "accent-soft": "#d0e5eb",
+      "sel": "#c6e0ea",
+      "hl": "#fae1ab",
+      "ok": "#388e3c",
+      "bad": "#b0151a",
+      "on-accent": "#070708"
+    }
+  }
+}

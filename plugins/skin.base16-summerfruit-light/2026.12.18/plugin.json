@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-summerfruit-light",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Summerfruit Light",
+  "author": "Christopher Corley",
+  "description": "由 base16 配色方案「Summerfruit Light」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#ffffff",
+      "ink": "#101010",
+      "ink-soft": "#151515",
+      "ink-faint": "#8c8c8c",
+      "line": "#c6c6c6",
+      "surface": "#e0e0e0",
+      "surface-2": "#d0d0d0",
+      "accent": "#3777e6",
+      "accent-soft": "#dfe9fb",
+      "sel": "#d7e4fa",
+      "hl": "#e2e1a6",
+      "ok": "#02ad17",
+      "bad": "#ff0086",
+      "on-accent": "#000000"
+    }
+  }
+}

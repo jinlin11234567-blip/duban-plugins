@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-edge-dark",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Edge Dark",
+  "author": "cjayross Tinted Theming",
+  "description": "由 base16 配色方案「Edge Dark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#262729",
+      "ink": "#e4e5e6",
+      "ink-soft": "#95989d",
+      "ink-faint": "#767778",
+      "line": "#414346",
+      "surface": "#313235",
+      "surface-2": "#3d3f42",
+      "accent": "#73b3e7",
+      "accent-soft": "#35434f",
+      "sel": "#3c4e5e",
+      "hl": "#5c5240",
+      "ok": "#a1bf78",
+      "bad": "#e77171",
+      "on-accent": "#262729"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-da-one-ocean",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Da One Ocean",
+  "author": "NNB",
+  "description": "由 base16 配色方案「Da One Ocean」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#171726",
+      "ink": "#ffffff",
+      "ink-soft": "#c8c8c8",
+      "ink-faint": "#878d96",
+      "line": "#626874",
+      "surface": "#22273d",
+      "surface-2": "#525866",
+      "accent": "#6bb8ff",
+      "accent-soft": "#283751",
+      "sel": "#2f4463",
+      "hl": "#5d3d3c",
+      "ok": "#98c379",
+      "bad": "#fa7883",
+      "on-accent": "#171726"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-pastelon-de-amarillos-dark",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Pastelón de Amarillos Dark",
+  "author": "Richard Martinez",
+  "description": "由 base16 配色方案「Pastelón de Amarillos Dark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#180d18",
+      "ink": "#fff7e6",
+      "ink-soft": "#c39a89",
+      "ink-faint": "#a0747c",
+      "line": "#5f3948",
+      "surface": "#2a1424",
+      "surface-2": "#432031",
+      "accent": "#5a9fe6",
+      "accent-soft": "#252a41",
+      "sel": "#2a3652",
+      "hl": "#5d4527",
+      "ok": "#3ccb83",
+      "bad": "#ff646a",
+      "on-accent": "#180d18"
+    }
+  }
+}

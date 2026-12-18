@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-terracotta-dark",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Terracotta Dark",
+  "author": "Alexander Rossell Hayes",
+  "description": "由 base16 配色方案「Terracotta Dark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#241d1a",
+      "ink": "#dcd2ce",
+      "ink-soft": "#a78e84",
+      "ink-faint": "#756d69",
+      "line": "#4c3d37",
+      "surface": "#362b27",
+      "surface-2": "#473933",
+      "accent": "#b0a4c3",
+      "accent-soft": "#40383c",
+      "sel": "#4b4349",
+      "hl": "#664f37",
+      "ok": "#b6c68a",
+      "bad": "#f6998f",
+      "on-accent": "#241d1a"
+    }
+  }
+}

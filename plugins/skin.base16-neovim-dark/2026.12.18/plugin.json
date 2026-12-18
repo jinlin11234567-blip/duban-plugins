@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-neovim-dark",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Neovim Dark",
+  "author": "（方案没写作者）",
+  "description": "由 base16 配色方案「Neovim Dark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#14161b",
+      "ink": "#eef1f8",
+      "ink-soft": "#c4c6cd",
+      "ink-faint": "#9b9ea4",
+      "line": "#66696f",
+      "surface": "#07080d",
+      "surface-2": "#4f5258",
+      "accent": "#a6dbff",
+      "accent-soft": "#313d49",
+      "sel": "#3d4d5b",
+      "hl": "#5a533f",
+      "ok": "#b3f6c0",
+      "bad": "#ffc0b9",
+      "on-accent": "#14161b"
+    }
+  }
+}

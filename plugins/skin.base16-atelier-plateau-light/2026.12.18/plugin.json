@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-atelier-plateau-light",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Atelier Plateau Light",
+  "author": "Bram de Haan",
+  "description": "由 base16 配色方案「Atelier Plateau Light」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#f4ecec",
+      "ink": "#1b1818",
+      "ink-soft": "#655d5d",
+      "ink-faint": "#7e7777",
+      "line": "#868181",
+      "surface": "#e7dfdf",
+      "surface-2": "#8a8585",
+      "accent": "#7272ca",
+      "accent-soft": "#dfd8e7",
+      "sel": "#dad4e5",
+      "hl": "#d7c0ae",
+      "ok": "#4b8b8b",
+      "bad": "#ca4949",
+      "on-accent": "#000000"
+    }
+  }
+}

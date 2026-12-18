@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-moonlight",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Moonlight",
+  "author": "Jeremy Swinarton",
+  "description": "由 base16 配色方案「Moonlight」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#212337",
+      "ink": "#b4a4f4",
+      "ink-soft": "#a1abe0",
+      "ink-faint": "#748cd6",
+      "line": "#616fab",
+      "surface": "#403c64",
+      "surface-2": "#373d5e",
+      "accent": "#40ffff",
+      "accent-soft": "#274f5f",
+      "sel": "#264556",
+      "hl": "#463e41",
+      "ok": "#2df4c0",
+      "bad": "#ff5370",
+      "on-accent": "#212337"
+    }
+  }
+}

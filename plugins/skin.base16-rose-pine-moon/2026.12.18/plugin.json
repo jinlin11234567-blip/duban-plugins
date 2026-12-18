@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-rose-pine-moon",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Rosé Pine Moon",
+  "author": "Emilia Dunfelt",
+  "description": "由 base16 配色方案「Rosé Pine Moon」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#232136",
+      "ink": "#e0def4",
+      "ink-soft": "#908caa",
+      "ink-faint": "#727086",
+      "line": "#494562",
+      "surface": "#2a273f",
+      "surface-2": "#393552",
+      "accent": "#c4a7e7",
+      "accent-soft": "#433c59",
+      "sel": "#504768",
+      "hl": "#5f4553",
+      "ok": "#3e8fb0",
+      "bad": "#eb6f92",
+      "on-accent": "#232136"
+    }
+  }
+}

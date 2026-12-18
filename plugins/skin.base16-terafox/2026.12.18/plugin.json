@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-terafox",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "terafox",
+  "author": "EdenEast",
+  "description": "由 base16 配色方案「terafox」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#152528",
+      "ink": "#eeeeee",
+      "ink-soft": "#e6eaea",
+      "ink-faint": "#6c7577",
+      "line": "#31464c",
+      "surface": "#1d3337",
+      "surface-2": "#254147",
+      "accent": "#5a93aa",
+      "accent-soft": "#233b42",
+      "sel": "#28444c",
+      "hl": "#5b4b42",
+      "ok": "#7aa4a1",
+      "bad": "#e85c51",
+      "on-accent": "#152528"
+    }
+  }
+}

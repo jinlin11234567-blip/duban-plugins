@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-tokyo-night-moon",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Tokyo Night Moon",
+  "author": "Ólafur Bjarki Bogason",
+  "description": "由 base16 配色方案「Tokyo Night Moon」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#222436",
+      "ink": "#c8d3f5",
+      "ink-soft": "#828bb8",
+      "ink-faint": "#6e748e",
+      "line": "#314070",
+      "surface": "#1e2030",
+      "surface-2": "#2d3f76",
+      "accent": "#82aaff",
+      "accent-soft": "#353f5e",
+      "sel": "#3d4a6e",
+      "hl": "#615949",
+      "ok": "#c3e88d",
+      "bad": "#ff757f",
+      "on-accent": "#222436"
+    }
+  }
+}

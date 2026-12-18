@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-digital-rain",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Digital Rain",
+  "author": "Nathan Byrd",
+  "description": "由 base16 配色方案「Digital Rain」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#000000",
+      "ink": "#d8e2dc",
+      "ink-soft": "#919893",
+      "ink-faint": "#7c8d7c",
+      "line": "#598d7d",
+      "surface": "#3b6656",
+      "surface-2": "#386a5f",
+      "accent": "#5482af",
+      "accent-soft": "#111a23",
+      "sel": "#182431",
+      "hl": "#322518",
+      "ok": "#64c83c",
+      "bad": "#c85a46",
+      "on-accent": "#000000"
+    }
+  }
+}

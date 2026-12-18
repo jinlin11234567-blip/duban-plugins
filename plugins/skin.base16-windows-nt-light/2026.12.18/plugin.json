@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-windows-nt-light",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Windows NT Light",
+  "author": "Fergus Collins",
+  "description": "由 base16 配色方案「Windows NT Light」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#ffffff",
+      "ink": "#000000",
+      "ink-soft": "#404040",
+      "ink-faint": "#8f8f8f",
+      "line": "#cfcfcf",
+      "surface": "#eaeaea",
+      "surface-2": "#d5d5d5",
+      "accent": "#000080",
+      "accent-soft": "#d6d6eb",
+      "sel": "#cccce6",
+      "hl": "#d3d3a6",
+      "ok": "#008000",
+      "bad": "#800000",
+      "on-accent": "#ffffff"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-atelier-lakeside-light",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Atelier Lakeside Light",
+  "author": "Bram de Haan",
+  "description": "由 base16 配色方案「Atelier Lakeside Light」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#ebf8ff",
+      "ink": "#161b1d",
+      "ink-soft": "#516d7b",
+      "ink-faint": "#818a8e",
+      "line": "#7a9eb0",
+      "surface": "#c1e4f6",
+      "surface-2": "#7ea2b4",
+      "accent": "#257fad",
+      "accent-soft": "#cbe5f2",
+      "sel": "#c3e0ef",
+      "hl": "#c9d2ab",
+      "ok": "#568c3b",
+      "bad": "#d22d72",
+      "on-accent": "#000000"
+    }
+  }
+}

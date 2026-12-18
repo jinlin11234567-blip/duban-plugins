@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-atelier-savanna",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Atelier Savanna",
+  "author": "Bram de Haan",
+  "description": "由 base16 配色方案「Atelier Savanna」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#171c19",
+      "ink": "#ecf4ee",
+      "ink-soft": "#78877d",
+      "ink-faint": "#686e6a",
+      "line": "#56645b",
+      "surface": "#232a25",
+      "surface-2": "#526057",
+      "accent": "#478c90",
+      "accent-soft": "#213231",
+      "sel": "#243b3a",
+      "hl": "#403923",
+      "ok": "#489963",
+      "bad": "#b16139",
+      "on-accent": "#000000"
+    }
+  }
+}

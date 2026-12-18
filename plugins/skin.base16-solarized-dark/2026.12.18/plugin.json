@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-solarized-dark",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Solarized Dark",
+  "author": "Ethan Schoonover (modified by aramisgithub)",
+  "description": "由 base16 配色方案「Solarized Dark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#002b36",
+      "ink": "#fdf6e3",
+      "ink-soft": "#839496",
+      "ink-faint": "#657b83",
+      "line": "#5c7279",
+      "surface": "#073642",
+      "surface-2": "#586e75",
+      "accent": "#268bd2",
+      "accent-soft": "#083e55",
+      "sel": "#0b4662",
+      "hl": "#364726",
+      "ok": "#859900",
+      "bad": "#dc322f",
+      "on-accent": "#000000"
+    }
+  }
+}

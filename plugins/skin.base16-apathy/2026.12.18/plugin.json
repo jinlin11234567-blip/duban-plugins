@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-apathy",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Apathy",
+  "author": "Jannik Siebert",
+  "description": "由 base16 配色方案「Apathy」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#031a16",
+      "ink": "#d2e7e4",
+      "ink-soft": "#5f9c92",
+      "ink-faint": "#566c68",
+      "line": "#1e564d",
+      "surface": "#0b342d",
+      "surface-2": "#184e45",
+      "accent": "#96883e",
+      "accent-soft": "#20301e",
+      "sel": "#2c3921",
+      "hl": "#15293c",
+      "ok": "#8f4f9e",
+      "bad": "#3e9688",
+      "on-accent": "#031a16"
+    }
+  }
+}

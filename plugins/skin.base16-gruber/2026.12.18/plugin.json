@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-gruber",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Gruber",
+  "author": "Patel, Nimai, colors from www.github.com/rexim/gruber-darke…",
+  "description": "由 base16 配色方案「Gruber」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#181818",
+      "ink": "#f5f5f5",
+      "ink-soft": "#e4e4ef",
+      "ink-faint": "#6c6c6c",
+      "line": "#4b484a",
+      "surface": "#453d41",
+      "surface-2": "#484848",
+      "accent": "#96a6c8",
+      "accent-soft": "#31343b",
+      "sel": "#3b4049",
+      "hl": "#5d5320",
+      "ok": "#73c936",
+      "bad": "#f43841",
+      "on-accent": "#181818"
+    }
+  }
+}

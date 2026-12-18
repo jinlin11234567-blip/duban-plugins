@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-serendipity-midnight",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Serendipity Midnight",
+  "author": "Micheal Andreuzza",
+  "description": "由 base16 配色方案「Serendipity Midnight」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#151726",
+      "ink": "#dee0ef",
+      "ink-soft": "#8d8f9e",
+      "ink-faint": "#6b6d7c",
+      "line": "#343645",
+      "surface": "#1c1e2d",
+      "surface-2": "#1c1e2d",
+      "accent": "#94b8ff",
+      "accent-soft": "#2e3751",
+      "sel": "#394463",
+      "hl": "#413a66",
+      "ok": "#5ba2d0",
+      "bad": "#ee8679",
+      "on-accent": "#151726"
+    }
+  }
+}

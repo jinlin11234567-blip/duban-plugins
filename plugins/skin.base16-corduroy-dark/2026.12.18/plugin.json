@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-corduroy-dark",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Corduroy Dark",
+  "author": "taysatte",
+  "description": "由 base16 配色方案「Corduroy Dark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#141016",
+      "ink": "#ddd8df",
+      "ink-soft": "#9a8d9e",
+      "ink-faint": "#7d7082",
+      "line": "#3d3442",
+      "surface": "#1b151e",
+      "surface-2": "#221a26",
+      "accent": "#dc92a3",
+      "accent-soft": "#3c2a32",
+      "sel": "#4c343d",
+      "hl": "#56443e",
+      "ok": "#55a0a0",
+      "bad": "#e8758a",
+      "on-accent": "#141016"
+    }
+  }
+}

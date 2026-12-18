@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-catppuccin-latte",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Catppuccin Latte",
+  "author": "（方案没写作者）",
+  "description": "由 base16 配色方案「Catppuccin Latte」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#eff1f5",
+      "ink": "#4c4f69",
+      "ink-soft": "#66697f",
+      "ink-faint": "#808396",
+      "line": "#c7cbd6",
+      "surface": "#e6e9ef",
+      "surface-2": "#ccd0da",
+      "accent": "#1e66f5",
+      "accent-soft": "#cedbf5",
+      "sel": "#c5d5f5",
+      "hl": "#e9cea9",
+      "ok": "#419c2e",
+      "bad": "#d20f39",
+      "on-accent": "#ffffff"
+    }
+  }
+}

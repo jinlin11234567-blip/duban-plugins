@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-ocean",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Ocean",
+  "author": "Chris Kempson",
+  "description": "由 base16 配色方案「Ocean」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#2b303b",
+      "ink": "#eff1f5",
+      "ink-soft": "#a7adba",
+      "ink-faint": "#797d85",
+      "line": "#56626d",
+      "surface": "#343d46",
+      "surface-2": "#4f5b66",
+      "accent": "#8fa1b3",
+      "accent-soft": "#3f4753",
+      "sel": "#47505d",
+      "hl": "#655f53",
+      "ok": "#a3be8c",
+      "bad": "#bf616a",
+      "on-accent": "#2b303b"
+    }
+  }
+}

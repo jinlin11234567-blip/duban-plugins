@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-qualia",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Qualia",
+  "author": "isaacwhanson",
+  "description": "由 base16 配色方案「Qualia」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#101010",
+      "ink": "#c0c0c0",
+      "ink-soft": "#808080",
+      "ink-faint": "#646464",
+      "line": "#454545",
+      "surface": "#454545",
+      "surface-2": "#454545",
+      "accent": "#50cacd",
+      "accent-soft": "#1d3536",
+      "sel": "#224445",
+      "hl": "#503c4d",
+      "ok": "#80c990",
+      "bad": "#efa6a2",
+      "on-accent": "#101010"
+    }
+  }
+}

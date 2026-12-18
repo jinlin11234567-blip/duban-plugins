@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-gigavolt",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Gigavolt",
+  "author": "Aidan Swope",
+  "description": "由 base16 配色方案「Gigavolt」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#202126",
+      "ink": "#f2fbff",
+      "ink-soft": "#cad3ff",
+      "ink-faint": "#a1d2e6",
+      "line": "#6f7c92",
+      "surface": "#2d303d",
+      "surface-2": "#5a576e",
+      "accent": "#40bfff",
+      "accent-soft": "#264151",
+      "sel": "#294d63",
+      "hl": "#635928",
+      "ok": "#f2e6a9",
+      "bad": "#ff661a",
+      "on-accent": "#202126"
+    }
+  }
+}

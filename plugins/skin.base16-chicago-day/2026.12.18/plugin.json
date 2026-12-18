@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-chicago-day",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Chicago Day",
+  "author": "Wendell, Ryan",
+  "description": "由 base16 配色方案「Chicago Day」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#e8f0ea",
+      "ink": "#1e2a24",
+      "ink-soft": "#4b5a51",
+      "ink-faint": "#7b857f",
+      "line": "#abc0b4",
+      "surface": "#d1e0d7",
+      "surface-2": "#b9d0c3",
+      "accent": "#522398",
+      "accent-soft": "#d0cfdd",
+      "sel": "#cac7da",
+      "hl": "#cbca98",
+      "ok": "#009b3a",
+      "bad": "#c60c30",
+      "on-accent": "#e8f0ea"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-horizon-dark",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Horizon Dark",
+  "author": "Michaël Ball",
+  "description": "由 base16 配色方案「Horizon Dark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1c1e26",
+      "ink": "#e3e6ee",
+      "ink-soft": "#9da0a2",
+      "ink-faint": "#6f6f70",
+      "line": "#42434d",
+      "surface": "#232530",
+      "surface-2": "#2e303e",
+      "accent": "#df5273",
+      "accent-soft": "#432835",
+      "sel": "#532d3c",
+      "hl": "#5b4d47",
+      "ok": "#efaf8e",
+      "bad": "#e93c58",
+      "on-accent": "#000000"
+    }
+  }
+}

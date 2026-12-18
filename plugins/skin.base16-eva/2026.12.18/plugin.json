@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-eva",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Eva",
+  "author": "kjakapat",
+  "description": "由 base16 配色方案「Eva」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#2a3b4d",
+      "ink": "#ffffff",
+      "ink-soft": "#d6d7d9",
+      "ink-faint": "#7f8994",
+      "line": "#4e6e8e",
+      "surface": "#3d566f",
+      "surface-2": "#4b6988",
+      "accent": "#15f4ee",
+      "accent-soft": "#26606d",
+      "sel": "#246f7a",
+      "hl": "#6a7655",
+      "ok": "#66ff66",
+      "bad": "#c4676c",
+      "on-accent": "#2a3b4d"
+    }
+  }
+}

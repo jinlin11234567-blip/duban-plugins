@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-lichen-chartreuse-dark",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Lichen Chartreuse Dark",
+  "author": "Aaron Colichia",
+  "description": "由 base16 配色方案「Lichen Chartreuse Dark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#151613",
+      "ink": "#fcfcfa",
+      "ink-soft": "#a0a598",
+      "ink-faint": "#899282",
+      "line": "#556540",
+      "surface": "#1c1e1a",
+      "surface-2": "#3e5123",
+      "accent": "#78adc4",
+      "accent-soft": "#293436",
+      "sel": "#314045",
+      "hl": "#444e35",
+      "ok": "#83bda5",
+      "bad": "#e28b82",
+      "on-accent": "#151613"
+    }
+  }
+}

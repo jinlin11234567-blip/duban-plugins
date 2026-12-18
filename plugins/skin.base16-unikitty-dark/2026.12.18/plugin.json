@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-unikitty-dark",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Unikitty Dark",
+  "author": "Josh W Lewis (@joshwlewis)",
+  "description": "由 base16 配色方案「Unikitty Dark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#2e2a31",
+      "ink": "#f5f4f7",
+      "ink-soft": "#9f9da2",
+      "ink-faint": "#838085",
+      "line": "#6f6c71",
+      "surface": "#4a464d",
+      "surface-2": "#666369",
+      "accent": "#796af5",
+      "accent-soft": "#3d3758",
+      "sel": "#433c68",
+      "hl": "#624727",
+      "ok": "#17ad98",
+      "bad": "#db2a8b",
+      "on-accent": "#000000"
+    }
+  }
+}

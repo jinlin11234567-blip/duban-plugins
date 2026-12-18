@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-sequoia-moonlight-light",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Sequoia Moonlight Light",
+  "author": "Micheal Andreuzza",
+  "description": "由 base16 配色方案「Sequoia Moonlight Light」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#edeef2",
+      "ink": "#0f1014",
+      "ink-soft": "#42434e",
+      "ink-faint": "#565760",
+      "line": "#b8b9bf",
+      "surface": "#e2e3e8",
+      "surface-2": "#e2e3e8",
+      "accent": "#9a5fd9",
+      "accent-soft": "#e0d7ee",
+      "sel": "#dcd1ed",
+      "hl": "#bfc0c7",
+      "ok": "#4a85d4",
+      "bad": "#c94da8",
+      "on-accent": "#000000"
+    }
+  }
+}

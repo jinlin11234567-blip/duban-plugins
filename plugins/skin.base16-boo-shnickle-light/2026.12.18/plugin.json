@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-boo-shnickle-light",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "boo-shnickle-light",
+  "author": "boo-shnickle (@boo_shnickle)",
+  "description": "由 base16 配色方案「boo-shnickle-light」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#ffffcc",
+      "ink": "#191914",
+      "ink-soft": "#5b5b49",
+      "ink-faint": "#8c8c70",
+      "line": "#b3b38f",
+      "surface": "#dedeb2",
+      "surface-2": "#bdbd97",
+      "accent": "#858594",
+      "accent-soft": "#ebebc3",
+      "sel": "#f2f2cf",
+      "hl": "#fffaba",
+      "ok": "#8a985d",
+      "bad": "#af8572",
+      "on-accent": "#191914"
+    }
+  }
+}

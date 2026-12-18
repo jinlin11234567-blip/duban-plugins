@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-monokai",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Monokai",
+  "author": "Wimer Hazenberg",
+  "description": "由 base16 配色方案「Monokai」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#272822",
+      "ink": "#f9f8f5",
+      "ink-soft": "#a59f85",
+      "ink-faint": "#777772",
+      "line": "#565448",
+      "surface": "#383830",
+      "surface-2": "#49483e",
+      "accent": "#66d9ef",
+      "accent-soft": "#344b4b",
+      "sel": "#395a5b",
+      "hl": "#65553b",
+      "ok": "#a6e22e",
+      "bad": "#f92672",
+      "on-accent": "#272822"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-atelier-seaside-light",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Atelier Seaside Light",
+  "author": "Bram de Haan",
+  "description": "由 base16 配色方案「Atelier Seaside Light」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#f4fbf4",
+      "ink": "#131513",
+      "ink-soft": "#5e6e5e",
+      "ink-faint": "#888d88",
+      "line": "#88a288",
+      "surface": "#cfe8cf",
+      "surface-2": "#8ca68c",
+      "accent": "#3d62f5",
+      "accent-soft": "#d7e3f4",
+      "sel": "#cfdcf4",
+      "hl": "#d4d8a8",
+      "ok": "#29a329",
+      "bad": "#e6193c",
+      "on-accent": "#f4fbf4"
+    }
+  }
+}

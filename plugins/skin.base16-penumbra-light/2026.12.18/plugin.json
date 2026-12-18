@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-penumbra-light",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Penumbra Light",
+  "author": "Neal McKee",
+  "description": "由 base16 配色方案「Penumbra Light」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#efe8dd",
+      "ink": "#2c2e31",
+      "ink-soft": "#5e6063",
+      "ink-faint": "#82807d",
+      "line": "#c8c4be",
+      "surface": "#dfd9d0",
+      "surface-2": "#d1ccc5",
+      "accent": "#0082b5",
+      "accent-soft": "#c9d8d7",
+      "sel": "#bfd4d5",
+      "hl": "#d0c799",
+      "ok": "#509259",
+      "bad": "#bb626b",
+      "on-accent": "#000000"
+    }
+  }
+}

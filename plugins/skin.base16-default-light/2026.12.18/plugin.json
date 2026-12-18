@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-default-light",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Default Light",
+  "author": "Chris Kempson",
+  "description": "由 base16 配色方案「Default Light」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#f8f8f8",
+      "ink": "#181818",
+      "ink-soft": "#585858",
+      "ink-faint": "#888888",
+      "line": "#cecece",
+      "surface": "#e8e8e8",
+      "surface-2": "#d8d8d8",
+      "accent": "#ab4642",
+      "accent-soft": "#ecdcdb",
+      "sel": "#dfe9ed",
+      "hl": "#f8e8d1",
+      "ok": "#86965b",
+      "bad": "#ab4642",
+      "on-accent": "#f8f8f8"
+    }
+  }
+}

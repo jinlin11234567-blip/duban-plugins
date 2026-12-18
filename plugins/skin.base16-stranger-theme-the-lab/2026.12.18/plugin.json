@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-stranger-theme-the-lab",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Stranger Theme The Lab",
+  "author": "Stranger Theme",
+  "description": "由 base16 配色方案「Stranger Theme The Lab」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1a1d26",
+      "ink": "#ffffff",
+      "ink-soft": "#b0b5bc",
+      "ink-faint": "#73879c",
+      "line": "#4d5561",
+      "surface": "#2e313a",
+      "surface-2": "#3c3f48",
+      "accent": "#7fdbff",
+      "accent-soft": "#2e4351",
+      "sel": "#365263",
+      "hl": "#5f561b",
+      "ok": "#2ecc40",
+      "bad": "#ff4136",
+      "on-accent": "#1a1d26"
+    }
+  }
+}

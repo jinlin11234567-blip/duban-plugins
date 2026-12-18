@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-classic-light",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Classic Light",
+  "author": "Jason Heeris",
+  "description": "由 base16 配色方案「Classic Light」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#f5f5f5",
+      "ink": "#151515",
+      "ink-soft": "#505050",
+      "ink-faint": "#898989",
+      "line": "#c6c6c6",
+      "surface": "#e0e0e0",
+      "surface-2": "#d0d0d0",
+      "accent": "#aa759f",
+      "accent-soft": "#e9e1e7",
+      "sel": "#d9e4e8",
+      "hl": "#f5e2c8",
+      "ok": "#7e934f",
+      "bad": "#ac4142",
+      "on-accent": "#151515"
+    }
+  }
+}

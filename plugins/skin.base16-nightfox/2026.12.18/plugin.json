@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-nightfox",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "nightfox",
+  "author": "EdenEast",
+  "description": "由 base16 配色方案「nightfox」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#192330",
+      "ink": "#e4e4e5",
+      "ink-soft": "#cdcecf",
+      "ink-faint": "#6e747c",
+      "line": "#374254",
+      "surface": "#212e3f",
+      "surface-2": "#29394f",
+      "accent": "#719cd6",
+      "accent-soft": "#2b3b51",
+      "sel": "#32455e",
+      "hl": "#535244",
+      "ok": "#81b29a",
+      "bad": "#c94f6d",
+      "on-accent": "#192330"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-darkviolet",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Dark Violet",
+  "author": "ruler501",
+  "description": "由 base16 配色方案「Dark Violet」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#000000",
+      "ink": "#b08ae6",
+      "ink-soft": "#a366ff",
+      "ink-faint": "#6a538a",
+      "line": "#4a2f65",
+      "surface": "#231a40",
+      "surface-2": "#3c2950",
+      "accent": "#7e5ce6",
+      "accent-soft": "#19122e",
+      "sel": "#120f3d",
+      "hl": "#422a42",
+      "ok": "#4595e6",
+      "bad": "#a82ee6",
+      "on-accent": "#ffffff"
+    }
+  }
+}

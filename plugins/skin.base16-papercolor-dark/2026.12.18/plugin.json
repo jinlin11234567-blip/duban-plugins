@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-papercolor-dark",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "PaperColor Dark",
+  "author": "Jon Leopard Tinted Theming based on PaperColor Theme",
+  "description": "由 base16 配色方案「PaperColor Dark」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1c1c1c",
+      "ink": "#d0d0d0",
+      "ink-soft": "#9e9e9e",
+      "ink-faint": "#6f6f6f",
+      "line": "#494949",
+      "surface": "#363636",
+      "surface-2": "#424242",
+      "accent": "#5fafd7",
+      "accent-soft": "#293941",
+      "sel": "#2f4550",
+      "hl": "#604814",
+      "ok": "#5faf5f",
+      "bad": "#ff5faf",
+      "on-accent": "#1c1c1c"
+    }
+  }
+}

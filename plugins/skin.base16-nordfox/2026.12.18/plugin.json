@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-nordfox",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "nordfox",
+  "author": "EdenEast",
+  "description": "由 base16 配色方案「nordfox」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#2e3440",
+      "ink": "#e7ecf4",
+      "ink-soft": "#cdcecf",
+      "ink-faint": "#7f858f",
+      "line": "#454f68",
+      "surface": "#39404f",
+      "surface-2": "#444c5e",
+      "accent": "#81a1c1",
+      "accent-soft": "#3f4a5a",
+      "sel": "#455364",
+      "hl": "#676157",
+      "ok": "#a3be8c",
+      "bad": "#bf616a",
+      "on-accent": "#2e3440"
+    }
+  }
+}

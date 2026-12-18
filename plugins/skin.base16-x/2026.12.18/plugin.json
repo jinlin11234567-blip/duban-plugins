@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-x",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "X",
+  "author": "xscriptor",
+  "description": "由 base16 配色方案「X」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#050505",
+      "ink": "#f9f4ff",
+      "ink-soft": "#8a878e",
+      "ink-faint": "#6b686e",
+      "line": "#38363a",
+      "surface": "#161616",
+      "surface-2": "#222123",
+      "accent": "#fd9353",
+      "accent-soft": "#372115",
+      "sel": "#4a2d1b",
+      "hl": "#4f4822",
+      "ok": "#7bd88f",
+      "bad": "#fc618d",
+      "on-accent": "#050505"
+    }
+  }
+}

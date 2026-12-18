@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-helios",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Helios",
+  "author": "Alex Meyer",
+  "description": "由 base16 配色方案「Helios」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1d2021",
+      "ink": "#e5e5e5",
+      "ink-soft": "#cdcdcd",
+      "ink-faint": "#6f7579",
+      "line": "#5b6164",
+      "surface": "#383c3e",
+      "surface-2": "#53585b",
+      "accent": "#1e8bac",
+      "accent-soft": "#1d353d",
+      "sel": "#1d3e48",
+      "hl": "#5d461f",
+      "ok": "#88b92d",
+      "bad": "#d72638",
+      "on-accent": "#000000"
+    }
+  }
+}

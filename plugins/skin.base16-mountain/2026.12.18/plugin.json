@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-mountain",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Mountain",
+  "author": "gnsfujiwara",
+  "description": "由 base16 配色方案「Mountain」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#0f0f0f",
+      "ink": "#f0f0f0",
+      "ink-soft": "#cacaca",
+      "ink-faint": "#646464",
+      "line": "#2c2c2c",
+      "surface": "#191919",
+      "surface-2": "#262626",
+      "accent": "#8f8aac",
+      "accent-soft": "#29282e",
+      "sel": "#33313b",
+      "hl": "#3e3d34",
+      "ok": "#8aac8b",
+      "bad": "#ac8a8c",
+      "on-accent": "#0f0f0f"
+    }
+  }
+}

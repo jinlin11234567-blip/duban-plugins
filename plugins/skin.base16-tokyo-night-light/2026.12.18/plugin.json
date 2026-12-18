@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-tokyo-night-light",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Tokyo Night Light",
+  "author": "Michaël Ball",
+  "description": "由 base16 配色方案「Tokyo Night Light」改成的浅色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#d5d6db",
+      "ink": "#1a1b26",
+      "ink-soft": "#4c505e",
+      "ink-faint": "#707179",
+      "line": "#c9cbd1",
+      "surface": "#cbccd1",
+      "surface-2": "#dfe0e5",
+      "accent": "#34548a",
+      "accent-soft": "#bbc1ce",
+      "sel": "#b5bccb",
+      "hl": "#92afb7",
+      "ok": "#485e30",
+      "bad": "#343b58",
+      "on-accent": "#d5d6db"
+    }
+  }
+}

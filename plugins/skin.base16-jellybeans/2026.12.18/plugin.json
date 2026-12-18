@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "skin.base16-jellybeans",
+  "type": "skin",
+  "version": "2026.12.18",
+  "name": "Jellybeans",
+  "author": "FredHappyface converted to Base16 by",
+  "description": "由 base16 配色方案「Jellybeans」改成的深色皮肤。",
+  "homepage": "https://github.com/tinted-theming/schemes",
+  "license": "MIT",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#121212",
+      "ink": "#ffffff",
+      "ink-soft": "#cdcdcd",
+      "ink-faint": "#c5c5c5",
+      "line": "#bfbfbf",
+      "surface": "#727272",
+      "surface-2": "#707070",
+      "accent": "#b1d8f6",
+      "accent-soft": "#323a40",
+      "sel": "#3f4952",
+      "hl": "#594f3d",
+      "ok": "#bddeab",
+      "bad": "#ffa1a1",
+      "on-accent": "#121212"
+    }
+  }
+}
