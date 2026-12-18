@@ -1,10 +1,10 @@
 # 插件机器人报告
 
-- 时间：2026-12-18T16:49:39Z
-- 清单编号（seq）：1
+- 时间：2026-12-18T16:51:12Z
+- 清单编号（seq）：2
 - 上架：364 个（皮肤 361、书库 3、读法包 0）
-- 这次：新上架 364、更新 0、下架 0、待人工看 4
-- 联网：18 个请求，2.6 MB，用时 30 秒
+- 这次：新上架 0、更新 0、下架 0、待人工看 4
+- 联网：12 个请求，1.5 MB，用时 18 秒
 
 ## 各来源
 
@@ -18,10 +18,10 @@
 
 | 书库 | 来源 | 结果 | 说明 | 请求数 |
 |---|---|---|---|---|
-| 古腾堡计划（library.gutenberg） | 我们挑的书库 | 新上架 | 会连 *.gutenberg.org | 5 |
-| 古腾堡计划（新版书目）（library.gutenberg-opds2） | 我们挑的书库 | 新上架 | 会连 *.gutenberg.org、*.pglaf.org | 2 |
+| 古腾堡计划（library.gutenberg） | 我们挑的书库 | 照旧 | 会连 *.gutenberg.org | 1 |
+| 古腾堡计划（新版书目）（library.gutenberg-opds2） | 我们挑的书库 | 照旧 | 会连 *.gutenberg.org、*.pglaf.org | 1 |
 | 互联网档案馆（library.internet-archive） | 我们挑的书库 | 没上 | 入口：连不上（网络错误） | 1 |
-| 英文维基文库（library.wikisource-en） | 我们挑的书库 | 新上架 | 会连 *.ws-export.wmcloud.org | 2 |
+| 英文维基文库（library.wikisource-en） | 我们挑的书库 | 照旧 | 会连 *.ws-export.wmcloud.org | 1 |
 | Feedbooks 公版书（library.feedbooks-pd） | 我们挑的书库 | 没上 | 入口：地址不存在了（404） | 1 |
 | Standard Ebooks（library.standard-ebooks） | 我们挑的书库 | 没上 | 入口：要登录（服务器回 401） | 1 |
 
@@ -39,8 +39,8 @@
 |---|---|---|---|
 | 讲给孩子听（style.child@2026.12.18） | 我们写的读法包 | 待人工看 | 读法包要人工看过、用人工钥匙签名才能上架 |
 | 辩论对手（style.debate@2026.12.18） | 我们写的读法包 | 待人工看 | 读法包要人工看过、用人工钥匙签名才能上架 |
-| 费曼复述（style.feynman@2026.12.18） | 我们写的读法包 | 待人工看 | 读法包要人工看过、用人工钥匙签名才能上架 |
-| 苏格拉底追问（style.socratic@2026.12.18） | 我们写的读法包 | 待人工看 | 读法包要人工看过、用人工钥匙签名才能上架 |
+| 费曼复述（style.feynman@2026.12.18.1） | 我们写的读法包 | 待人工看 | 读法包要人工看过、用人工钥匙签名才能上架 |
+| 苏格拉底追问（style.socratic@2026.12.18.1） | 我们写的读法包 | 待人工看 | 读法包要人工看过、用人工钥匙签名才能上架 |
 
 ## GitHub 上的插件
 
@@ -52,8 +52,8 @@
 
 - 讲给孩子听（style.child@2026.12.18）：读法包要人工看过、用人工钥匙签名才能上架
 - 辩论对手（style.debate@2026.12.18）：读法包要人工看过、用人工钥匙签名才能上架
-- 费曼复述（style.feynman@2026.12.18）：读法包要人工看过、用人工钥匙签名才能上架
-- 苏格拉底追问（style.socratic@2026.12.18）：读法包要人工看过、用人工钥匙签名才能上架
+- 费曼复述（style.feynman@2026.12.18.1）：读法包要人工看过、用人工钥匙签名才能上架
+- 苏格拉底追问（style.socratic@2026.12.18.1）：读法包要人工看过、用人工钥匙签名才能上架
 
 ## 备注
 
@@ -71,12 +71,12 @@
 
 ## 各网站的请求数
 
-- www.gutenberg.org：6
 - api.github.com：4
-- ws-export.wmcloud.org：2
 - codeload.github.com：1
 - registry.thoriumreader.com：1
+- www.gutenberg.org：1
 - opds-test.pglaf.org：1
 - bookserver.archive.org：1
+- ws-export.wmcloud.org：1
 - catalog.feedbooks.com：1
 - standardebooks.org：1

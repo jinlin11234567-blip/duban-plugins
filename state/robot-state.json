@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "seq": 1,
+  "seq": 2,
   "items": {
     "style.child": {
       "version": "2026.12.18",
@@ -13,13 +13,13 @@
       "sourceKind": "own"
     },
     "style.feynman": {
-      "version": "2026.12.18",
-      "contentHash": "f84c17d09e2b5ef231db2422d906193b19c53e604de2b4a26047b11932949d84",
+      "version": "2026.12.18.1",
+      "contentHash": "3186d506ecdf6beabe057c584e1cb5ebe1350fd39d155c8e746ae5baa01bb158",
       "sourceKind": "own"
     },
     "style.socratic": {
-      "version": "2026.12.18",
-      "contentHash": "3afeaf7d262fc9c00c0d3278bcd3f3c60c721fec5f259eb60c56e50ce35c9084",
+      "version": "2026.12.18.1",
+      "contentHash": "51ba90a8d622de4a3e52ae5cf85b03974e6628ae9243cdf8294202c8c7a00564",
       "sourceKind": "own"
     },
     "library.gutenberg": {
@@ -2261,5 +2261,5 @@
       "listedVersion": "2026.12.18"
     }
   },
-  "lastRun": "2026-12-18T16:49:39Z"
+  "lastRun": "2026-12-18T16:51:12Z"
 }

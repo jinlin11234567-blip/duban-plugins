@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T16:49:39Z",
+  "generatedAt": "2026-12-18T16:51:12Z",
   "items": [
     {
       "id": "style.child",
@@ -73,10 +73,10 @@
       "id": "style.feynman",
       "type": "readingStyle",
       "name": "费曼复述",
-      "version": "2026.12.18",
-      "file": "plugins/style.feynman/2026.12.18/plugin.json",
-      "sha256": "7253f7f8f9003388767d2fe0ee4a49fede8f28ae3b0781fa4452a5fa5cd33512",
-      "size": 1487,
+      "version": "2026.12.18.1",
+      "file": "plugins/style.feynman/2026.12.18.1/plugin.json",
+      "sha256": "a7420bd714f479ac9313f73665a3bd88b2ab7ec849debbb3e8d51ecc279adde8",
+      "size": 1498,
       "permissions": {
         "domains": []
       },
@@ -101,16 +101,16 @@
         "kind": "own",
         "url": "https://github.com/jinlin11234567-blip/duban-plugins/blob/main/sources/reading-styles/feynman.json"
       },
-      "approvalMessage": "duban-plugin-approval/1\nstyle.feynman\nreadingStyle\n2026.12.18\n7253f7f8f9003388767d2fe0ee4a49fede8f28ae3b0781fa4452a5fa5cd33512\n"
+      "approvalMessage": "duban-plugin-approval/1\nstyle.feynman\nreadingStyle\n2026.12.18.1\na7420bd714f479ac9313f73665a3bd88b2ab7ec849debbb3e8d51ecc279adde8\n"
     },
     {
       "id": "style.socratic",
       "type": "readingStyle",
       "name": "苏格拉底追问",
-      "version": "2026.12.18",
-      "file": "plugins/style.socratic/2026.12.18/plugin.json",
-      "sha256": "2ba77a4181f762da946a6950041d9eb9186eecd1799f85e52f23670fb8ebbd59",
-      "size": 1358,
+      "version": "2026.12.18.1",
+      "file": "plugins/style.socratic/2026.12.18.1/plugin.json",
+      "sha256": "b686b283f849e2bbd39d5b5c952258abc3b889df8c3b8a771f5363c9b9c2abdb",
+      "size": 1363,
       "permissions": {
         "domains": []
       },
@@ -135,7 +135,7 @@
         "kind": "own",
         "url": "https://github.com/jinlin11234567-blip/duban-plugins/blob/main/sources/reading-styles/socratic.json"
       },
-      "approvalMessage": "duban-plugin-approval/1\nstyle.socratic\nreadingStyle\n2026.12.18\n2ba77a4181f762da946a6950041d9eb9186eecd1799f85e52f23670fb8ebbd59\n"
+      "approvalMessage": "duban-plugin-approval/1\nstyle.socratic\nreadingStyle\n2026.12.18.1\nb686b283f849e2bbd39d5b5c952258abc3b889df8c3b8a771f5363c9b9c2abdb\n"
     }
   ]
 }
