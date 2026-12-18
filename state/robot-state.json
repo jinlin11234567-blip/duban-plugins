@@ -1,26 +1,30 @@
 {
   "format": 1,
-  "seq": 2,
+  "seq": 3,
   "items": {
     "style.child": {
       "version": "2026.12.18",
       "contentHash": "135f64bf90275261450b534b6fea68130af6e5b51b1e58d779f7409b5288ecfc",
-      "sourceKind": "own"
+      "sourceKind": "own",
+      "listedVersion": "2026.12.18"
     },
     "style.debate": {
       "version": "2026.12.18",
       "contentHash": "1a769437e4d90328b7ebf5de82570dd800eb2c1c20e2bc952fef1b7b830df169",
-      "sourceKind": "own"
+      "sourceKind": "own",
+      "listedVersion": "2026.12.18"
     },
     "style.feynman": {
       "version": "2026.12.18.1",
       "contentHash": "3186d506ecdf6beabe057c584e1cb5ebe1350fd39d155c8e746ae5baa01bb158",
-      "sourceKind": "own"
+      "sourceKind": "own",
+      "listedVersion": "2026.12.18.1"
     },
     "style.socratic": {
       "version": "2026.12.18.1",
       "contentHash": "51ba90a8d622de4a3e52ae5cf85b03974e6628ae9243cdf8294202c8c7a00564",
-      "sourceKind": "own"
+      "sourceKind": "own",
+      "listedVersion": "2026.12.18.1"
     },
     "library.gutenberg": {
       "fullCheckAt": "2026-12-18T16:49:39Z",
@@ -2261,5 +2265,5 @@
       "listedVersion": "2026.12.18"
     }
   },
-  "lastRun": "2026-12-18T16:51:12Z"
+  "lastRun": "2026-12-18T17:12:47Z"
 }
