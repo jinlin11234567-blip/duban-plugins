@@ -1,0 +1,5 @@
+{
+  "说明": "读伴里内置的两把公钥（base64 的 32 字节）。auto 是机器人的自动钥匙，human 是人工审核钥匙。生成钥匙（robot/keygen.mjs）以后填进来，同时填进读伴的 src/plugins/keys.ts。机器人用 human 核对 approvals/ 里的人工签名，用 auto 核对 DUBAN_AUTO_KEY 没放错。",
+  "auto": "+Tc7t+hjBrhAa6N2LdcUfoJGwISzZ766oPxuSq7K674=",
+  "human": "qkkSdG9NLZ3XyTMVidhi4vQwWvMaLxT0BsuX8ZhfmsQ="
+}

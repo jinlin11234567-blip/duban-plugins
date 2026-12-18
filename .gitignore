@@ -1,0 +1,11 @@
+# 钥匙绝不能进仓库（私钥只放 GitHub Secret 和 Mac 的钥匙串）
+*.key
+*.seed
+.env
+.env.*
+# 系统和编辑器的杂物
+.DS_Store
+node_modules/
+# 自己试跑时放的临时目录
+/tmp/
+/out/

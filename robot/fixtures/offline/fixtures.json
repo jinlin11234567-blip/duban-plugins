@@ -1,0 +1,352 @@
+{
+ "https://books.classics-test.org/opds/": {
+  "type": "application/atom+xml;profile=opds-catalog",
+  "body": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:opds=\"http://opds-spec.org/2010/catalog\">\n<title>古典测试书库</title>\n<link rel=\"search\" type=\"application/opensearchdescription+xml\" href=\"https://books.classics-test.org/search.xml\"/>\n<entry><title>Popular</title><link rel=\"subsection\" type=\"application/atom+xml;profile=opds-catalog\" href=\"/opds/popular.xml\"/></entry>\n<entry><title>Authors</title><link rel=\"subsection\" type=\"application/atom+xml;profile=opds-catalog\" href=\"/opds/authors.xml\"/></entry>\n</feed>\n"
+ },
+ "https://books.classics-test.org/opds/popular.xml": {
+  "type": "application/atom+xml;profile=opds-catalog",
+  "body": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:opds=\"http://opds-spec.org/2010/catalog\">\n<title>Popular</title>\n<entry><title>河上的钟声</title><author><name>柳岸</name></author><dcterms:issued>1872</dcterms:issued><dcterms:language>zh</dcterms:language><link rel=\"http://opds-spec.org/acquisition\" type=\"application/epub+zip\" length=\"2000\" href=\"https://books.classics-test.org/get/1.epub\"/></entry>\n<entry><title>The Clockmaker's Garden</title><author><name>Ada Hollow</name></author><dcterms:issued>1901</dcterms:issued><dcterms:language>en</dcterms:language><link rel=\"http://opds-spec.org/acquisition\" type=\"application/epub+zip\" href=\"https://books.classics-test.org/get/2.epub\"/></entry>\n<entry><title>Notes from a Salt Road</title><author><name>Ben Marsh</name></author><dcterms:issued>1925</dcterms:issued><dcterms:language>en</dcterms:language><link rel=\"http://opds-spec.org/acquisition\" type=\"application/epub+zip\" href=\"https://books.classics-test.org/get/3.epub\"/></entry>\n</feed>\n"
+ },
+ "https://books.classics-test.org/get/1.epub": {
+  "redirect": "https://cdn.classics-files.net/1.epub"
+ },
+ "https://cdn.classics-files.net/1.epub": {
+  "type": "application/epub+zip",
+  "zip": {
+   "mimetype": "application/epub+zip",
+   "META-INF/container.xml": "<?xml version=\"1.0\"?><container version=\"1.0\" xmlns=\"urn:oasis:names:tc:opendocument:xmlns:container\"><rootfiles><rootfile full-path=\"c.opf\" media-type=\"application/oebps-package+xml\"/></rootfiles></container>",
+   "c.opf": "<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>河上的钟声</dc:title></metadata></package>"
+  }
+ },
+ "https://catalog.oldprint-test.org/opds2/": {
+  "type": "application/opds+json",
+  "json": {
+   "metadata": {
+    "title": "老印本测试书库"
+   },
+   "links": [
+    {
+     "rel": "self",
+     "href": "https://catalog.oldprint-test.org/opds2/",
+     "type": "application/opds+json"
+    },
+    {
+     "rel": "search",
+     "href": "https://catalog.oldprint-test.org/opds2/search{?query}",
+     "type": "application/opds+json",
+     "templated": true
+    }
+   ],
+   "groups": [
+    {
+     "metadata": {
+      "title": "最近加入"
+     },
+     "publications": [
+      {
+       "metadata": {
+        "title": "山中旅记",
+        "author": "石径",
+        "published": "1898",
+        "language": "zh"
+       },
+       "links": [
+        {
+         "rel": "http://opds-spec.org/acquisition/open-access",
+         "href": "https://catalog.oldprint-test.org/files/a.pdf",
+         "type": "application/pdf",
+         "length": 3000
+        }
+       ]
+      },
+      {
+       "metadata": {
+        "title": "A Lantern for Sailors",
+        "author": {
+         "name": "Cora Wren"
+        },
+        "published": "1910-03-01",
+        "language": "en"
+       },
+       "links": [
+        {
+         "rel": "http://opds-spec.org/acquisition/open-access",
+         "href": "https://catalog.oldprint-test.org/files/b.pdf",
+         "type": "application/pdf"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "https://catalog.oldprint-test.org/files/a.pdf": {
+  "type": "application/pdf",
+  "body": "%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n"
+ },
+ "https://shop.locked-test.org/opds/": {
+  "type": "application/atom+xml;profile=opds-catalog",
+  "body": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\" xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:opds=\"http://opds-spec.org/2010/catalog\">\n<title>加锁测试书店</title>\n<entry><title>锁着的书</title><dcterms:issued>1880</dcterms:issued><link rel=\"http://opds-spec.org/acquisition\" type=\"application/vnd.adobe.adept+xml\" href=\"https://shop.locked-test.org/book/1.acsm\"><opds:indirectAcquisition type=\"application/epub+zip\"/></link></entry>\n</feed>\n"
+ },
+ "https://members.login-test.org/opds/": {
+  "status": 401,
+  "type": "text/plain",
+  "body": "login required"
+ },
+ "https://down.flaky-test.org/opds/": {
+  "error": "network"
+ },
+ "https://registry.thoriumreader.com/": {
+  "type": "application/opds-registry+json",
+  "json": {
+   "metadata": {
+    "title": "Recommended Catalogs"
+   },
+   "catalogs": [
+    {
+     "metadata": {
+      "title": "Modern Shelf",
+      "kind": [
+       "open"
+      ]
+     },
+     "links": [
+      {
+       "rel": "catalog",
+       "href": "https://modern.newbooks-test.org/opds2/",
+       "type": "application/opds+json"
+      }
+     ]
+    },
+    {
+     "metadata": {
+      "title": "City Library",
+      "kind": [
+       "public"
+      ]
+     },
+     "links": [
+      {
+       "rel": "catalog",
+       "href": "https://city.library-test.org/opds/",
+       "type": "application/opds+json"
+      }
+     ]
+    },
+    {
+     "metadata": {
+      "title": "Html Only Books",
+      "kind": [
+       "open"
+      ]
+     },
+     "links": [
+      {
+       "rel": "catalog",
+       "href": "https://html.only-test.org/",
+       "type": "text/html"
+      }
+     ]
+    },
+    {
+     "metadata": {
+      "title": "Classics Again",
+      "kind": [
+       "open"
+      ]
+     },
+     "links": [
+      {
+       "rel": "catalog",
+       "href": "https://books.classics-test.org/opds/",
+       "type": "application/atom+xml;profile=opds-catalog"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "https://modern.newbooks-test.org/opds2/": {
+  "type": "application/opds+json",
+  "json": {
+   "metadata": {
+    "title": "Modern Shelf"
+   },
+   "publications": [
+    {
+     "metadata": {
+      "title": "New Book 1",
+      "published": "2015",
+      "language": "en"
+     },
+     "links": [
+      {
+       "rel": "http://opds-spec.org/acquisition/open-access",
+       "href": "https://modern.newbooks-test.org/b/1.epub",
+       "type": "application/epub+zip"
+      }
+     ]
+    },
+    {
+     "metadata": {
+      "title": "New Book 2",
+      "published": "2019",
+      "language": "en"
+     },
+     "links": [
+      {
+       "rel": "http://opds-spec.org/acquisition/open-access",
+       "href": "https://modern.newbooks-test.org/b/2.epub",
+       "type": "application/epub+zip"
+      }
+     ]
+    },
+    {
+     "metadata": {
+      "title": "New Book 3",
+      "published": "2021",
+      "language": "en"
+     },
+     "links": [
+      {
+       "rel": "http://opds-spec.org/acquisition/open-access",
+       "href": "https://modern.newbooks-test.org/b/3.epub",
+       "type": "application/epub+zip"
+      }
+     ]
+    },
+    {
+     "metadata": {
+      "title": "New Book 4",
+      "published": "1950",
+      "language": "en"
+     },
+     "links": [
+      {
+       "rel": "http://opds-spec.org/acquisition/open-access",
+       "href": "https://modern.newbooks-test.org/b/4.epub",
+       "type": "application/epub+zip"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "https://modern.newbooks-test.org/b/1.epub": {
+  "type": "application/epub+zip",
+  "zip": {
+   "mimetype": "application/epub+zip",
+   "META-INF/container.xml": "<?xml version=\"1.0\"?><container version=\"1.0\" xmlns=\"urn:oasis:names:tc:opendocument:xmlns:container\"><rootfiles><rootfile full-path=\"c.opf\" media-type=\"application/oebps-package+xml\"/></rootfiles></container>",
+   "c.opf": "<package xmlns=\"http://www.idpf.org/2007/opf\" version=\"3.0\"><metadata xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:title>New Book 1</dc:title></metadata></package>"
+  }
+ },
+ "https://api.github.com/repos/tinted-theming/schemes": {
+  "json": {
+   "default_branch": "spec-0.11",
+   "license": {
+    "spdx_id": "MIT"
+   }
+  }
+ },
+ "https://api.github.com/repos/tinted-theming/schemes/commits/spec-0.11": {
+  "type": "text/plain",
+  "body": "0123456789abcdef0123456789abcdef01234567"
+ },
+ "https://api.github.com/repos/tinted-theming/schemes/zipball/0123456789abcdef0123456789abcdef01234567": {
+  "redirect": "https://codeload.github.com/tinted-theming/schemes/legacy.zip/0123456789abcdef0123456789abcdef01234567"
+ },
+ "https://codeload.github.com/tinted-theming/schemes/legacy.zip/0123456789abcdef0123456789abcdef01234567": {
+  "type": "application/zip",
+  "zip": {
+   "tinted-theming-schemes-0123456/README.md": "测试用的压缩包",
+   "tinted-theming-schemes-0123456/base16/test-night.yaml": "system: \"base16\"\nname: \"Test Night\"\nauthor: \"Test Painter (https://painter.example)\"\nvariant: \"dark\"\npalette:\n  base00: \"#1d1f24\" # 第 0 个\n  base01: \"#262931\" # 第 1 个\n  base02: \"#30343e\" # 第 2 个\n  base03: \"#5c6370\" # 第 3 个\n  base04: \"#a9afbc\" # 第 4 个\n  base05: \"#dfe3ea\" # 第 5 个\n  base06: \"#eef1f5\" # 第 6 个\n  base07: \"#f7f9fb\" # 第 7 个\n  base08: \"#e5737a\" # 第 8 个\n  base09: \"#e6a06b\" # 第 9 个\n  base0A: \"#e8cf7d\" # 第 10 个\n  base0B: \"#9bcf8e\" # 第 11 个\n  base0C: \"#7fcbd3\" # 第 12 个\n  base0D: \"#82aef0\" # 第 13 个\n  base0E: \"#c29be6\" # 第 14 个\n  base0F: \"#b88466\" # 第 15 个\n",
+   "tinted-theming-schemes-0123456/base16/test-day.yaml": "system: \"base16\"\nname: \"Test Day\"\nauthor: \"Test Painter (https://painter.example)\"\nvariant: \"light\"\npalette:\n  base00: \"#f8f5ec\" # 第 0 个\n  base01: \"#efeadd\" # 第 1 个\n  base02: \"#e4ddca\" # 第 2 个\n  base03: \"#a39a86\" # 第 3 个\n  base04: \"#6e6656\" # 第 4 个\n  base05: \"#2d2a24\" # 第 5 个\n  base06: \"#1f1d19\" # 第 6 个\n  base07: \"#141310\" # 第 7 个\n  base08: \"#a8432f\" # 第 8 个\n  base09: \"#a65f1c\" # 第 9 个\n  base0A: \"#8a6a00\" # 第 10 个\n  base0B: \"#3d6e2f\" # 第 11 个\n  base0C: \"#246c6c\" # 第 12 个\n  base0D: \"#2c5d93\" # 第 13 个\n  base0E: \"#6c4a8c\" # 第 14 个\n  base0F: \"#7a5a3a\" # 第 15 个\n",
+   "tinted-theming-schemes-0123456/base16/test-fog.yaml": "system: \"base16\"\nname: \"Test Fog\"\nauthor: \"Test Painter (https://painter.example)\"\nvariant: \"dark\"\npalette:\n  base00: \"#808080\" # 第 0 个\n  base01: \"#888888\" # 第 1 个\n  base02: \"#8a8a8a\" # 第 2 个\n  base03: \"#909090\" # 第 3 个\n  base04: \"#a0a0a0\" # 第 4 个\n  base05: \"#b0b0b0\" # 第 5 个\n  base06: \"#b8b8b8\" # 第 6 个\n  base07: \"#c0c0c0\" # 第 7 个\n  base08: \"#aa5555\" # 第 8 个\n  base09: \"#aa7755\" # 第 9 个\n  base0A: \"#aaaa55\" # 第 10 个\n  base0B: \"#55aa55\" # 第 11 个\n  base0C: \"#55aaaa\" # 第 12 个\n  base0D: \"#5555aa\" # 第 13 个\n  base0E: \"#aa55aa\" # 第 14 个\n  base0F: \"#886644\" # 第 15 个\n",
+   "tinted-theming-schemes-0123456/base24/other.yaml": "system: base24"
+  }
+ },
+ "https://api.github.com/search/repositories?q=topic%3Aduban-plugin&sort=updated&order=desc&per_page=30": {
+  "json": {
+   "total_count": 3,
+   "items": [
+    {
+     "full_name": "someone-test/duban-skin-sunrise",
+     "default_branch": "main",
+     "license": {
+      "spdx_id": "MIT"
+     }
+    },
+    {
+     "full_name": "someone-test/duban-nolicense",
+     "default_branch": "main",
+     "license": null
+    },
+    {
+     "full_name": "someone-test/duban-style-calm",
+     "default_branch": "main",
+     "license": {
+      "spdx_id": "Apache-2.0"
+     }
+    }
+   ]
+  }
+ },
+ "https://api.github.com/repos/someone-test/duban-skin-sunrise/commits/main": {
+  "type": "text/plain",
+  "body": "1111111111111111111111111111111111111111"
+ },
+ "https://raw.githubusercontent.com/someone-test/duban-skin-sunrise/1111111111111111111111111111111111111111/duban-plugin.json": {
+  "json": {
+   "format": 1,
+   "id": "skin.sunrise-test",
+   "type": "skin",
+   "version": "0.3.0",
+   "name": "日出（测试）",
+   "author": "someone-test",
+   "description": "暖色的浅色皮肤，测试用。",
+   "homepage": "https://github.com/someone-test/duban-skin-sunrise",
+   "license": "MIT",
+   "skin": {
+    "base": "light",
+    "colors": {
+     "paper": "#fbf3e6",
+     "ink": "#160f06",
+     "ink-soft": "#6d5f4a",
+     "ink-faint": "#8d867a",
+     "line": "#d6c7ae",
+     "surface": "#f3e8d6",
+     "surface-2": "#eadcc4",
+     "accent": "#2a5c95",
+     "accent-soft": "#dadbd9",
+     "sel": "#d1d5d6",
+     "hl": "#d3c196",
+     "ok": "#3f6b2c",
+     "bad": "#b23b2a",
+     "on-accent": "#fbf3e6"
+    }
+   }
+  }
+ },
+ "https://api.github.com/repos/someone-test/duban-style-calm/commits/main": {
+  "type": "text/plain",
+  "body": "2222222222222222222222222222222222222222"
+ },
+ "https://raw.githubusercontent.com/someone-test/duban-style-calm/2222222222222222222222222222222222222222/duban-plugin.json": {
+  "json": {
+   "format": 1,
+   "id": "style.calm-test",
+   "type": "readingStyle",
+   "version": "1.0.0",
+   "name": "慢慢读（测试）",
+   "author": "someone-test",
+   "description": "测试用的读法包。",
+   "license": "Apache-2.0",
+   "readingStyle": {
+    "label": "慢慢读",
+    "prompt": "回答照常分【书里】【补充】，引原话用「」，一字不改。说话慢一点、短一点。",
+    "hint": "说话慢一点。"
+   }
+  }
+ }
+}

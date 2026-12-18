@@ -1,0 +1,43 @@
+{
+  "说明": "测试用的假书库（网址都是编的，由 fixtures.json 回答）",
+  "libraries": [
+    {
+      "id": "library.test-classics",
+      "name": "古典测试书库",
+      "description": "测试用。",
+      "homepage": "https://books.classics-test.org/",
+      "url": "https://books.classics-test.org/opds/"
+    },
+    {
+      "id": "library.test-opds2",
+      "name": "老印本测试书库",
+      "description": "测试用。",
+      "url": "https://catalog.oldprint-test.org/opds2/",
+      "lang": [
+        "zh",
+        "en"
+      ]
+    },
+    {
+      "id": "library.test-locked",
+      "name": "加锁测试书店",
+      "description": "测试用。",
+      "url": "https://shop.locked-test.org/opds/"
+    },
+    {
+      "id": "library.test-login",
+      "name": "要登录的测试书库",
+      "description": "测试用。",
+      "url": "https://members.login-test.org/opds/"
+    },
+    {
+      "id": "library.test-down",
+      "name": "连不上的测试书库",
+      "description": "测试用。",
+      "url": "https://down.flaky-test.org/opds/"
+    }
+  ],
+  "notes": [
+    "这是假数据"
+  ]
+}

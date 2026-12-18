@@ -1,0 +1,11 @@
+{
+  "name": "duban-plugins",
+  "private": true,
+  "type": "module",
+  "description": "读伴插件市场：清单、插件文件和每天检查插件的机器人",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "robot": "node robot/run.mjs --out .",
+    "test": "node --test robot/*.test.mjs"
+  }
+}

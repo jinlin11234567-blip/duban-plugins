@@ -1,0 +1,50 @@
+# 插件机器人：每天 UTC 3:00（北京时间 11:00）跑一次，也可以在 Actions 页面手动点“Run workflow”。
+# 跑完有变化才提交（清单、插件文件、报告、状态）。
+# 需要在仓库的 Settings → Secrets and variables → Actions 里放 DUBAN_AUTO_KEY（robot/keygen.mjs 生成的私钥种子）。
+name: 插件机器人
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# 同一时间只跑一个，避免两次一起改清单、seq 打架
+concurrency:
+  group: plugin-robot
+  cancel-in-progress: false
+
+jobs:
+  robot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 自测
+        run: node --test robot/*.test.mjs
+
+      - name: 跑机器人
+        env:
+          DUBAN_AUTO_KEY: ${{ secrets.DUBAN_AUTO_KEY }}
+          # 只用来调 GitHub 的接口（查 base16 仓库、搜 duban-plugin 标签），额度比匿名高；只发给 api.github.com
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node robot/run.mjs --out .
+
+      - name: 有变化才提交
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "没有变化，不提交"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "机器人：$(date -u +%Y-%m-%d) 的清单"
+          git push

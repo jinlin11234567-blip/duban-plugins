@@ -1,0 +1,80 @@
+{
+  "说明": "我们人工挑的免费书库：都是公版书或开放获取的书。机器人每天照样逐项检查，查不过就不上架，原因写进 REPORT.md。",
+  "libraries": [
+    {
+      "id": "library.gutenberg",
+      "name": "古腾堡计划",
+      "description": "七万多本公版书，英文为主，也有法文、德文和一些中文古籍。都是版权已过期的经典作品。",
+      "homepage": "https://www.gutenberg.org/",
+      "url": "https://www.gutenberg.org/ebooks.opds/",
+      "lang": [
+        "en",
+        "fr",
+        "de",
+        "zh"
+      ],
+      "note": "原来写的 m.gutenberg.org/ebooks.opds/ 现在跳转到 www.gutenberg.org，直接用 www 省一次跳转"
+    },
+    {
+      "id": "library.gutenberg-opds2",
+      "name": "古腾堡计划（新版书目）",
+      "description": "古腾堡计划正在试用的新版书目（OPDS 2），按书架和分类浏览，书和上面的一样。",
+      "homepage": "https://www.gutenberg.org/",
+      "url": "https://opds-test.pglaf.org/opds/",
+      "lang": [
+        "en",
+        "fr",
+        "de",
+        "zh"
+      ]
+    },
+    {
+      "id": "library.internet-archive",
+      "name": "互联网档案馆",
+      "description": "互联网档案馆的开放书目，收了大量扫描的老书。",
+      "homepage": "https://archive.org/",
+      "url": "https://bookserver.archive.org/catalog/",
+      "lang": [
+        "en"
+      ],
+      "note": "2026-12 实测 bookserver.archive.org 握手就失败（archive.org 本身能开）；先留着，哪天恢复了会自动上架"
+    },
+    {
+      "id": "library.wikisource-en",
+      "name": "英文维基文库",
+      "description": "英文维基文库里整理好、可以导出的书，都是公版或自由授权的文本，由维基文库导出工具现场生成 EPUB。",
+      "homepage": "https://en.wikisource.org/",
+      "url": "https://ws-export.wmcloud.org/opds/en/Ready_for_export.xml",
+      "lang": [
+        "en"
+      ]
+    },
+    {
+      "id": "library.feedbooks-pd",
+      "name": "Feedbooks 公版书",
+      "description": "Feedbooks 整理的公版书目录，排版干净的经典作品。",
+      "homepage": "https://www.feedbooks.com/",
+      "url": "https://catalog.feedbooks.com/catalog/public_domain.atom",
+      "lang": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "id": "library.standard-ebooks",
+      "name": "Standard Ebooks",
+      "description": "精心校对排版的英文公版书。",
+      "homepage": "https://standardebooks.org/",
+      "url": "https://standardebooks.org/feeds/opds",
+      "lang": [
+        "en"
+      ],
+      "note": "完整的 OPDS 书目要捐款会员才能用（服务器回 401）；公开的只有“最新 15 本”的普通 Atom 订阅，不是 OPDS 书目，读伴用不了，所以只能等检查不过、不上架"
+    }
+  ],
+  "notes": [
+    "维基文库导出工具（ws-export）只给孟加拉文、英文、法文、旁遮普文、泰卢固文做了 OPDS 书目，没有中文，所以中文维基文库暂时收不进来",
+    "Standard Ebooks 的完整书目要捐款会员才能用，公开部分不是 OPDS 书目，不收",
+    "法文维基文库的 OPDS 书目（Bon_pour_export.xml）一个文件 18 MB，读伴每次打开都要下这么大，不收；英文的 1 MB 左右，收"
+  ]
+}
