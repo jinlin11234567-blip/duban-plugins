@@ -8,7 +8,7 @@ import { sha256Hex, prettyJson } from "./text.mjs";
 import { signBytes, verifyBytes } from "./sign.mjs";
 
 /** 插件文件里各项的固定顺序（字节稳定：内容没变指纹就不变） */
-const MANIFEST_ORDER = ["format", "id", "type", "version", "name", "author", "description", "homepage", "license", "skin", "font", "library", "readingStyle"];
+const MANIFEST_ORDER = ["format", "id", "type", "version", "name", "author", "description", "homepage", "license", "skin", "font", "library", "readingStyle", "dict"];
 
 export function orderManifest(m) {
   const out = {};

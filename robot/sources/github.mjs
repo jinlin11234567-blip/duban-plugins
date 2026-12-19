@@ -1,9 +1,9 @@
 // 来源四：GitHub 上打了 duban-plugin 标签、根目录有 duban-plugin.json 的仓库（别人写的插件）。
 // - 插件文件原样用（包括作者自己写的版本号），固定到查的那一刻的 commit；
-// - 仓库的许可证要在允许转发的名单里（放字体的仓库可以是字体专用的 OFL）；
-// - 主题、书库照常自动检查；读法包、字体进待人工看（机器判断不了文字有没有坏心思、字体文件本身可不可靠）。
+// - 仓库的许可证要在允许转发的名单里（字体、词典各有自己的名单）；
+// - 主题、书库照常自动检查；读法包、字体、词典进待人工看（机器判断不了文字有没有坏心思、文件的出处可不可靠）。
 
-import { FONT_LICENSES_OK, LICENSES_OK, MAX_PLUGIN_BYTES } from "../rules.mjs";
+import { licensesFor, MAX_PLUGIN_BYTES, PLUGIN_TYPES } from "../rules.mjs";
 
 const SEARCH = "https://api.github.com/search/repositories?q=topic%3Aduban-plugin&sort=updated&order=desc&per_page=30";
 const MAX_REPOS = 30;
@@ -27,7 +27,7 @@ export async function collectGithub({ net }) {
       continue;
     }
     const lic = it.license?.spdx_id || "";
-    if (!LICENSES_OK.includes(lic) && !FONT_LICENSES_OK.includes(lic)) {
+    if (!PLUGIN_TYPES.some((t) => licensesFor(t).includes(lic))) {
       failed(`仓库的许可证是“${lic || "没写"}”，不在允许转发的名单里`);
       continue;
     }
@@ -50,8 +50,8 @@ export async function collectGithub({ net }) {
       failed("duban-plugin.json 不是正确的 JSON");
       continue;
     }
-    // 字体许可证只对字体有效：别的种类用了它，照样不收
-    if (!(m?.type === "font" ? FONT_LICENSES_OK : LICENSES_OK).includes(lic)) {
+    // 字体、词典的许可证名单只对它们自己有效：别的种类用了，照样不收
+    if (!licensesFor(m?.type).includes(lic)) {
       failed(`仓库的许可证“${lic}”不能用在这种插件上`);
       continue;
     }

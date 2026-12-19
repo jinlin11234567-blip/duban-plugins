@@ -1,0 +1,46 @@
+{
+  "id": "dict.ecdict",
+  "type": "dict",
+  "name": "ECDICT 英汉词典",
+  "author": "Linwei（skywind3000）",
+  "description": "读英文书用：常用词都有，ran、companies 这样的变形也查得到。",
+  "homepage": "https://github.com/skywind3000/ECDICT",
+  "license": "MIT",
+  "dict": {
+    "from": "en",
+    "to": "zh",
+    "title": "ECDICT 英汉词典",
+    "edition": "39cfb9672c0906b63569e0453c2e6abfb9ab182a",
+    "copyright": "Copyright (c) 2025 Linwei。ECDICT：https://github.com/skywind3000/ECDICT",
+    "licenseUrl": "https://raw.githubusercontent.com/skywind3000/ECDICT/39cfb9672c0906b63569e0453c2e6abfb9ab182a/LICENSE",
+    "notice": "MIT License\n\nCopyright (c) 2025 Linwei\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
+    "entries": 248205,
+    "samples": [
+      {
+        "word": "serenity",
+        "text": "n. 宁静, 沉着, 晴朗"
+      },
+      {
+        "word": "lamplight",
+        "text": "n. 灯火"
+      }
+    ],
+    "file": {
+      "format": "duban-dict-1",
+      "size": 8071962,
+      "sha256": "eb4b2d8666c777cb9c696464fa1da62ce01d65d108969c5690de13bd41c0e66e",
+      "parts": [
+        {
+          "urls": [
+            "https://cdn.jsdelivr.net/gh/jinlin11234567-blip/duban-plugins@4abeb15740397228bd2b6f3077391dcb86d3f69c/ecdict-39cfb96.dict",
+            "https://fastly.jsdelivr.net/gh/jinlin11234567-blip/duban-plugins@4abeb15740397228bd2b6f3077391dcb86d3f69c/ecdict-39cfb96.dict",
+            "https://gcore.jsdelivr.net/gh/jinlin11234567-blip/duban-plugins@4abeb15740397228bd2b6f3077391dcb86d3f69c/ecdict-39cfb96.dict",
+            "https://raw.githubusercontent.com/jinlin11234567-blip/duban-plugins/4abeb15740397228bd2b6f3077391dcb86d3f69c/ecdict-39cfb96.dict"
+          ],
+          "size": 8071962,
+          "sha256": "eb4b2d8666c777cb9c696464fa1da62ce01d65d108969c5690de13bd41c0e66e"
+        }
+      ]
+    }
+  }
+}

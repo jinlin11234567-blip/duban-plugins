@@ -1,6 +1,6 @@
 // rules.mjs 的类型（读伴用 TypeScript 引它）。改 rules.mjs 的导出时同步改这里。
 
-export type PluginType = "skin" | "font" | "library" | "readingStyle";
+export type PluginType = "skin" | "font" | "library" | "readingStyle" | "dict";
 export type Trust = "auto" | "human";
 
 export type SkinVar =
@@ -53,6 +53,40 @@ export interface FontBody {
   sample: FontSample;
 }
 
+/** 词典的一条样例：放在卡片上，词条文字和词典里的一字不差 */
+export interface DictSample {
+  word: string;
+  text: string;
+}
+
+/** 词典是什么、从哪来（不含文件）：清单的预览里带的就是这些 */
+export interface DictInfo {
+  /** 查的是哪种文字的词 */
+  from: "en" | "zh";
+  to: "zh";
+  title: string;
+  /** 词典的版本编号（授权要求写明） */
+  edition: string;
+  /** 署名，原样显示 */
+  copyright: string;
+  licenseUrl: string;
+  /** 使用说明全文（授权要求完整保留的才有） */
+  notice?: string;
+  entries: number;
+  samples?: DictSample[];
+}
+
+export interface DictPart {
+  urls: string[];
+  size: number;
+  sha256: string;
+}
+
+export interface DictBody extends DictInfo {
+  /** 整个文件的大小和指纹；分几段下，拼起来就是它 */
+  file: { format: "duban-dict-1"; size: number; sha256: string; parts: DictPart[] };
+}
+
 export interface LibraryShelf {
   title: string;
   /** 维基文库里的页面名 */
@@ -98,6 +132,7 @@ export interface Manifest {
   font?: FontBody;
   library?: LibraryBody;
   readingStyle?: ReadingStyleBody;
+  dict?: DictBody;
 }
 
 export interface CheckRecord {
@@ -106,11 +141,12 @@ export interface CheckRecord {
   detail?: string;
 }
 
-/** 卡片上的预览（manifestPreview 造的）：皮肤有颜色和字体行距，字体有样字和文件大小，带快问按钮的读法包有按钮上的字 */
+/** 卡片上的预览（manifestPreview 造的）：皮肤有颜色和字体行距，字体有样字和文件大小，词典有出处、样例和文件大小，带快问按钮的读法包有按钮上的字 */
 export interface EntryPreview extends Partial<SkinBody> {
   sample?: FontSample;
   size?: number;
   asks?: string[];
+  dict?: DictInfo;
 }
 
 export interface IndexEntry {
@@ -167,6 +203,12 @@ export const LINE_HEIGHT_MAX: number;
 export const FONT_HOSTS: string[];
 export const MAX_FONT_BYTES: number;
 export const FONT_FORMATS: string[];
+export const DICT_LICENSES_OK: string[];
+export const DICT_FORMAT: "duban-dict-1";
+export const MAX_DICT_PART: number;
+export const MAX_DICT_PARTS: number;
+export const MAX_DICT_BYTES: number;
+export const MAX_DICT_NOTICE: number;
 export const MAX_ASKS: number;
 export const MAX_PLUGIN_BYTES: number;
 export const MAX_DOMAINS: number;
@@ -186,6 +228,7 @@ export function skinProblems(colors: unknown): string[];
 export function typographyProblems(t: unknown): string[];
 export function sampleProblems(s: unknown): string[];
 export function compareVersions(a: string, b: string): number;
+export function licensesFor(type: string): string[];
 export function validateManifest(m: unknown): { ok: true; manifest: Manifest } | { ok: false; problems: string[] };
 export function manifestDomains(m: Manifest): string[];
 export function manifestPreview(m: Manifest): IndexEntry["preview"];

@@ -3,19 +3,19 @@
 // 类型写在旁边的 rules.d.mts）。改了规矩两边一起生效，不会出现“机器人放行、读伴拒装”的不一致。
 //
 // 为什么这么严：插件是从网上下载的东西，读伴里存着读者的书、笔记和模型密钥。
-// 现在只收“只有设置、没有程序”的插件（字体是唯一带大文件的一种，文件只给系统排字用），每一项都能由程序逐条核对，核对不了的一律不收。
+// 现在只收“只有设置、没有程序”的插件（字体和词典另外带一个大文件：字体只给系统排字用，词典是一张查字的表，都不是程序），每一项都能由程序逐条核对，核对不了的一律不收。
 
 export const FORMAT = 1;
 
 /**
  * 这份规矩认识到第几级的插件。插件用了后来才有的东西（主题带字体行距、字体、维基文库、快问按钮），
- * 清单里那一项就写 needs: 2；以后再加新东西就写 3。读伴看到比自己高的，跳过它、说一声“要更新读伴才能用”，
+ * 清单里那一项就写 needs: 2；离线词典写 needs: 3；以后再加新东西就写 4。读伴看到比自己高的，跳过它、说一声“要更新读伴才能用”，
  * 而不是把整份清单判成不对——第一版读伴就是后一种做法，市场一加新种类，旧版的市场就整个打不开了。
  */
-export const RULES_LEVEL = 2;
+export const RULES_LEVEL = 3;
 
-/** 现在的四种插件 */
-export const PLUGIN_TYPES = ["skin", "font", "library", "readingStyle"];
+/** 现在的五种插件 */
+export const PLUGIN_TYPES = ["skin", "font", "library", "readingStyle", "dict"];
 
 /**
  * 每种插件要哪把钥匙签：
@@ -23,9 +23,10 @@ export const PLUGIN_TYPES = ["skin", "font", "library", "readingStyle"];
  * - human：必须有人工钥匙签名。读法包虽然只是文字，但它改的是 AI 怎么和读者说话，
  *   有没有夹带“引导读者去某个网站”“套读者的话”这类坏心思，程序判断不了。
  *   字体也要：字体文件交给系统去解析，程序只核对得了“是不是说好的那个文件”，看不出文件本身可不可靠，
- *   所以只收人看过出处（官方仓库里固定的某一次提交）的
+ *   所以只收人看过出处（官方仓库里固定的某一次提交）的。
+ *   词典也要：几十万条的内容程序看不出对错，出处和授权（能不能转发、能不能改）也得人看过原文才算数
  */
-export const TRUST_BY_TYPE = { skin: "auto", font: "human", library: "auto", readingStyle: "human" };
+export const TRUST_BY_TYPE = { skin: "auto", font: "human", library: "auto", readingStyle: "human", dict: "human" };
 
 /** 皮肤能改的颜色：就是读伴三种背景（styles.css 开头）用的那些。只能是颜色，不接受任何样式代码 */
 export const SKIN_VARS = [
@@ -79,6 +80,20 @@ export const FONT_HOSTS = ["cdn.jsdelivr.net", "fastly.jsdelivr.net", "gcore.jsd
 /** 一个字体文件最大多少（常用汉字的一个字重是 8～26 MB） */
 export const MAX_FONT_BYTES = 30 * 1024 * 1024;
 export const FONT_FORMATS = ["truetype", "opentype", "woff2"];
+
+/**
+ * 词典能用的许可证。比别的插件多出“相同方式共享”和“禁止改作”：词典是整份原样转发，不和读伴的程序混在一起，
+ * 这两种都允许这样做。“禁止改作”的（台湾教育部那本）词条一个字都不能改，显示时也不许转成简体
+ */
+export const DICT_LICENSES_OK = ["MIT", "CC0-1.0", "CC-BY-4.0", "CC-BY-SA-3.0", "CC-BY-SA-4.0", "CC-BY-ND-3.0-TW"];
+/** 词典文件的格式：布局和查法在 dictformat.mjs */
+export const DICT_FORMAT = "duban-dict-1";
+/** 词典文件一段最多多少字节（jsDelivr 单个文件上限 20 MB，留一点余地），最多几段，合起来最多多少 */
+export const MAX_DICT_PART = 19_000_000;
+export const MAX_DICT_PARTS = 4;
+export const MAX_DICT_BYTES = 40 * 1024 * 1024;
+/** 词典的使用说明全文最多多少字：有的授权要求转发时完整保留它 */
+export const MAX_DICT_NOTICE = 3000;
 
 /** 读法包自带的快问按钮最多几个 */
 export const MAX_ASKS = 4;
@@ -382,6 +397,18 @@ export function compareVersions(a, b) {
 
 // —— 插件文件（plugin.json） ——
 
+/** 这种插件能用哪些许可证 */
+export function licensesFor(type) {
+  return type === "font" ? FONT_LICENSES_OK : type === "dict" ? DICT_LICENSES_OK : LICENSES_OK;
+}
+
+/** 下载地址（字体、词典共用）：1～6 个，只能在那几个公共站点上 */
+function fileUrlProblems(what, urls) {
+  if (!Array.isArray(urls) || !urls.length || urls.length > 6) return [`${what}要写 1～6 个下载地址`];
+  if (!urls.every((u) => typeof u === "string" && u.length <= 400 && urlAllowed(u, FONT_HOSTS))) return [`${what}只能从 ${FONT_HOSTS.join("、")} 下载`];
+  return [];
+}
+
 /**
  * 检查一个插件文件。通过返回 { ok: true, manifest }（原样），不通过返回 { ok: false, problems }，
  * problems 是给人看的中文句子。读伴装之前、机器人上架之前都跑这一遍。
@@ -409,7 +436,7 @@ export function validateManifest(m) {
   text(problems, "作者", m.author, 60);
   text(problems, "简介", m.description, 300);
   text(problems, "许可证", m.license, 40);
-  if (typeof m.license === "string" && !(m.type === "font" ? FONT_LICENSES_OK : LICENSES_OK).includes(m.license)) problems.push(`许可证“${m.license}”不在允许转发的名单里`);
+  if (typeof m.license === "string" && !licensesFor(m.type).includes(m.license)) problems.push(`许可证“${m.license}”不在允许转发的名单里`);
   if (m.homepage !== undefined) {
     text(problems, "主页", m.homepage, 300);
     if (typeof m.homepage === "string" && !/^https:\/\/[^\s]+$/.test(m.homepage)) problems.push("主页必须是 https 网址");
@@ -448,8 +475,7 @@ export function validateManifest(m) {
       if (!isObj(file)) problems.push("字体缺少文件");
       else {
         onlyKeys(problems, "字体文件", file, ["urls", "sha256", "size", "format"]);
-        if (!Array.isArray(file.urls) || !file.urls.length || file.urls.length > 6) problems.push("字体文件要写 1～6 个下载地址");
-        else if (!file.urls.every((u) => typeof u === "string" && u.length <= 400 && urlAllowed(u, FONT_HOSTS))) problems.push(`字体文件只能从 ${FONT_HOSTS.join("、")} 下载`);
+        problems.push(...fileUrlProblems("字体文件", file.urls));
         if (typeof file.sha256 !== "string" || !HEX64_RE.test(file.sha256)) problems.push("字体文件的指纹不对");
         if (!Number.isInteger(file.size) || file.size < 1024 || file.size > MAX_FONT_BYTES) problems.push(`字体文件太大（最多 ${MAX_FONT_BYTES / 1024 / 1024} MB）或者大小没写对`);
         if (!FONT_FORMATS.includes(file.format)) problems.push("字体文件的格式不认识");
@@ -457,6 +483,8 @@ export function validateManifest(m) {
       problems.push(...sampleProblems(f.sample));
     }
   }
+
+  if (m.type === "dict") problems.push(...dictProblems(m.dict));
 
   if (m.type === "library") {
     const l = m.library;
@@ -514,6 +542,58 @@ export function validateManifest(m) {
   return problems.length ? { ok: false, problems } : { ok: true, manifest: m };
 }
 
+/** 词典：出处、版本、授权写清楚；文件分几段下，每段和拼好的整个文件都有大小和指纹 */
+function dictProblems(d) {
+  if (!isObj(d)) return ["词典缺少内容"];
+  const problems = [];
+  onlyKeys(problems, "词典", d, ["from", "to", "title", "edition", "copyright", "licenseUrl", "notice", "entries", "samples", "file"]);
+  if (d.from !== "en" && d.from !== "zh") problems.push("词典要写明查的是英文（en）还是中文（zh）");
+  if (d.to !== "zh") problems.push("词典的释义只收中文的（zh）");
+  text(problems, "词典的名字", d.title, 40);
+  text(problems, "词典的版本", d.edition, 60);
+  // 署名那一行要原样保留（授权要求）：小卡下面、已装的列表、详情里都用它
+  text(problems, "词典的版权声明", d.copyright, 300);
+  if (typeof d.licenseUrl !== "string" || d.licenseUrl.length > 300 || !/^https:\/\/[^\s]+$/.test(d.licenseUrl)) problems.push("词典要写明许可证全文的网址");
+  text(problems, "词典的使用说明", d.notice, MAX_DICT_NOTICE, { optional: true });
+  if (!Number.isInteger(d.entries) || d.entries < 1 || d.entries > 2_000_000) problems.push("词典的词条数不对");
+  if (d.samples !== undefined) {
+    if (!Array.isArray(d.samples) || !d.samples.length || d.samples.length > 3) problems.push("词典的样例要 1～3 条");
+    else
+      for (const s of d.samples) {
+        if (!isObj(s)) {
+          problems.push("词典的样例写得不对");
+          continue;
+        }
+        onlyKeys(problems, "词典的样例", s, ["word", "text"]);
+        text(problems, "样例的词", s.word, 24);
+        text(problems, "样例的释义", s.text, 120);
+      }
+  }
+  const f = d.file;
+  if (!isObj(f)) return [...problems, "词典缺少文件"];
+  onlyKeys(problems, "词典文件", f, ["format", "size", "sha256", "parts"]);
+  if (f.format !== DICT_FORMAT) problems.push("词典文件的格式不认识");
+  if (typeof f.sha256 !== "string" || !HEX64_RE.test(f.sha256)) problems.push("词典文件的指纹不对");
+  if (!Number.isInteger(f.size) || f.size < 64 || f.size > MAX_DICT_BYTES) problems.push(`词典文件太大（最多 ${MAX_DICT_BYTES / 1024 / 1024} MB）或者大小没写对`);
+  if (!Array.isArray(f.parts) || !f.parts.length || f.parts.length > MAX_DICT_PARTS) problems.push(`词典文件要分成 1～${MAX_DICT_PARTS} 段`);
+  else {
+    let total = 0;
+    for (const p of f.parts) {
+      if (!isObj(p)) {
+        problems.push("词典文件的分段写得不对");
+        continue;
+      }
+      onlyKeys(problems, "词典文件的分段", p, ["urls", "size", "sha256"]);
+      problems.push(...fileUrlProblems("词典文件的每一段", p.urls));
+      if (typeof p.sha256 !== "string" || !HEX64_RE.test(p.sha256)) problems.push("词典文件分段的指纹不对");
+      if (!Number.isInteger(p.size) || p.size < 1 || p.size > MAX_DICT_PART) problems.push("词典文件的一段太大（最多 19 MB）或者大小没写对");
+      else total += p.size;
+    }
+    if (!problems.length && total !== f.size) problems.push("词典文件各段加起来和总大小对不上");
+  }
+  return problems;
+}
+
 /**
  * 维基文库这种书库（library.kind = "wikisource"）：它不是 OPDS 书目，读伴用它自己的搜索接口找书、
  * 用它的正式接口逐章取正文，在本机拼成一本书（导出 EPUB 的那个网站 2026-12 起有机器人验证，不用）。shelves 是我们挑的书单（分类 → 页面名），打开书库先看到它
@@ -547,24 +627,32 @@ function wikisourceProblems(l) {
   return problems;
 }
 
-/** 插件申报会连的网站：书库写在 domains 里；字体是下载地址的那几个网站（只在安装时下一次）；皮肤、读法包不联网 */
+/** 插件申报会连的网站：书库写在 domains 里；字体、词典是下载地址的那几个网站（只在安装时下一次）；皮肤、读法包不联网 */
 export function manifestDomains(m) {
   if (!isObj(m)) return [];
   if (m.type === "library" && isObj(m.library) && Array.isArray(m.library.domains)) return [...m.library.domains];
   if (m.type === "font" && isObj(m.font) && isObj(m.font.file) && Array.isArray(m.font.file.urls)) return [...new Set(m.font.file.urls.map(hostOf).filter(Boolean))];
+  if (m.type === "dict" && isObj(m.dict) && isObj(m.dict.file) && Array.isArray(m.dict.file.parts))
+    return [...new Set(m.dict.file.parts.flatMap((p) => (isObj(p) && Array.isArray(p.urls) ? p.urls : [])).map(hostOf).filter(Boolean))];
   return [];
 }
 
-/** 市场卡片上的预览（机器人写进清单的 preview）：不用先下载插件就能看到颜色、样字、快问按钮 */
+/** 市场卡片上的预览（机器人写进清单的 preview）：不用先下载插件就能看到颜色、样字、快问按钮、词典的出处和样例 */
 export function manifestPreview(m) {
   if (m.type === "skin") return m.skin;
   if (m.type === "font") return { sample: m.font.sample, size: m.font.file.size };
+  if (m.type === "dict") {
+    // 出处、版本、使用说明全文也放进来：有的授权要求不管在哪里转发都完整保留它，没装之前在“详情”里就要看得到
+    const { from, to, title, edition, copyright, licenseUrl, notice, entries, samples } = m.dict;
+    return { dict: { from, to, title, edition, copyright, licenseUrl, ...(notice ? { notice } : {}), entries, ...(samples ? { samples } : {}) }, size: m.dict.file.size };
+  }
   if (m.type === "readingStyle" && m.readingStyle.asks) return { asks: m.readingStyle.asks.map((a) => a.label) };
   return undefined;
 }
 
 /** 这个插件要读伴的规矩到第几级才能用（写进清单的 needs） */
 export function manifestNeeds(m) {
+  if (m.type === "dict") return 3;
   if (m.type === "font") return 2;
   if (m.type === "skin" && m.skin && m.skin.typography) return 2;
   if (m.type === "library" && m.library && (m.library.kind === "wikisource" || m.library.shelves)) return 2;

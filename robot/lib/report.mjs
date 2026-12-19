@@ -3,8 +3,8 @@
 import { WIKI_CHECK_NAMES } from "../checks/wikisource.mjs";
 
 /** 种类的叫法和顺序，和读伴插件页的栏目一致 */
-const TYPE_NAME = { skin: "主题", font: "字体", library: "书库", readingStyle: "读法包" };
-const KIND_NAME = { own: "我们做的主题、字体、读法包", seed: "我们挑的书库", "opds-registry": "EDRLab 书库登记", github: "GitHub 上的插件" };
+const TYPE_NAME = { skin: "主题", font: "字体", library: "书库", dict: "词典", readingStyle: "读法包" };
+const KIND_NAME = { own: "我们做的主题、字体、读法包、词典", seed: "我们挑的书库", "opds-registry": "EDRLab 书库登记", github: "GitHub 上的插件" };
 const STATUS_NAME = {
   new: "新上架",
   updated: "更新了",
@@ -16,7 +16,7 @@ const STATUS_NAME = {
   carried: "这次没跑这个来源，照旧",
 };
 
-/** “主题 12、字体 2、书库 4、读法包 9” */
+/** “主题 12、字体 2、书库 4、词典 2、读法包 9” */
 export function countByType(list) {
   return Object.entries(TYPE_NAME)
     .map(([t, name]) => `${name} ${list.filter((e) => e.type === t).length}`)
@@ -52,8 +52,8 @@ function simpleTable(L, title, rows) {
   if (!rows.length) return;
   L.push(`## ${title}`, "", `| ${title} | 来源 | 结果 | 说明 |`, "|---|---|---|---|");
   for (const x of rows) {
-    // 字体在等人工看的时候，机器查得怎么样也要写出来：签名的人要看
-    const facts = x.type === "font" || x.type === "skin" ? (x.checks || []).filter((c) => c.ok && c.detail && c.name !== "许可证").map((c) => c.detail).join("；") : "";
+    // 字体、词典在等人工看的时候，机器查得怎么样也要写出来：签名的人要看
+    const facts = ["font", "skin", "dict"].includes(x.type) ? (x.checks || []).filter((c) => c.ok && c.detail && c.name !== "许可证").map((c) => c.detail).join("；") : "";
     L.push(`| ${cell(x.name)}（${cell(x.id)}@${cell(x.version || "")}） | ${KIND_NAME[x.sourceKind] || x.sourceKind} | ${STATUS_NAME[x.status]} | ${cell([x.reason, facts].filter(Boolean).join("；"))} |`);
   }
   L.push("");
@@ -90,7 +90,7 @@ export function renderReport(r) {
     L.push("");
   }
 
-  for (const type of ["skin", "font", "readingStyle"]) simpleTable(L, TYPE_NAME[type], r.results.filter((x) => x.type === type));
+  for (const type of ["skin", "font", "dict", "readingStyle"]) simpleTable(L, TYPE_NAME[type], r.results.filter((x) => x.type === type));
 
   const gh = r.results.filter((x) => x.sourceKind === "github");
   if (r.sources.github?.ran) {

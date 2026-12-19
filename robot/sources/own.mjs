@@ -1,6 +1,7 @@
 // 来源一：我们自己做的插件，分三个文件夹，一个文件夹只放一种：
 //   sources/themes          阅读主题（颜色 + 字体 + 行距），自动钥匙就能上架
 //   sources/fonts           字体，要人工钥匙
+//   sources/dicts           词典，要人工钥匙；文件由 builddict.mjs 做，放在单独的 dicts 分支
 //   sources/reading-styles  读法包，要人工钥匙（它改的是 AI 怎么和读者说话，就算是我们自己写的也一样）
 // 每个文件是一个插件文件去掉 format 和 version（这两项由机器人填）。
 
@@ -10,6 +11,7 @@ import { readJson } from "../lib/files.mjs";
 export const OWN_DIRS = [
   { dir: "themes", type: "skin" },
   { dir: "fonts", type: "font" },
+  { dir: "dicts", type: "dict" },
   { dir: "reading-styles", type: "readingStyle" },
 ];
 const REPO_URL = "https://github.com/jinlin11234567-blip/duban-plugins/blob/main/sources";

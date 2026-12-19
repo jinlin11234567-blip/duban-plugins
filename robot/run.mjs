@@ -23,6 +23,7 @@ import { countByType, renderReport } from "./lib/report.mjs";
 import { publicKeyFromSeed, verifyBytes } from "./lib/sign.mjs";
 import { prettyJson, sha256Hex } from "./lib/text.mjs";
 import { nextVersion } from "./lib/version.mjs";
+import { checkDict } from "./checks/dict.mjs";
 import { checkFont } from "./checks/font.mjs";
 import { checkLibrary } from "./checks/library.mjs";
 import { checkWikisource, WIKI_CHECK_NAMES } from "./checks/wikisource.mjs";
@@ -179,7 +180,7 @@ export async function runRobot(opts) {
       continue;
     }
 
-    // 要人工签名的（读法包、字体、抽样像新书的书库）：没签 / 签名不对 → 进待人工看；上一版签过的照旧留着
+    // 要人工签名的（读法包、字体、词典、抽样像新书的书库）：没签 / 签名不对 → 进待人工看；上一版签过的照旧留着
     if (res.status === "review") {
       reviewQueue.push({ id, type: c.type, name: row.name, version: res.entry.version, file: res.entry.file, sha256: res.entry.sha256, size: res.entry.size, permissions: res.entry.permissions, reason: res.reason, checks: res.checks, source: c.source, approvalMessage: approvalMessage(res.entry) });
       toWrite.set(join(out, res.entry.file), res.bytes);
@@ -364,16 +365,16 @@ async function processCandidate(c, { net, state, prevById, now, nowIso, full, ou
   }
 
   if (!manifest) manifest = buildManifest(c, body || {});
-  if (c.type === "font") {
+  if (c.type === "font" || c.type === "dict") {
     // 先按规矩核对一遍再去下载：地址不在名单里的、写的大小超标的，不该真的去下
     const v = validateManifest(manifest);
     if (!v.ok) return fail("broken", `插件文件不合规矩：${v.problems.slice(0, 4).join("；")}`, [{ name: "格式", ok: false, detail: v.problems.join("；") }]);
-    const r = await checkFont(manifest, net, { now, item, full });
+    const r = await (c.type === "font" ? checkFont : checkDict)(manifest, net, { now, item, full });
     requests += r.requests;
     checks = r.checks;
     if (r.status === "fail") return fail(r.severity, r.reason, checks, { requests });
   }
-  if (c.source.kind === "own" && c.type !== "font") checks.push({ name: "格式", ok: true }, { name: "许可证", ok: true, detail: manifest.license });
+  if (c.source.kind === "own" && c.type !== "font" && c.type !== "dict") checks.push({ name: "格式", ok: true }, { name: "许可证", ok: true, detail: manifest.license });
 
   // —— 版本号 ——
   const hash = contentHash(manifest);
@@ -417,7 +418,9 @@ async function processCandidate(c, { net, state, prevById, now, nowIso, full, ou
             ? reviewReason
             : c.type === "font"
               ? "字体要人工看过出处、用人工钥匙签名才能上架"
-              : "读法包要人工看过、用人工钥匙签名才能上架";
+              : c.type === "dict"
+                ? "词典要人工看过出处和授权、用人工钥匙签名才能上架"
+                : "读法包要人工看过、用人工钥匙签名才能上架";
     return { status: "review", severity: "review", reason: why, entry, bytes, manifest, checks, requests, newnessReview };
   }
   return { status: "pass", entry, bytes, manifest, checks, requests };

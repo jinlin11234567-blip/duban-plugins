@@ -1,0 +1,51 @@
+{
+  "id": "dict.test-words",
+  "type": "dict",
+  "name": "测试小词典",
+  "author": "读伴测试",
+  "description": "测试用的小词典，词条都是自己编的。",
+  "license": "CC0-1.0",
+  "dict": {
+    "from": "zh",
+    "to": "zh",
+    "title": "測試國語小詞典",
+    "edition": "test-2",
+    "copyright": "讀伴測試自己編的詞條（版本編號：test-2）。",
+    "licenseUrl": "https://raw.githubusercontent.com/duban-test/dicts/0123456789abcdef0123456789abcdef01234567/LICENSE",
+    "notice": "使用說明：\n一、這是測試用的說明，不得轉為簡化字。\n二、請保留本說明。",
+    "entries": 13,
+    "samples": [
+      {
+        "word": "燈塔",
+        "text": "海邊給船指路的高塔。"
+      }
+    ],
+    "file": {
+      "format": "duban-dict-1",
+      "size": 18681,
+      "sha256": "d8e2e840e398b6e825be782859f0e5c70ca3ad9e5866b8d803ddf5057c5506ff",
+      "parts": [
+        {
+          "urls": [
+            "https://cdn.jsdelivr.net/gh/duban-test/dicts@0123456789abcdef0123456789abcdef01234567/duban-test-zh.dict.1",
+            "https://fastly.jsdelivr.net/gh/duban-test/dicts@0123456789abcdef0123456789abcdef01234567/duban-test-zh.dict.1",
+            "https://gcore.jsdelivr.net/gh/duban-test/dicts@0123456789abcdef0123456789abcdef01234567/duban-test-zh.dict.1",
+            "https://raw.githubusercontent.com/duban-test/dicts/0123456789abcdef0123456789abcdef01234567/duban-test-zh.dict.1"
+          ],
+          "size": 9341,
+          "sha256": "58ec7265a110409a279af60646bea77cdb5b497370cee4ee755a874ffb7abbf6"
+        },
+        {
+          "urls": [
+            "https://cdn.jsdelivr.net/gh/duban-test/dicts@0123456789abcdef0123456789abcdef01234567/duban-test-zh.dict.2",
+            "https://fastly.jsdelivr.net/gh/duban-test/dicts@0123456789abcdef0123456789abcdef01234567/duban-test-zh.dict.2",
+            "https://gcore.jsdelivr.net/gh/duban-test/dicts@0123456789abcdef0123456789abcdef01234567/duban-test-zh.dict.2",
+            "https://raw.githubusercontent.com/duban-test/dicts/0123456789abcdef0123456789abcdef01234567/duban-test-zh.dict.2"
+          ],
+          "size": 9340,
+          "sha256": "bac718d94f485b3bddcf1b203fcb833ca06865bd444a469c5af69d415f66bde1"
+        }
+      ]
+    }
+  }
+}

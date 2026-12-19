@@ -98,7 +98,7 @@ describe("签名是标准的 Ed25519", () => {
 });
 
 describe("离线跑一遍", () => {
-  it("第一次：上架主题和书库，读法包、字体等人工看，清单签好名、合规矩", async () => {
+  it("第一次：上架主题和书库，读法包、字体、词典等人工看，清单签好名、合规矩", async () => {
     const { out, run } = setup();
     const r = await run("2026-12-18");
     const ix = readIndex(out);
@@ -134,7 +134,9 @@ describe("离线跑一遍", () => {
     // 读法包（我们写的几个 + GitHub 上 1 个）和新书多的书库等人工看
     const ours = readdirSync(join(SOURCES, "reading-styles")).map((f) => `style.${f.replace(/\.json$/, "")}`);
     const q = JSON.parse(readFileSync(join(out, "review-queue.json"), "utf8")).items.map((x) => x.id).sort();
-    expect(q).toEqual(["font.test-block", "library.modern-shelf", "style.calm-test", ...ours].sort());
+    expect(q).toEqual(["dict.test-words", "font.test-block", "library.modern-shelf", "style.calm-test", ...ours].sort());
+    // 词典真的下载、打开看过，待人工看那一项里写着怎么查的
+    expect(readFileSync(join(out, "REPORT.md"), "utf8")).toMatch("13 条，每一条都解得开");
     // 报告
     const rep = readFileSync(join(out, "REPORT.md"), "utf8");
     expect(rep).toMatch("加锁测试书店");
@@ -142,7 +144,7 @@ describe("离线跑一遍", () => {
     expect(rep).toMatch("这次连不上的：gcore.jsdelivr.net");
     expect(rep).not.toMatch("撤掉");
     expect(rep).toMatch("duban-nolicense");
-    expect(r.stats.requests).toBeLessThan(40);
+    expect(r.stats.requests).toBeLessThan(50);
   });
 
   it("没有钥匙不跑（除非试跑）；钥匙和 keys.json 对不上也不跑", async () => {

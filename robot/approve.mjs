@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// 人工审核签名：在 Mac 上看过一个插件（读法包、字体）没问题以后，用人工钥匙签名。
+// 人工审核签名：在 Mac 上看过一个插件（读法包、字体、词典）没问题以后，用人工钥匙签名。
 //
-//   node robot/approve.mjs --repo <市场目录> <编号> <版本> [--yes]
+//   node robot/approve.mjs --repo <市场目录> <编号> <版本> [--yes] [--dict-file <做好的词典文件>]
 //
 // 先把插件文件的全部内容和机器检查结果打印出来给人看，确认后签 approvalMessage（编号、种类、版本、文件指纹、会连的网站），
 // 签名写到 approvals/<编号>@<版本>.sig。机器人下次跑的时候核对签名、带进清单。文件改过一个字，签名就对不上。
@@ -17,6 +17,8 @@ import { approvalMessage, entryFile, manifestDomains, MAX_PLUGIN_BYTES, validate
 import { parseArgs } from "./lib/args.mjs";
 import { readJson, writeFileAtomic } from "./lib/files.mjs";
 import { approvalPath } from "./lib/market.mjs";
+import { openDictBytes } from "./checks/dict.mjs";
+import { bytesProblem } from "./checks/pinned.mjs";
 import { publicKeyFromSeed, signBytes, verifyBytes } from "./lib/sign.mjs";
 import { sha256Hex } from "./lib/text.mjs";
 
@@ -28,6 +30,44 @@ export function humanKey({ env = process.env, service = HUMAN_KEYCHAIN, run } = 
   const r = run ? run(["find-generic-password", "-s", service, "-w"]) : spawnSync("security", ["find-generic-password", "-s", service, "-w"], { encoding: "utf8" });
   if (r.status !== 0) throw new Error(`钥匙串里没有“${service}”。先运行 node robot/keygen.mjs --keychain ${service}`);
   return String(r.stdout).trim();
+}
+
+/** 词典随机抽几条打出来给人看 */
+const DICT_PEEK = 10;
+
+/**
+ * 词典的内容：从本机做好的文件读，没给就从登记的地址一段段下载。指纹和登记的一样才打开，
+ * 所以人看到的就是读者会下到的那一份。返回 [{ 词条 }] 随机几条；random 可以换（测试用）
+ */
+export async function peekDict(m, { file = "", fetch = globalThis.fetch, random = Math.random, count = DICT_PEEK } = {}) {
+  const f = m.dict.file;
+  let bytes = null;
+  if (file) bytes = readFileSync(file);
+  else {
+    const parts = [];
+    for (const p of f.parts) {
+      let got = null;
+      for (const u of p.urls) {
+        try {
+          const r = await fetch(u);
+          const b = r.ok ? Buffer.from(await r.arrayBuffer()) : null;
+          if (b && !bytesProblem(b, p)) got = b;
+        } catch {
+          /* 换下一个地址 */
+        }
+        if (got) break;
+      }
+      if (!got) throw new Error("词典的文件没下载下来（或者指纹不对），可以用 --dict-file 指给我本机做好的那一份");
+      parts.push(got);
+    }
+    bytes = Buffer.concat(parts);
+  }
+  const why = bytesProblem(bytes, f);
+  if (why) throw new Error(`词典文件${why}`);
+  const dict = await openDictBytes(bytes);
+  const out = [];
+  for (let i = 0; i < Math.min(count, dict.info.entries); i++) out.push(await dict.entry(Math.floor(random() * dict.info.entries)));
+  return out;
 }
 
 /** 准备要签的东西：读插件文件、核对、算出清单里会有的那几项 */
@@ -70,7 +110,12 @@ function readableText(p) {
   return s ? all.replace(JSON.stringify(s), () => JSON.stringify(`（样字的坐标，${s.length} 个字符，这里省略）`)) : all;
 }
 
-export function describe(p) {
+/** 一条词典词条写成一段文字（纯文字，原样） */
+function dictEntryText(e) {
+  return [`  【${e.w}】${(e.r || []).join(" ")}`, ...e.t.split("\n").map((s) => `    ${s}`), ...(e.x || []).map(([k, v]) => `    ${k}：${v}`)].join("\n");
+}
+
+export function describe(p, { entries = null } = {}) {
   const L = [];
   L.push(`插件：${p.manifest.name}（${p.entry.id}@${p.entry.version}，${p.manifest.type}）`);
   L.push(`文件：${p.file}`);
@@ -93,6 +138,22 @@ export function describe(p) {
     for (const u of f.file.urls) L.push(`  ${u}`);
     L.push(`样字：${f.sample.text}`);
   }
+  if (p.manifest.dict) {
+    const d = p.manifest.dict;
+    L.push("—— 词典（请打开出处和许可证看一眼：是不是官方发布的那一份、授权是不是真的允许转发、要求保留的说明有没有带全）——");
+    L.push(`书名：${d.title}（${d.from === "en" ? "英译中" : "中文"}）`);
+    L.push(`版本：${d.edition}`);
+    L.push(`版权 / 署名：${d.copyright}`);
+    L.push(`许可证：${p.manifest.license}，全文 ${d.licenseUrl}`);
+    if (p.manifest.license.includes("-ND-")) L.push("这个授权不许改内容：词条要和原文一字不差，显示时也不许转成简体");
+    L.push(`词条数：${d.entries}`);
+    L.push(`词典文件：${(d.file.size / 1024 / 1024).toFixed(1)} MB（${d.file.size} 字节），分 ${d.file.parts.length} 段`);
+    L.push(`词典文件的指纹（SHA-256）：${d.file.sha256}`);
+    L.push("下载地址：");
+    for (const x of d.file.parts) for (const u of x.urls) L.push(`  ${u}`);
+    if (d.notice) L.push("—— 使用说明全文 ——", d.notice);
+    if (entries) L.push(`—— 随机 ${entries.length} 条 ——`, ...entries.map(dictEntryText));
+  }
   L.push("—— 插件文件全文 ——");
   L.push(readableText(p));
   if (p.manifest.readingStyle) {
@@ -110,10 +171,10 @@ export function describe(p) {
 async function main() {
   const { opts, rest } = parseArgs(process.argv.slice(2), ["yes"]);
   const [id, version] = rest;
-  if (!opts.repo || !id || !version) throw new Error("用法：node robot/approve.mjs --repo <市场目录> <编号> <版本> [--yes]");
+  if (!opts.repo || !id || !version) throw new Error("用法：node robot/approve.mjs --repo <市场目录> <编号> <版本> [--yes] [--dict-file <文件>]");
   const repo = resolve(opts.repo);
   const p = prepare(repo, id, version);
-  console.log(describe(p));
+  console.log(describe(p, { entries: p.manifest.dict ? await peekDict(p.manifest, { file: opts["dict-file"] }) : null }));
   if (!opts.yes) {
     const rl = createInterface({ input: process.stdin, output: process.stdout });
     const a = (await rl.question("\n看完了、确认没问题，输入 yes 签名：")).trim();
