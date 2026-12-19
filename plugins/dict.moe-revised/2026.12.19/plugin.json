@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "dict.moe-revised",
+  "type": "dict",
+  "version": "2026.12.19",
+  "name": "重編國語辭典修訂本",
+  "author": "中華民國教育部",
+  "description": "读古文、查成语用，用简体也能查；“手机”这类现代词收得少。释义是繁体（授权要求原样显示）。",
+  "homepage": "https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/respub/index.html",
+  "license": "CC-BY-ND-3.0-TW",
+  "dict": {
+    "from": "zh",
+    "to": "zh",
+    "title": "重編國語辭典修訂本",
+    "edition": "2015_20260929",
+    "copyright": "中華民國教育部（Ministry of Education, R.O.C.）。《重編國語辭典修訂本》（版本編號：2015_20260929）網址：http://dict.revised.moe.edu.tw/",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nd/3.0/tw/legalcode",
+    "notice": "《重編國語辭典修訂本》公眾授權使用說明\n一、授權方式及範圍\n(一) 教育部《重編國語辭典修訂本》係受國際著作權公約與中華民國著作權法保護之著作。\n(二) 教育部《重編國語辭典修訂本》採用「創用CC－姓名標示－禁止改作 臺灣3.0版授權條款」釋出。此授權條款的內容詳見網址：http://creativecommons.org/licenses/by-nd/3.0/tw/legalcode\n(三) 「姓名標示」部分請標示如下： \n中華民國教育部（Ministry of Education, R.O.C.）。《重編國語辭典修訂本》（版本編號：  ）網址： http://dict.revised.moe.edu.tw/\n(四) 額外授權聲明：\n依本著作權利人中華民國教育部（Ministry of Education, R.O.C.）之聲明，任何使用者皆得依照「創用CC－姓名標示－禁止改作 臺灣3.0版授權條款」的規定，使用《重編國語辭典修訂本》之資料與素材。使用者對於《重編國語辭典修訂本》個別條目的詞目、部首、筆畫、字形、音讀及釋義等內容不得為任何修改，或轉為簡化字。惟依教育部所提供對照表內容作字碼改換，或不涉及更改《重編國語辭典修訂本》個別條目所有內容之調整行為，可不被認定構成上述禁止修改條款之拘束範圍。\n二、使用者承諾事項\n使用者利用教育部公眾授權之《重編國語辭典修訂本》資料與素材，無論再散布與否，都必須完整保留本使用說明，並確認資料版本訊息；如發現原始內容錯誤或遺漏，應同意無償提供完整資訊予教育部於研究及修訂之參考。\n三、停止提供 \n其有下列情形之一者，教育部得隨時停止提供《重編國語辭典修訂本》資料與素材，民眾不得向教育部請求任何賠償或補償，教育部亦不負任何賠償或補償之責任：\n(一) 因政策變更或其他正當事由，致教育部認為繼續提供資料供民眾使用，已不符合公共利益之要求。\n(二) 教育部公開之資料與素材有侵害第三人智慧財產權、隱私權或其他權利之疑慮。",
+    "entries": 163909,
+    "samples": [
+      {
+        "word": "燈塔",
+        "text": "設置在海岸港口或小島上的高塔。裡面裝有強力的發光設備，夜晚能發出定時明滅的燈光，作為海上船隻航行的指標，可避免海難事件發生。"
+      },
+      {
+        "word": "釋卷",
+        "text": "放下書卷。如：「這些詩詞越讀越有滋味，令我不忍釋卷。」"
+      }
+    ],
+    "file": {
+      "format": "duban-dict-1",
+      "size": 22817417,
+      "sha256": "4671b7af91bfd8a0aae1992b1cb9cca4a73a31423533f48986b12f4ed5cb86c4",
+      "parts": [
+        {
+          "urls": [
+            "https://cdn.jsdelivr.net/gh/jinlin11234567-blip/duban-plugins@4abeb15740397228bd2b6f3077391dcb86d3f69c/moe-revised-2015_20260929.dict.1",
+            "https://fastly.jsdelivr.net/gh/jinlin11234567-blip/duban-plugins@4abeb15740397228bd2b6f3077391dcb86d3f69c/moe-revised-2015_20260929.dict.1",
+            "https://gcore.jsdelivr.net/gh/jinlin11234567-blip/duban-plugins@4abeb15740397228bd2b6f3077391dcb86d3f69c/moe-revised-2015_20260929.dict.1",
+            "https://raw.githubusercontent.com/jinlin11234567-blip/duban-plugins/4abeb15740397228bd2b6f3077391dcb86d3f69c/moe-revised-2015_20260929.dict.1"
+          ],
+          "size": 11408709,
+          "sha256": "b77bcfba2590da936d4c7b3b602d5396e2addbe51a502d8c6bcb3ed8eeb4d4e9"
+        },
+        {
+          "urls": [
+            "https://cdn.jsdelivr.net/gh/jinlin11234567-blip/duban-plugins@4abeb15740397228bd2b6f3077391dcb86d3f69c/moe-revised-2015_20260929.dict.2",
+            "https://fastly.jsdelivr.net/gh/jinlin11234567-blip/duban-plugins@4abeb15740397228bd2b6f3077391dcb86d3f69c/moe-revised-2015_20260929.dict.2",
+            "https://gcore.jsdelivr.net/gh/jinlin11234567-blip/duban-plugins@4abeb15740397228bd2b6f3077391dcb86d3f69c/moe-revised-2015_20260929.dict.2",
+            "https://raw.githubusercontent.com/jinlin11234567-blip/duban-plugins/4abeb15740397228bd2b6f3077391dcb86d3f69c/moe-revised-2015_20260929.dict.2"
+          ],
+          "size": 11408708,
+          "sha256": "76ec9430623594667d4adfe33a9f7b92b3441bd9f74a2f74597d423e4bb6473a"
+        }
+      ]
+    }
+  }
+}

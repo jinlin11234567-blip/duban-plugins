@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "seq": 6,
+  "seq": 7,
   "items": {
     "style.child": {
       "version": "2026.12.18",
@@ -188,7 +188,25 @@
       "contentHash": "fc0ed95cff6503cb0a732046b8076d445fc8487afca973d67b0b5d1f5db6a118",
       "sourceKind": "seed",
       "listedVersion": "2026.12.19"
+    },
+    "dict.ecdict": {
+      "dictCheck": {
+        "sha256": "eb4b2d8666c777cb9c696464fa1da62ce01d65d108969c5690de13bd41c0e66e",
+        "at": "2026-12-19T17:15:59.704Z"
+      },
+      "version": "2026.12.19",
+      "contentHash": "d0076662dcd2be0862bb4c76ddd6e2e3b5de1bae524f96bb43bf012aecb041a5",
+      "sourceKind": "own"
+    },
+    "dict.moe-revised": {
+      "dictCheck": {
+        "sha256": "4671b7af91bfd8a0aae1992b1cb9cca4a73a31423533f48986b12f4ed5cb86c4",
+        "at": "2026-12-19T17:15:59.704Z"
+      },
+      "version": "2026.12.19",
+      "contentHash": "af41014c52323fda28df74bba3b7476dc2ad9567565537323db9cde710646bf9",
+      "sourceKind": "own"
     }
   },
-  "lastRun": "2026-12-19T14:59:12Z"
+  "lastRun": "2026-12-19T17:15:59Z"
 }

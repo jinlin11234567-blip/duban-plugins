@@ -1,4 +1,103 @@
 {
-  "generatedAt": "2026-12-19T14:59:12Z",
-  "items": []
+  "generatedAt": "2026-12-19T17:15:59Z",
+  "items": [
+    {
+      "id": "dict.ecdict",
+      "type": "dict",
+      "name": "ECDICT 英汉词典",
+      "version": "2026.12.19",
+      "file": "plugins/dict.ecdict/2026.12.19/plugin.json",
+      "sha256": "8d4ed9d94cadaaf1ce27cc31032816a84c74866898b4d901d2ff9b25701905a2",
+      "size": 2926,
+      "permissions": {
+        "domains": [
+          "cdn.jsdelivr.net",
+          "fastly.jsdelivr.net",
+          "gcore.jsdelivr.net",
+          "raw.githubusercontent.com"
+        ]
+      },
+      "reason": "词典要人工看过出处和授权、用人工钥匙签名才能上架",
+      "checks": [
+        {
+          "name": "格式",
+          "ok": true
+        },
+        {
+          "name": "下载地址",
+          "ok": true,
+          "detail": "4 个地址里 3 个能用，这次连不上的：gcore.jsdelivr.net"
+        },
+        {
+          "name": "词典文件",
+          "ok": true,
+          "detail": "7.7 MB，分 1 段，大小、指纹都对得上"
+        },
+        {
+          "name": "词条",
+          "ok": true,
+          "detail": "248205 条，每一条都解得开，抽查的词都查得到"
+        },
+        {
+          "name": "许可证",
+          "ok": true,
+          "detail": "MIT，全文打得开"
+        }
+      ],
+      "source": {
+        "kind": "own",
+        "url": "https://github.com/jinlin11234567-blip/duban-plugins/blob/main/sources/dicts/ecdict.json"
+      },
+      "approvalMessage": "duban-plugin-approval/1\ndict.ecdict\ndict\n2026.12.19\n8d4ed9d94cadaaf1ce27cc31032816a84c74866898b4d901d2ff9b25701905a2\ncdn.jsdelivr.net,fastly.jsdelivr.net,gcore.jsdelivr.net,raw.githubusercontent.com"
+    },
+    {
+      "id": "dict.moe-revised",
+      "type": "dict",
+      "name": "重編國語辭典修訂本",
+      "version": "2026.12.19",
+      "file": "plugins/dict.moe-revised/2026.12.19/plugin.json",
+      "sha256": "f640c1d5894276d31434c13f28b7dd07199a7d2260283df9052a514dcb34a6d2",
+      "size": 5190,
+      "permissions": {
+        "domains": [
+          "cdn.jsdelivr.net",
+          "fastly.jsdelivr.net",
+          "gcore.jsdelivr.net",
+          "raw.githubusercontent.com"
+        ]
+      },
+      "reason": "词典要人工看过出处和授权、用人工钥匙签名才能上架",
+      "checks": [
+        {
+          "name": "格式",
+          "ok": true
+        },
+        {
+          "name": "下载地址",
+          "ok": true,
+          "detail": "第 1 段：4 个地址里 3 个能用，这次连不上的：gcore.jsdelivr.net；第 2 段：4 个地址里 3 个能用，这次连不上的：gcore.jsdelivr.net"
+        },
+        {
+          "name": "词典文件",
+          "ok": true,
+          "detail": "21.8 MB，分 2 段，大小、指纹都对得上"
+        },
+        {
+          "name": "词条",
+          "ok": true,
+          "detail": "163909 条，每一条都解得开，抽查的词都查得到"
+        },
+        {
+          "name": "许可证",
+          "ok": true,
+          "detail": "CC-BY-ND-3.0-TW，全文打得开"
+        }
+      ],
+      "source": {
+        "kind": "own",
+        "url": "https://github.com/jinlin11234567-blip/duban-plugins/blob/main/sources/dicts/moe-revised.json"
+      },
+      "approvalMessage": "duban-plugin-approval/1\ndict.moe-revised\ndict\n2026.12.19\nf640c1d5894276d31434c13f28b7dd07199a7d2260283df9052a514dcb34a6d2\ncdn.jsdelivr.net,fastly.jsdelivr.net,gcore.jsdelivr.net,raw.githubusercontent.com"
+    }
+  ]
 }
