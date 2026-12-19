@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "seq": 3,
+  "seq": 4,
   "items": {
     "style.child": {
       "version": "2026.12.18",
@@ -51,7 +51,9 @@
       "version": "2026.12.18",
       "contentHash": "7f9479f9b1d3b9bab0b1963a53a16722556ba725940feab14519b75c44b6830e",
       "sourceKind": "seed",
-      "listedVersion": "2026.12.18"
+      "listedVersion": "2026.12.18",
+      "lastProblem": "入口：等了太久没回应（超时）",
+      "failingSince": "2026-12-19T03:27:41.942Z"
     },
     "library.feedbooks-pd": {
       "lastProblem": "入口：地址不存在了（404）"
@@ -2265,5 +2267,5 @@
       "listedVersion": "2026.12.18"
     }
   },
-  "lastRun": "2026-12-18T17:12:47Z"
+  "lastRun": "2026-12-19T03:27:41Z"
 }
