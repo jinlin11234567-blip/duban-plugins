@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "seq": 5,
+  "seq": 6,
   "items": {
     "style.child": {
       "version": "2026.12.18",
@@ -138,7 +138,8 @@
       },
       "version": "2026.12.19",
       "contentHash": "beab2f5be17e26631018703aafba0ff50824f200e361f735341d5de0a7b5db18",
-      "sourceKind": "own"
+      "sourceKind": "own",
+      "listedVersion": "2026.12.19"
     },
     "font.source-han-serif": {
       "fontCheck": {
@@ -147,32 +148,38 @@
       },
       "version": "2026.12.19",
       "contentHash": "905c41b1696801de2440c9f682931f12f8c65bec63fb9e4cddfae30da879826d",
-      "sourceKind": "own"
+      "sourceKind": "own",
+      "listedVersion": "2026.12.19"
     },
     "style.argument": {
       "version": "2026.12.19",
       "contentHash": "e0d252a433b2660a14781bff93cb763ba619d8d5a753a193181ae8e6b19071ff",
-      "sourceKind": "own"
+      "sourceKind": "own",
+      "listedVersion": "2026.12.19"
     },
     "style.classical": {
       "version": "2026.12.19",
       "contentHash": "5d6415e89fabce1ba513b90c59866d66b2078d1a9c4d5707115eee2fbfceba7c",
-      "sourceKind": "own"
+      "sourceKind": "own",
+      "listedVersion": "2026.12.19"
     },
     "style.history": {
       "version": "2026.12.19",
       "contentHash": "79187bb47599142dfe5f9a81f2c8c30badf4ee56cd445f23740e51c4ca90b18e",
-      "sourceKind": "own"
+      "sourceKind": "own",
+      "listedVersion": "2026.12.19"
     },
     "style.novel": {
       "version": "2026.12.19",
       "contentHash": "d0a22b23e0e7364ed528d3ec62426713902145963d438e3113205bd2895dd50e",
-      "sourceKind": "own"
+      "sourceKind": "own",
+      "listedVersion": "2026.12.19"
     },
     "style.practice": {
       "version": "2026.12.19",
       "contentHash": "e45270ff3dbeb1e4d9f9e79acac6a043f18108829b79369e09d0f7297612e606",
-      "sourceKind": "own"
+      "sourceKind": "own",
+      "listedVersion": "2026.12.19"
     },
     "library.wikisource-zh": {
       "fullCheckAt": "2026-12-19T14:57:08Z",
@@ -183,5 +190,5 @@
       "listedVersion": "2026.12.19"
     }
   },
-  "lastRun": "2026-12-19T14:57:08Z"
+  "lastRun": "2026-12-19T14:59:12Z"
 }
