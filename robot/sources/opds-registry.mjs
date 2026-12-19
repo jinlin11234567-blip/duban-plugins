@@ -1,4 +1,4 @@
-// 来源二：EDRLab 的 OPDS 书库登记（https://edrlab.github.io/catalog-registry ）。
+// 来源三：EDRLab 的 OPDS 书库登记（https://edrlab.github.io/catalog-registry ）。
 // 它本身是一份 OPDS 2 的“书库目录”（application/opds-registry+json），线上地址是 registry.thoriumreader.com。
 // 只收：标为 open（公版 / 开放获取）的、有机器能读的 OPDS 书目地址的。公共图书馆要借书证，只有网页的读伴用不了，都不收，写进报告。
 // 登记里的书库不是我们挑的，“看不出出版年份”时送人工看。

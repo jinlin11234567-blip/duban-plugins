@@ -1,0 +1,31 @@
+{
+  "id": "skin.duban-laobaozhi",
+  "type": "skin",
+  "name": "老报纸",
+  "author": "读伴",
+  "description": "新闻纸的灰黄底，行排得紧一些，一屏能多看几行。",
+  "license": "CC0-1.0",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#efe9da",
+      "ink": "#1f1c18",
+      "ink-soft": "#5d5a52",
+      "ink-faint": "#7d786f",
+      "line": "#d6d0c3",
+      "surface": "#e6e0d1",
+      "surface-2": "#ddd8ca",
+      "accent": "#7c2320",
+      "accent-soft": "#dfcdc0",
+      "sel": "#dbdfd8",
+      "hl": "#efdc9a",
+      "ok": "#2b6549",
+      "bad": "#a13a28",
+      "on-accent": "#ffffff"
+    },
+    "typography": {
+      "font": "songti",
+      "lineHeight": 1.7
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "skin.duban-yantai",
+  "type": "skin",
+  "name": "砚台",
+  "author": "读伴",
+  "description": "接近纯黑的底、压暗的字，行距最宽，适合睡前。",
+  "license": "CC0-1.0",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#0f0f11",
+      "ink": "#bebbb4",
+      "ink-soft": "#8a8783",
+      "ink-faint": "#716f6c",
+      "line": "#262526",
+      "surface": "#19181a",
+      "surface-2": "#212021",
+      "accent": "#b99d6c",
+      "accent-soft": "#2e2921",
+      "sel": "#26333f",
+      "hl": "#423a1c",
+      "ok": "#7fc49f",
+      "bad": "#e08a74",
+      "on-accent": "#0c0c0e"
+    },
+    "typography": {
+      "font": "kaiti",
+      "lineHeight": 2.1
+    }
+  }
+}

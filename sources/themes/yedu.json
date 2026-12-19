@@ -1,0 +1,31 @@
+{
+  "id": "skin.duban-yedu",
+  "type": "skin",
+  "name": "夜读",
+  "author": "读伴",
+  "description": "暖黑的底、不发亮的米色字，关了灯看也不晃眼。",
+  "license": "CC0-1.0",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#1a1714",
+      "ink": "#cdc1b0",
+      "ink-soft": "#978e81",
+      "ink-faint": "#7e766b",
+      "line": "#312d28",
+      "surface": "#24201d",
+      "surface-2": "#2c2824",
+      "accent": "#d2935a",
+      "accent-soft": "#3b2d21",
+      "sel": "#2f3a45",
+      "hl": "#4c4120",
+      "ok": "#7fc49f",
+      "bad": "#e08a74",
+      "on-accent": "#151210"
+    },
+    "typography": {
+      "font": "songti",
+      "lineHeight": 2
+    }
+  }
+}

@@ -7,6 +7,13 @@
 // - User-Agent 只写 duban-plugin-robot/1，不带任何账号名或个人信息。GitHub 的令牌只发给 api.github.com。
 
 export const USER_AGENT = "duban-plugin-robot/1";
+/** 服务器说“过多久再来”（Retry-After）：可能是秒数，也可能是一个时间。换算成秒，没写或看不懂就 undefined */
+export function retryAfterSeconds(v, nowMs) {
+  const s = String(v ?? "").trim();
+  if (/^\d+$/.test(s)) return Number(s);
+  const t = Date.parse(s);
+  return Number.isNaN(t) ? undefined : Math.max(0, Math.ceil((t - nowMs) / 1000));
+}
 const REDIRECTS = new Set([301, 302, 303, 307, 308]);
 
 export function createNet({
@@ -31,7 +38,7 @@ export function createNet({
   /**
    * 取一个网址。返回 { ok, status, url（最后的地址）, chain, type, body: Buffer } 或失败
    * { ok: false, kind: "network" | "timeout" | "too-big" | "blocked" | "budget" | "redirect" | "bad-url", … }。
-   * HTTP 出错（4xx / 5xx）也算 ok: false，kind 是 "http"，带 status。
+   * HTTP 出错（4xx / 5xx）也算 ok: false，kind 是 "http"，带 status；服务器写了 Retry-After 的带 retryAfter（秒）。
    */
   async function get(url, opts = {}) {
     const { scope = null, maxBytes = 5 * 1024 * 1024, timeoutMs = 30000, accept = "*/*", headers = {}, maxRedirects = 6, onHop = null } = opts;
@@ -107,14 +114,16 @@ export function createNet({
         const body = Buffer.concat(parts);
         stats.bytes += body.length;
         const ok = res.status >= 200 && res.status < 300;
-        return { ok, kind: ok ? undefined : "http", status: res.status, url: u.href, chain, type, body };
+        const retryAfter = ok ? undefined : retryAfterSeconds(res.headers.get("retry-after"), now());
+        return { ok, kind: ok ? undefined : "http", status: res.status, url: u.href, chain, type, body, ...(retryAfter !== undefined ? { retryAfter } : {}) };
       } finally {
         clearTimeout(timer);
       }
     }
   }
 
-  return { get, stats };
+  // sleep 也给出去：检查里要按服务器说的时间等一等时，用同一个（测试换成假的就不用真等）
+  return { get, stats, sleep };
 }
 
 /** 一次书库检查的请求额度：最多约 10 个请求，记下碰到了哪些网站 */

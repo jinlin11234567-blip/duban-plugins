@@ -1,0 +1,31 @@
+{
+  "id": "skin.duban-qingdeng",
+  "type": "skin",
+  "name": "青灯",
+  "author": "读伴",
+  "description": "深青的底配仿宋，像灯下翻旧书，安静。",
+  "license": "CC0-1.0",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#12211f",
+      "ink": "#c5d3cc",
+      "ink-soft": "#8f9e98",
+      "ink-faint": "#768580",
+      "line": "#293835",
+      "surface": "#1c2b29",
+      "surface-2": "#243330",
+      "accent": "#74bba5",
+      "accent-soft": "#243d37",
+      "sel": "#1f4046",
+      "hl": "#434420",
+      "ok": "#7fc49f",
+      "bad": "#e08a74",
+      "on-accent": "#0e1a19"
+    },
+    "typography": {
+      "font": "fangsong",
+      "lineHeight": 2
+    }
+  }
+}

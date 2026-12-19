@@ -35,6 +35,33 @@
       "name": "连不上的测试书库",
       "description": "测试用。",
       "url": "https://down.flaky-test.org/opds/"
+    },
+    {
+      "id": "library.test-wiki",
+      "name": "维基测试书库",
+      "description": "测试用。",
+      "homepage": "https://zh.wikisource.org/",
+      "kind": "wikisource",
+      "url": "https://zh.wikisource.org/",
+      "lang": [
+        "zh"
+      ],
+      "shelves": [
+        {
+          "title": "第一组",
+          "pages": [
+            "磨坊記賬",
+            "燈塔與船影"
+          ]
+        },
+        {
+          "title": "第二组",
+          "pages": [
+            "山中旅記",
+            "不存在的書"
+          ]
+        }
+      ]
     }
   ],
   "notes": [

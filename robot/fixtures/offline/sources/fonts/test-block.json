@@ -1,0 +1,30 @@
+{
+  "id": "font.test-block",
+  "type": "font",
+  "name": "测试方块",
+  "author": "读伴测试",
+  "description": "测试用的字体，每个字都是一个方块。",
+  "license": "OFL-1.1",
+  "font": {
+    "family": "测试方块",
+    "copyright": "读伴测试自己造的字体。",
+    "licenseUrl": "https://raw.githubusercontent.com/font-test/block/main/OFL.txt",
+    "file": {
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/font-test/block@3333333333333333333333333333333333333333/Block.ttf",
+        "https://fastly.jsdelivr.net/gh/font-test/block@3333333333333333333333333333333333333333/Block.ttf",
+        "https://gcore.jsdelivr.net/gh/font-test/block@3333333333333333333333333333333333333333/Block.ttf",
+        "https://raw.githubusercontent.com/font-test/block/3333333333333333333333333333333333333333/Block.ttf"
+      ],
+      "sha256": "31999c27a72d37ff7cc05be270acb08e964e2d1e17fba330196068ca65854345",
+      "size": 1216,
+      "format": "truetype"
+    },
+    "sample": {
+      "text": "读书测试",
+      "width": 400,
+      "height": 100,
+      "path": "M10 10H90V90H10Z"
+    }
+  }
+}

@@ -2,20 +2,20 @@
 // 整个机器人：签名（标准 Ed25519）、离线跑一遍、版本号、seq、人工签名带进清单、下架规矩、钥匙格式、人工签名工具、假市场。
 
 import { afterAll, describe, it, expect } from "./test/kit.mjs";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createPublicKey, verify as nodeVerify } from "node:crypto";
-import { approvalMessage, entryFile, indexProblems, validateManifest } from "./rules.mjs";
+import { approvalMessage, entryFile, entryMatchesManifest, entrySupported, indexProblems, validateManifest } from "./rules.mjs";
 import { generateKeys, publicKeyFromSeed, signBytes, verifyBytes } from "./lib/sign.mjs";
 import { createFakeFetch } from "./lib/offline.mjs";
 import { makeZip } from "./lib/zip.mjs";
 import { sha256Hex } from "./lib/text.mjs";
 import { runRobot, RobotError } from "./run.mjs";
-import { approve, humanKey, prepare } from "./approve.mjs";
+import { approve, describe as describePlugin, humanKey, prepare } from "./approve.mjs";
 import { keygen, storeInKeychain } from "./keygen.mjs";
-import { BAD_CASES, buildDevMarket, selfCheck, TEST_LIBRARY_URL } from "./devmarket.mjs";
+import { BAD_CASES, buildDevMarket, fontFiles, FUTURE_IDS, selfCheck, TEST_FONT_URLS, TEST_LIBRARY_URL } from "./devmarket.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FIX = join(HERE, "fixtures", "offline");
@@ -98,13 +98,24 @@ describe("签名是标准的 Ed25519", () => {
 });
 
 describe("离线跑一遍", () => {
-  it("第一次：上架皮肤和书库，读法包等人工看，清单签好名、合规矩", async () => {
+  it("第一次：上架主题和书库，读法包、字体等人工看，清单签好名、合规矩", async () => {
     const { out, run } = setup();
     const r = await run("2026-12-18");
     const ix = readIndex(out);
     expect(ix.seq).toBe(1);
     expect(indexProblems(ix)).toEqual([]);
-    expect(ids(ix)).toEqual(["library.test-classics", "library.test-opds2", "skin.base16-test-day", "skin.base16-test-night", "skin.sunrise-test"]);
+    const themes = readdirSync(join(SOURCES, "themes")).map((f) => JSON.parse(readFileSync(join(SOURCES, "themes", f), "utf8")).id);
+    expect(themes.length).toBeGreaterThan(0);
+    expect(ids(ix)).toEqual(["library.test-classics", "library.test-opds2", "library.test-wiki", "skin.sunrise-test", ...themes].sort());
+    // 用了新东西的写 needs，没用的不写；主题的预览和插件文件一样
+    expect(ix.plugins.find((e) => e.id === "library.test-wiki").needs).toBe(2);
+    expect("needs" in ix.plugins.find((e) => e.id === "library.test-classics")).toBe(false);
+    for (const e of ix.plugins) expect(entryMatchesManifest(e, JSON.parse(readFileSync(join(out, e.file), "utf8")))).toBe(true);
+    // 维基文库：书单原样带进插件文件，网站只有它自己
+    const wiki = JSON.parse(readFileSync(join(out, ix.plugins.find((e) => e.id === "library.test-wiki").file), "utf8"));
+    expect(wiki.library.kind).toBe("wikisource");
+    expect(wiki.library.shelves).toHaveLength(2);
+    expect(wiki.library.domains).toEqual(["zh.wikisource.org"]);
     // 清单签名用标准 Ed25519 验得过
     const sig = readFileSync(join(out, "index.json.sig"), "utf8");
     expect(sig.endsWith("\n")).toBe(true);
@@ -120,13 +131,16 @@ describe("离线跑一遍", () => {
     // 书库的网站是归纳出来的
     const classics = ix.plugins.find((e) => e.id === "library.test-classics");
     expect(classics.permissions.domains).toEqual(["*.classics-files.net", "*.classics-test.org"]);
-    // 读法包（我们写的 4 个 + GitHub 上 1 个）和新书多的书库等人工看
+    // 读法包（我们写的几个 + GitHub 上 1 个）和新书多的书库等人工看
+    const ours = readdirSync(join(SOURCES, "reading-styles")).map((f) => `style.${f.replace(/\.json$/, "")}`);
     const q = JSON.parse(readFileSync(join(out, "review-queue.json"), "utf8")).items.map((x) => x.id).sort();
-    expect(q).toEqual(["library.modern-shelf", "style.calm-test", "style.child", "style.debate", "style.feynman", "style.socratic"]);
+    expect(q).toEqual(["font.test-block", "library.modern-shelf", "style.calm-test", ...ours].sort());
     // 报告
     const rep = readFileSync(join(out, "REPORT.md"), "utf8");
     expect(rep).toMatch("加锁测试书店");
-    expect(rep).toMatch("Test Fog");
+    expect(rep).toMatch("找不到的：不存在的書");
+    expect(rep).toMatch("这次连不上的：gcore.jsdelivr.net");
+    expect(rep).not.toMatch("撤掉");
     expect(rep).toMatch("duban-nolicense");
     expect(r.stats.requests).toBeLessThan(40);
   });
@@ -218,6 +232,95 @@ describe("离线跑一遍", () => {
   });
 });
 
+describe("退休的来源", () => {
+  /** 在一份跑过的市场里塞进两套旧配色：清单、文件、记录都有，另外一套是当年没查过关、只有记录的 */
+  async function withOld() {
+    const s = setup();
+    await s.run("2026-12-18");
+    const ix = readIndex(s.out);
+    const st = JSON.parse(readFileSync(join(s.out, "state", "robot-state.json"), "utf8"));
+    const like = ix.plugins.find((e) => e.id === "skin.sunrise-test");
+    for (const n of ["night", "day"]) {
+      const id = `skin.base16-test-${n}`;
+      const file = entryFile(id, "2026.12.18");
+      mkdirSync(dirname(join(s.out, file)), { recursive: true });
+      cpSync(join(s.out, like.file), join(s.out, file));
+      ix.plugins.push({ ...like, id, version: "2026.12.18", file, source: { kind: "base16", url: "https://example.org/" } });
+      st.items[id] = { sourceKind: "base16", version: "2026.12.18" };
+    }
+    st.items["skin.base16-test-fog"] = { lastProblem: "看不清" };
+    writeFileSync(join(s.out, "index.json"), JSON.stringify(ix));
+    writeFileSync(join(s.out, "state", "robot-state.json"), JSON.stringify(st));
+    return s;
+  }
+  it("清单、文件、记录都清掉，不写进下架列表，报告里写一行；第二次就什么也不说", async () => {
+    const { out, run } = await withOld();
+    await run("2026-12-19");
+    const ix = readIndex(out);
+    expect(ids(ix).some((id) => id.startsWith("skin.base16-"))).toBe(false);
+    expect(ids(ix)).toContain("skin.sunrise-test");
+    expect(ix.revoked).toEqual([]);
+    expect(readdirSync(join(out, "plugins")).some((d) => d.startsWith("skin.base16-"))).toBe(false);
+    expect(readFileSync(join(out, "state", "robot-state.json"), "utf8").includes("base16")).toBe(false);
+    expect(readFileSync(join(out, "REPORT.md"), "utf8")).toMatch("撤掉旧配色 2 套");
+    await run("2026-12-20");
+    expect(readFileSync(join(out, "REPORT.md"), "utf8")).not.toMatch("撤掉");
+  });
+  it("只跑别的来源时也清", async () => {
+    const { out, run } = await withOld();
+    await run("2026-12-19", { only: ["seeds"] });
+    expect(ids(readIndex(out)).some((id) => id.startsWith("skin.base16-"))).toBe(false);
+    expect(readIndex(out).revoked).toEqual([]);
+  });
+});
+
+describe("我们自己做的", () => {
+  it("有一个文件写坏了：它不上，同一个来源别的照旧，谁也不会被当成“删掉了”", async () => {
+    const { out, run, srcRoot } = setup();
+    await run("2026-12-18", { only: ["own"] });
+    const before = ids(readIndex(out));
+    const f = join(srcRoot, "themes", readdirSync(join(srcRoot, "themes"))[0]);
+    writeFileSync(f, "{ 少了一半");
+    await run("2026-12-19", { only: ["own"] });
+    expect(ids(readIndex(out))).toEqual(before);
+    expect(readIndex(out).revoked).toEqual([]);
+    expect(readFileSync(join(out, "REPORT.md"), "utf8")).toMatch("出错了");
+  });
+  it("放错文件夹的（主题文件夹里放了读法包）不收", async () => {
+    const { out, run, srcRoot } = setup();
+    cpSync(join(srcRoot, "reading-styles", "socratic.json"), join(srcRoot, "themes", "socratic.json"));
+    rmSync(join(srcRoot, "reading-styles", "socratic.json"));
+    await run("2026-12-18", { only: ["own"] });
+    expect(readFileSync(join(out, "review-queue.json"), "utf8").includes("style.socratic")).toBe(false);
+    expect(readFileSync(join(out, "REPORT.md"), "utf8")).toMatch("这个文件夹只放 skin");
+  });
+  it("字体：人工签过就上架，清单里有样字；approve 会把名字、版权、地址、指纹、大小念出来", async () => {
+    const { out, run } = setup();
+    await run("2026-12-18", { only: ["own"] });
+    const p = prepare(out, "font.test-block", "2026.12.18");
+    const text = describePlugin(p);
+    for (const x of ["测试方块", "读伴测试自己造的字体", p.manifest.font.file.sha256, String(p.manifest.font.file.size), ...p.manifest.font.file.urls]) expect(text).toMatch(x);
+    expect(text.includes(p.manifest.font.sample.path)).toBe(false);
+    approve({ repo: out, id: "font.test-block", version: "2026.12.18", seed: HUMAN.seed });
+    await run("2026-12-19", { only: ["own"] });
+    const e = readIndex(out).plugins.find((x) => x.id === "font.test-block");
+    expect(e.trust).toBe("human");
+    expect(e.needs).toBe(2);
+    expect(e.preview.sample.text).toBe("读书测试");
+    expect(indexProblems(readIndex(out))).toEqual([]);
+  });
+  it("改了书库的简介或书单：当天就换新，不等下一次完整检查", async () => {
+    const { out, run, srcOverride } = setup();
+    await run("2026-12-18", { only: ["seeds"] });
+    const f = join(srcOverride, "seeds.json");
+    const s = JSON.parse(readFileSync(f, "utf8"));
+    s.libraries.find((x) => x.id === "library.test-classics").description = "换了一句介绍。";
+    writeFileSync(f, JSON.stringify(s));
+    await run("2026-12-19", { only: ["seeds"] });
+    expect(readIndex(out).plugins.find((x) => x.id === "library.test-classics").description).toBe("换了一句介绍。");
+  });
+});
+
 describe("下架", () => {
   it("连不上：连续 7 天才下架（hide），之前留着上一版", async () => {
     const { out, run, table } = setup();
@@ -268,7 +371,7 @@ describe("下架", () => {
     expect(ids(readIndex(out))).toContain("skin.sunrise-test");
     // 只跑书库：皮肤照旧
     await run("2026-12-20", { only: ["seeds"] });
-    expect(ids(readIndex(out))).toContain("skin.base16-test-night");
+    expect(ids(readIndex(out))).toContain("skin.sunrise-test");
     // 我们挑的书库里删掉一个
     const f = join(srcOverride, "seeds.json");
     const s = JSON.parse(readFileSync(f, "utf8"));
@@ -364,6 +467,13 @@ describe("给读伴测试用的假市场", () => {
       for (const e of m.index.plugins.filter((x) => x.trust === "human")) expect(verifyBytes(Buffer.from(approvalMessage(e)), e.approval.sig, HUMAN.publicKey)).toBe(true);
     }
     const v1 = buildDevMarket({ autoKey: AUTO.seed, humanKey: HUMAN.seed });
+    // 第二步的几样：都在；给更新的读伴准备的两项，现在的规矩要跳过
+    for (const id of ["skin.duban-test-theme", "font.duban-test", "style.duban-test-asks", "library.duban-test-wiki", ...FUTURE_IDS]) expect(ids(v1.index)).toContain(id);
+    expect(v1.index.plugins.filter((e) => !entrySupported(e)).map((e) => e.id)).toEqual(FUTURE_IDS);
+    const font = v1.index.plugins.find((e) => e.id === "font.duban-test");
+    const ff = JSON.parse(v1.files[font.file].toString("utf8")).font.file;
+    expect(ff.urls).toEqual(TEST_FONT_URLS);
+    for (const u of ff.urls) expect(sha256Hex(fontFiles()[u])).toBe(ff.sha256);
     const v2 = buildDevMarket({ autoKey: AUTO.seed, humanKey: HUMAN.seed, variant: "v2" });
     expect(v2.index.seq).toBeGreaterThan(v1.index.seq);
     expect(v2.index.plugins.find((e) => e.id === "library.duban-test").permissions.domains).toEqual(["*.duban-cdn.org", "*.duban-test.org"]);
@@ -397,6 +507,7 @@ describe("给读伴测试用的假市场", () => {
         if (ix.seq < good.index.seq) problems.push("seq");
         problems.push(...indexProblems(ix));
         for (const e of ix.plugins) {
+          if (!entrySupported(e)) continue;
           const b = m.files[e.file];
           if (sha256Hex(b) !== e.sha256 || b.length !== e.size) problems.push(`${e.id} 指纹`);
           let mm = null;
@@ -405,6 +516,7 @@ describe("给读伴测试用的假市场", () => {
           } catch {}
           const v = mm ? validateManifest(mm) : { ok: false };
           if (!v.ok) problems.push(`${e.id} 规矩`);
+          else if (!entryMatchesManifest(e, mm)) problems.push(`${e.id} 对不上`);
           else if (mm.type !== e.type) problems.push(`${e.id} 种类`);
           else if (JSON.stringify((e.permissions?.domains || []).slice().sort()) !== JSON.stringify((mm.library?.domains || []).slice().sort())) problems.push(`${e.id} 网站`);
           if (e.trust === "human" && !(e.approval && verifyBytes(Buffer.from(approvalMessage(e)), e.approval.sig, HUMAN.publicKey))) problems.push(`${e.id} 人工签名`);

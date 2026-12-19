@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 人工审核签名：在 Mac 上看过一个插件（主要是读法包）没问题以后，用人工钥匙签名。
+// 人工审核签名：在 Mac 上看过一个插件（读法包、字体）没问题以后，用人工钥匙签名。
 //
 //   node robot/approve.mjs --repo <市场目录> <编号> <版本> [--yes]
 //
@@ -63,6 +63,13 @@ export function approve({ repo, id, version, seed }) {
   return { sig, path: approvalPath(repo, id, version), ...p };
 }
 
+/** 插件文件全文。样字是几千个坐标，打出来会把要紧的内容冲走，只写有多少个（规矩已经核对过里面只有坐标） */
+function readableText(p) {
+  const s = p.manifest.font?.sample?.path;
+  const all = p.bytes.toString("utf8");
+  return s ? all.replace(JSON.stringify(s), () => JSON.stringify(`（样字的坐标，${s.length} 个字符，这里省略）`)) : all;
+}
+
 export function describe(p) {
   const L = [];
   L.push(`插件：${p.manifest.name}（${p.entry.id}@${p.entry.version}，${p.manifest.type}）`);
@@ -74,11 +81,26 @@ export function describe(p) {
     L.push("机器检查：");
     for (const c of p.pending.checks || []) L.push(`  ${c.ok ? "过" : "没过"}  ${c.name}${c.detail ? `：${c.detail}` : ""}`);
   } else L.push("（review-queue.json 里没有这一项的检查记录）");
+  if (p.manifest.font) {
+    const f = p.manifest.font;
+    L.push("—— 字体（请打开许可证和下载地址看一眼：是不是官方仓库、许可证是不是真的允许转发）——");
+    L.push(`显示的名字：${f.family}`);
+    L.push(`版权：${f.copyright}`);
+    L.push(`许可证：${p.manifest.license}，全文 ${f.licenseUrl}`);
+    L.push(`字体文件：${f.file.format} 格式，${(f.file.size / 1024 / 1024).toFixed(1)} MB（${f.file.size} 字节）`);
+    L.push(`字体文件的指纹（SHA-256）：${f.file.sha256}`);
+    L.push("下载地址：");
+    for (const u of f.file.urls) L.push(`  ${u}`);
+    L.push(`样字：${f.sample.text}`);
+  }
   L.push("—— 插件文件全文 ——");
-  L.push(p.bytes.toString("utf8"));
+  L.push(readableText(p));
   if (p.manifest.readingStyle) {
     L.push("—— 读法说明（会接在伙伴的提示词后面，请逐字看完：有没有引导读者去别处、套读者的话、让伙伴不守【书里】【补充】的规矩）——");
     L.push(p.manifest.readingStyle.prompt);
+    const asks = p.manifest.readingStyle.asks || [];
+    if (asks.length) L.push("—— 快问按钮（读者点一下就会替读者问出去的话）——");
+    for (const a of asks) L.push(`  [${a.label}] ${a.ask}`);
   }
   L.push("—— 要签的内容 ——");
   L.push(p.message);

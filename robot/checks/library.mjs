@@ -56,7 +56,7 @@ export function describeFailure(res, what) {
 }
 
 /** 每一跳都先过这一关：只能 https、不能是盗版网站 / IP / 本机；有申报的网站时只能去申报过的 */
-function makeHopGuard(declared) {
+export function makeHopGuard(declared) {
   return (u) => {
     const host = u.hostname.toLowerCase();
     if (u.protocol !== "https:") return { severity: "broken", detail: `跳到了不安全的 http 地址（${host}）` };

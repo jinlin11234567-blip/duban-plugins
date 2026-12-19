@@ -33,7 +33,7 @@ jobs:
       - name: 跑机器人
         env:
           DUBAN_AUTO_KEY: ${{ secrets.DUBAN_AUTO_KEY }}
-          # 只用来调 GitHub 的接口（查 base16 仓库、搜 duban-plugin 标签），额度比匿名高；只发给 api.github.com
+          # 只用来调 GitHub 的接口（搜 duban-plugin 标签、看仓库），额度比匿名高；只发给 api.github.com
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node robot/run.mjs --out .
 
@@ -48,3 +48,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "机器人：$(date -u +%Y-%m-%d) 的清单"
           git push
+
+      # 读伴连不上 GitHub 时会改用 jsDelivr 的镜像，它会把旧清单留上半天。推完请它把这两个文件重新取一遍。
+      # 只是让镜像快一点更新：没成也不要紧（读伴见到旧清单会换下一个地址），所以怎么样都不算这次任务失败
+      - name: 清掉镜像里的旧清单
+        continue-on-error: true
+        run: |
+          for f in index.json index.json.sig; do
+            curl -sS --max-time 30 --retry 2 -o /dev/null -w "$f：%{http_code}\n" "https://purge.jsdelivr.net/gh/jinlin11234567-blip/duban-plugins@main/$f" || echo "$f：没清成，不要紧"
+          done

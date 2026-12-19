@@ -1,56 +1,16 @@
 // @vitest-environment node
-// 检查：base16 → 读伴皮肤的换算、书库的每一关、复查和下架的规矩。
+// 检查：书库的每一关、字体、维基文库、复查和下架的规矩。
 
 import { describe, it, expect } from "./test/kit.mjs";
-import { base16ToSkin } from "./checks/skin.mjs";
+import { checkFont, FONT_RECHECK_DAYS } from "./checks/font.mjs";
 import { checkLibrary, inspectBook } from "./checks/library.mjs";
+import { checkWikisource, readPages, subpages, TITLES_PER_REQUEST, wikiPageUrl, wikiQueryUrl } from "./checks/wikisource.mjs";
 import { decide, GRACE_DAYS } from "./checks/recheck.mjs";
 import { createNet } from "./lib/net.mjs";
 import { createFakeFetch } from "./lib/offline.mjs";
 import { makeZip } from "./lib/zip.mjs";
-import { contrast, SKIN_VARS, skinProblems } from "./rules.mjs";
-
-const pal = (a) => Object.fromEntries(a.map((c, i) => ["base0" + i.toString(16).toUpperCase(), c]));
-const NIGHT = ["#1d1f24", "#262931", "#30343e", "#5c6370", "#a9afbc", "#dfe3ea", "#eef1f5", "#f7f9fb", "#e5737a", "#e6a06b", "#e8cf7d", "#9bcf8e", "#7fcbd3", "#82aef0", "#c29be6", "#b88466"];
-const DAY = ["#f8f5ec", "#efeadd", "#e4ddca", "#a39a86", "#6e6656", "#2d2a24", "#1f1d19", "#141310", "#a8432f", "#a65f1c", "#8a6a00", "#3d6e2f", "#246c6c", "#2c5d93", "#6c4a8c", "#7a5a3a"];
-// 对比度很低、强调色又刺眼的那种（base16 里真有类似的）
-const FOG = ["#808080", "#888888", "#8a8a8a", "#909090", "#a0a0a0", "#b0b0b0", "#b8b8b8", "#c0c0c0", "#aa5555", "#aa7755", "#aaaa55", "#55aa55", "#55aaaa", "#5555aa", "#aa55aa", "#886644"];
-// 背景、正文都没问题，可选区和强调色都很淡的
-const PALE = ["#ffffff", "#fafafa", "#f5f5f5", "#bbbbbb", "#888888", "#222222", "#111111", "#000000", "#ffd0d0", "#ffe0c0", "#ffffc0", "#d0ffd0", "#d0ffff", "#d0d0ff", "#ffd0ff", "#e0d0c0"];
-
-describe("base16 → 皮肤", () => {
-  it("深色：纸面是 base00、正文挑对比度最高的、14 个颜色齐、过读伴的规矩", () => {
-    const s = base16ToSkin(pal(NIGHT));
-    expect(s.ok).toBe(true);
-    expect(s.base).toBe("dark");
-    expect(Object.keys(s.colors)).toEqual(SKIN_VARS);
-    expect(s.colors.paper).toBe("#1d1f24");
-    expect(contrast(s.colors.ink, s.colors.paper)).toBeGreaterThanOrEqual(7);
-    expect(skinProblems(s.colors)).toEqual([]);
-  });
-  it("浅色", () => {
-    const s = base16ToSkin(pal(DAY));
-    expect(s.ok).toBe(true);
-    expect(s.base).toBe("light");
-    expect(s.colors.paper).toBe("#f8f5ec");
-    expect(skinProblems(s.colors)).toEqual([]);
-  });
-  it("正文和纸面对比度不够的不收，说清原因", () => {
-    const s = base16ToSkin(pal(FOG));
-    expect(s.ok).toBe(false);
-    expect(s.problems.join("")).toMatch("对比度");
-  });
-  it("强调色太淡：自动往深里调到够用，换算出来的仍然过规矩", () => {
-    const s = base16ToSkin(pal(PALE));
-    if (s.ok) expect(skinProblems(s.colors)).toEqual([]);
-    else expect(s.problems.length).toBeGreaterThan(0);
-  });
-  it("颜色写错的不收", () => {
-    const p = pal(DAY);
-    p.base05 = "red";
-    expect(base16ToSkin(p).ok).toBe(false);
-  });
-});
+import { sha256Hex } from "./lib/text.mjs";
+import { makeTinyFont } from "./lib/tinyfont.mjs";
 
 // —— 书库 ——
 const ATOM = "application/atom+xml;profile=opds-catalog";
@@ -202,6 +162,162 @@ describe("书库检查", () => {
     const r = await checkLibrary({ url: `${A}/opds/`, curated: true }, net, { now: NOW, quick: true });
     expect(r.status).toBe("pass");
     expect(f.calls).toHaveLength(1);
+  });
+});
+
+// —— 字体 ——
+const FONT = makeTinyFont({ family: "Check Test", chars: "字体测试" });
+const F = [`https://cdn.jsdelivr.net/gh/a-test/f@1/F.ttf`, `https://fastly.jsdelivr.net/gh/a-test/f@1/F.ttf`, `https://raw.githubusercontent.com/a-test/f/1/F.ttf`];
+const LIC = "https://example-license.org/OFL.txt";
+const fontManifest = (file = {}) => ({ license: "OFL-1.1", font: { family: "测试", licenseUrl: LIC, file: { urls: F, sha256: sha256Hex(FONT), size: FONT.length, format: "truetype", ...file } } });
+const fontOk = { type: "font/ttf", base64: FONT.toString("base64") };
+const fontTable = (extra = {}) => ({ ...Object.fromEntries(F.map((u) => [u, fontOk])), [LIC]: { body: "SIL OPEN FONT LICENSE Version 1.1" }, ...extra });
+
+async function font(table, { manifest = fontManifest(), item = {}, now = NOW, full } = {}) {
+  const f = createFakeFetch(table);
+  const net = createNet({ fetch: f, sleep: async () => {} });
+  return { r: await checkFont(manifest, net, { now, item, full }), calls: f.calls, item };
+}
+const isRange = (c) => !!c.headers.range;
+
+describe("字体检查", () => {
+  it("都对：第一个地址整个下载核对，其余地址只要开头几个字节", async () => {
+    const { r, calls, item } = await font(fontTable());
+    expect(r.status).toBe("pass");
+    expect(calls.map((c) => [c.url, isRange(c)])).toEqual([[F[0], false], [F[1], true], [F[2], true], [LIC, false]]);
+    expect(item.fontCheck.sha256).toBe(sha256Hex(FONT));
+  });
+  it("第一个地址连不上：换下一个核对，连不上的写进说明，不算不过", async () => {
+    const { r, calls } = await font(fontTable({ [F[0]]: { error: "network" } }));
+    expect(r.status).toBe("pass");
+    expect(isRange(calls[1])).toBe(false);
+    expect(r.checks.find((c) => c.name === "下载地址").detail).toMatch("连不上的：cdn.jsdelivr.net");
+  });
+  it("全连不上是临时问题；全是 404 是坏了", async () => {
+    const all = (spec) => Object.fromEntries(F.map((u) => [u, spec]));
+    expect((await font(fontTable(all({ error: "network" })))).r.severity).toBe("temporary");
+    expect((await font(fontTable(all({ status: 404 })))).r.severity).toBe("broken");
+    expect((await font(fontTable({ ...all({ status: 404 }), [F[2]]: { status: 503 } }))).r.severity).toBe("temporary");
+  });
+  it("大小、指纹、格式有一样不对就不过", async () => {
+    const cases = [[{ size: FONT.length + 1 }, "大小不对"], [{ sha256: "0".repeat(64) }, "指纹对不上"], [{ format: "woff2" }, "不是 woff2"]];
+    for (const [file, why] of cases) {
+      const { r, item } = await font(fontTable(), { manifest: fontManifest(file) });
+      expect(r.status).toBe("fail");
+      expect(r.severity).toBe("broken");
+      expect(r.reason).toMatch(why);
+      if (why !== "不是 woff2") expect(item.fontCheck).toBeUndefined();
+    }
+  });
+  it("跳到名单以外的网站、地址不在名单里：不收", async () => {
+    const { r } = await font(fontTable(Object.fromEntries(F.map((u) => [u, { redirect: "https://elsewhere-test.org/F.ttf" }]))));
+    expect(r.status).toBe("fail");
+    const b = await font({}, { manifest: fontManifest({ urls: ["https://elsewhere-test.org/F.ttf"] }) });
+    expect(b.r.status).toBe("fail");
+    expect(b.calls).toHaveLength(0);
+  });
+  it("许可证打不开、里面不是 OFL：不过", async () => {
+    expect((await font(fontTable({ [LIC]: { status: 404 } }))).r.reason).toMatch("许可证全文");
+    expect((await font(fontTable({ [LIC]: { body: "All rights reserved" } }))).r.reason).toMatch("不是 SIL Open Font License");
+  });
+  it("7 天内核对过同一个指纹就不重下，只看地址；过期、指纹变了、要求全查就重下", async () => {
+    const { item } = await font(fontTable());
+    const day = (n) => new Date(NOW.getTime() + n * 86400000);
+    const big = (o) => o.calls.filter((c) => c.url !== LIC && !isRange(c)).length;
+    expect(big(await font(fontTable(), { item: { ...item }, now: day(FONT_RECHECK_DAYS - 1) }))).toBe(0);
+    expect(big(await font(fontTable(), { item: { ...item }, now: day(FONT_RECHECK_DAYS) }))).toBe(1);
+    expect(big(await font(fontTable(), { item: { ...item }, full: true }))).toBe(1);
+    expect(big(await font(fontTable(), { item: { fontCheck: { ...item.fontCheck, sha256: "x" } } }))).toBe(1);
+    const down = Object.fromEntries(F.map((u) => [u, { error: "network" }]));
+    expect((await font(fontTable(down), { item: { ...item }, now: day(1) })).r.severity).toBe("temporary");
+  });
+});
+
+// —— 维基文库 ——
+const WIKI = "zh.wikisource.org";
+const wikiPages = (titles, missing = [], versions = []) => ({ json: { query: { pages: titles.map((title) => ({ title, ...(missing.includes(title) ? { missing: true } : {}), ...(versions.includes(title) ? { pageprops: { disambiguation: "" } } : {}) })) } } });
+/** 一部书：首页列着两章，第一章是 text */
+const wikiBook = (title, text) => ({
+  [wikiPageUrl(WIKI, title)]: { type: "text/html", body: `<body><a rel="mw:WikiLink" href="./${encodeURIComponent(title)}/%E5%85%A8%E8%A6%BD">全覽</a><a rel="mw:WikiLink" href="./${title}/第一章#頭">一</a><a rel="mw:WikiLink" href="./${title}/第二章">二</a></body>` },
+  [wikiPageUrl(WIKI, `${title}/第一章`)]: { type: "text/html", body: `<head><title>不算</title></head><body><p>${text}</p></body>` },
+});
+const LONG = "山里的雾散了以后，磨坊的水车又慢慢转起来。".repeat(12);
+
+async function wiki(titles, table, { opts, spec } = {}) {
+  const waits = [];
+  const f = createFakeFetch(table);
+  // 429 用得上次数：第几次回什么
+  const fetch = async (u, i) => (spec?.[u]?.length ? createFakeFetch({ [u]: spec[u].shift() })(u, i) : f(u, i));
+  const net = createNet({ fetch, sleep: async (ms) => void waits.push(ms), minGapMs: 0 });
+  const r = await checkWikisource({ url: `https://${WIKI}/`, shelves: [{ title: "组", pages: titles }] }, net, opts);
+  return { r, calls: f.calls, waits };
+}
+
+describe("维基文库检查", () => {
+  const T = ["甲書", "乙書", "丙書", "丁書"];
+  it("书单都在、取得到正文：过；版本页允许，但不拿它试；只连它自己，一共 3 个请求", async () => {
+    const { r, calls } = await wiki(T, { [wikiQueryUrl(WIKI, T)]: wikiPages(T, [], ["甲書"]), ...wikiBook("乙書", LONG) });
+    expect(r.status).toBe("pass");
+    expect(r.domains).toEqual([WIKI]);
+    expect(calls).toHaveLength(3);
+    expect(calls.every((c) => c.headers["user-agent"] === "duban-plugin-robot/1")).toBe(true);
+    expect(r.checks.find((c) => c.name === "取正文").detail).toMatch("乙書/第一章");
+  });
+  it("缺 1 本：照样过，写清缺哪本；缺超过三分之一：不过", async () => {
+    const t = { ...wikiBook("甲書", LONG) };
+    const a = (await wiki(T, { ...t, [wikiQueryUrl(WIKI, T)]: wikiPages(T, ["丁書"]) })).r;
+    expect(a.status).toBe("pass");
+    expect(a.missing).toEqual(["丁書"]);
+    expect(a.checks.find((c) => c.name === "书单").detail).toMatch("找不到的：丁書");
+    const b = (await wiki(T, { ...t, [wikiQueryUrl(WIKI, T)]: wikiPages(T, ["丙書", "丁書"]) })).r;
+    expect(b.status).toBe("fail");
+    expect(b.severity).toBe("broken");
+  });
+  it("标题规整、繁简互换、重定向一层层找过去；互相指也不会卡住", () => {
+    const j = { query: { normalized: [{ from: "a_b", to: "a b" }], converted: [{ from: "a b", to: "c" }], redirects: [{ from: "c", to: "d" }, { from: "x", to: "y" }, { from: "y", to: "x" }], pages: [{ title: "d" }] } };
+    expect(readPages(j, ["a_b", "x"]).map((p) => [p.title, p.ok])).toEqual([["d", true], ["x", false]]);
+    expect(readPages({}, ["a"])).toBe(null);
+  });
+  it("书单很长：一次最多问 50 个", async () => {
+    const many = Array.from({ length: 120 }, (_, i) => `書${i}`);
+    const t = { ...wikiBook("書0", LONG) };
+    for (let i = 0; i < 120; i += TITLES_PER_REQUEST) t[wikiQueryUrl(WIKI, many.slice(i, i + TITLES_PER_REQUEST))] = wikiPages(many.slice(i, i + TITLES_PER_REQUEST));
+    const { r, calls } = await wiki(many, t);
+    expect(r.status).toBe("pass");
+    expect(calls).toHaveLength(5);
+  });
+  it("429：按说的时间等一等再试；一直 429 算临时问题", async () => {
+    const q = wikiQueryUrl(WIKI, T);
+    const t = { [q]: wikiPages(T), ...wikiBook("甲書", LONG) };
+    const busy = { status: 429, headers: { "retry-after": "7" } };
+    const a = await wiki(T, t, { spec: { [q]: [busy] } });
+    expect(a.r.status).toBe("pass");
+    expect(a.waits).toContain(7000);
+    const b = await wiki(T, t, { spec: { [q]: [busy, busy, busy, busy] } });
+    expect(b.r.status).toBe("fail");
+    expect(b.r.severity).toBe("temporary");
+    const c = await wiki(T, t, { spec: { [q]: [{ status: 429, headers: { "retry-after": "9999" } }] } });
+    expect(c.r.severity).toBe("temporary");
+  });
+  it("没有正文、没有分章：换一部再试；两部都不行才不过，不会一直试下去", async () => {
+    const q = { [wikiQueryUrl(WIKI, T)]: wikiPages(T) };
+    const one = await wiki(T, { ...q, ...wikiBook("甲書", "空"), ...wikiBook("乙書", LONG) });
+    expect(one.r.status).toBe("pass");
+    const flat = { [wikiPageUrl(WIKI, "乙書")]: { type: "text/html", body: "<p>一整页</p>" } };
+    const two = await wiki(T, { ...q, ...wikiBook("甲書", "空"), ...flat, ...wikiBook("丙書", LONG) });
+    expect(two.r.status).toBe("fail");
+    expect(two.r.severity).toBe("broken");
+    expect(two.calls).toHaveLength(4);
+  });
+  it("子页面：只认自己底下的，去掉重复的和“全覽”", () => {
+    const html = '<a href="./%E7%94%B2/%E4%B8%80">1</a><a class="x" href="./甲/一#b">1</a><a href="./甲/二_下">2</a><a href="./乙/一">别的</a><a href="./甲/全覽">全</a><a href="./%E4">坏</a>';
+    expect(subpages(html, "甲")).toEqual(["甲/一", "甲/二 下"]);
+  });
+  it("快查只问书单，不抽书；接口回的不是 JSON 就不过", async () => {
+    const { r, calls } = await wiki(T, { [wikiQueryUrl(WIKI, T)]: wikiPages(T) }, { opts: { quick: true } });
+    expect(r.status).toBe("pass");
+    expect(calls).toHaveLength(1);
+    expect((await wiki(T, { [wikiQueryUrl(WIKI, T)]: { type: "text/html", body: "<html>" } })).r.status).toBe("fail");
   });
 });
 

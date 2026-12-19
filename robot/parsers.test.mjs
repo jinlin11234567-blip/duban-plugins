@@ -1,8 +1,7 @@
 // @vitest-environment node
-// 小解析器和小工具：YAML、XML、zip、OPDS、域名归纳、版本号、联网的间隔和额度。
+// 小解析器和小工具：XML、zip、OPDS、域名归纳、版本号、联网的间隔和额度。
 
 import { describe, it, expect } from "./test/kit.mjs";
-import { parseBase16, parseSimpleYaml } from "./lib/yaml.mjs";
 import { parseXml, kid, textOf } from "./lib/xml.mjs";
 import { listZip, makeZip, readZipEntry } from "./lib/zip.mjs";
 import { acquisitionKind, parseFeed, yearFromText } from "./lib/opds.mjs";
@@ -12,31 +11,6 @@ import { createNet, newScope, USER_AGENT } from "./lib/net.mjs";
 import { createFakeFetch } from "./lib/offline.mjs";
 import { domainPatternOk } from "./rules.mjs";
 import { deflateRawSync } from "node:zlib";
-
-describe("base16 的 YAML", () => {
-  it("读 palette 块、去掉注释、颜色统一成小写带 #", () => {
-    const src = `# 注释\nsystem: "base16"\nname: "Night Owl's Test"\nauthor: 'A. B (https://x.example)'\nvariant: "dark"\npalette:\n  base00: "#1D1F24" # 背景\n${Array.from({ length: 15 }, (_, i) => `  base0${(i + 1).toString(16).toUpperCase()}: "ABCDE${i.toString(16)}"`).join("\n")}\n`;
-    const s = parseBase16(src);
-    expect(s.problem).toBeUndefined();
-    expect(s.name).toBe("Night Owl's Test");
-    expect(s.palette.base00).toBe("#1d1f24");
-    expect(s.palette.base0F).toBe("#abcdee");
-  });
-  it("旧写法（颜色在顶层、没有 #）也认", () => {
-    const src = `scheme: "Old"\nauthor: "x"\n${Array.from({ length: 16 }, (_, i) => `base0${i.toString(16).toUpperCase()}: "10203${i.toString(16)}"`).join("\n")}\n`;
-    const s = parseBase16(src);
-    expect(s.name).toBe("Old");
-    expect(s.palette.base0A).toBe("#10203a");
-  });
-  it("颜色不齐、不是 base16 的不收", () => {
-    expect(parseBase16(`name: x\npalette:\n  base00: "#000000"\n`).problem).toMatch("base01");
-    const all = Array.from({ length: 16 }, (_, i) => `  base0${i.toString(16).toUpperCase()}: "#000000"`).join("\n");
-    expect(parseBase16(`system: "base24"\nname: x\npalette:\n${all}\n`).problem).toMatch("不是 base16");
-  });
-  it("简单 YAML：引号里的 # 不当注释", () => {
-    expect(parseSimpleYaml(`a: "x # y" # z\nb: 'it''s'`)).toEqual({ a: "x # y", b: "it's" });
-  });
-});
 
 describe("XML", () => {
   it("命名空间前缀、实体、CDATA、自闭合标签", () => {

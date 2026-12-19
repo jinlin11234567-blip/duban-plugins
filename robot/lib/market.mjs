@@ -3,12 +3,12 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { approvalMessage, entryFile, FORMAT, manifestDomains, TRUST_BY_TYPE } from "../rules.mjs";
+import { approvalMessage, entryFile, FORMAT, manifestDomains, manifestNeeds, manifestPreview, TRUST_BY_TYPE } from "../rules.mjs";
 import { sha256Hex, prettyJson } from "./text.mjs";
 import { signBytes, verifyBytes } from "./sign.mjs";
 
 /** 插件文件里各项的固定顺序（字节稳定：内容没变指纹就不变） */
-const MANIFEST_ORDER = ["format", "id", "type", "version", "name", "author", "description", "homepage", "license", "skin", "library", "readingStyle"];
+const MANIFEST_ORDER = ["format", "id", "type", "version", "name", "author", "description", "homepage", "license", "skin", "font", "library", "readingStyle"];
 
 export function orderManifest(m) {
   const out = {};
@@ -51,9 +51,13 @@ export function buildEntry(m, bytes, { source, checks, checkedAt }) {
   e.sha256 = sha256Hex(bytes);
   e.size = bytes.length;
   e.trust = TRUST_BY_TYPE[m.type];
+  // 用了第 2 级才有的东西才写 needs：老的项不写，字节和以前一样
+  const needs = manifestNeeds(m);
+  if (needs > 1) e.needs = needs;
   e.checks = checks;
   e.checkedAt = checkedAt;
-  if (m.type === "skin") e.preview = { base: m.skin.base, colors: { ...m.skin.colors } };
+  const preview = manifestPreview(m);
+  if (preview) e.preview = preview;
   return e;
 }
 

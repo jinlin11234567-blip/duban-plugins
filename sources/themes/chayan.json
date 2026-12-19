@@ -1,0 +1,31 @@
+{
+  "id": "skin.duban-chayan",
+  "type": "skin",
+  "name": "茶烟",
+  "author": "读伴",
+  "description": "深茶褐的底配楷体，不像纯黑那么沉，傍晚看正好。",
+  "license": "CC0-1.0",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#2c251e",
+      "ink": "#e0d3bf",
+      "ink-soft": "#aa9f8f",
+      "ink-faint": "#918678",
+      "line": "#433c33",
+      "surface": "#362f27",
+      "surface-2": "#3e362e",
+      "accent": "#dca562",
+      "accent-soft": "#4c3c2a",
+      "sel": "#3c4650",
+      "hl": "#5a4c25",
+      "ok": "#7fc49f",
+      "bad": "#e08a74",
+      "on-accent": "#231e18"
+    },
+    "typography": {
+      "font": "kaiti",
+      "lineHeight": 2
+    }
+  }
+}

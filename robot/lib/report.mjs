@@ -1,7 +1,10 @@
 // REPORT.md：给人看的每日报告——哪些上了、哪些没上、为什么、哪些下架了、待人工看什么。全部中文、说人话。
 
-const TYPE_NAME = { skin: "皮肤", library: "书库", readingStyle: "读法包" };
-const KIND_NAME = { own: "我们写的读法包", seed: "我们挑的书库", base16: "base16 配色方案", "opds-registry": "EDRLab 书库登记", github: "GitHub 上的插件" };
+import { WIKI_CHECK_NAMES } from "../checks/wikisource.mjs";
+
+/** 种类的叫法和顺序，和读伴插件页的栏目一致 */
+const TYPE_NAME = { skin: "主题", font: "字体", library: "书库", readingStyle: "读法包" };
+const KIND_NAME = { own: "我们做的主题、字体、读法包", seed: "我们挑的书库", "opds-registry": "EDRLab 书库登记", github: "GitHub 上的插件" };
 const STATUS_NAME = {
   new: "新上架",
   updated: "更新了",
@@ -13,6 +16,13 @@ const STATUS_NAME = {
   carried: "这次没跑这个来源，照旧",
 };
 
+/** “主题 12、字体 2、书库 4、读法包 9” */
+export function countByType(list) {
+  return Object.entries(TYPE_NAME)
+    .map(([t, name]) => `${name} ${list.filter((e) => e.type === t).length}`)
+    .join("、");
+}
+
 function cell(s) {
   return String(s ?? "").replace(/\|/g, "／").replace(/\n/g, " ");
 }
@@ -21,16 +31,44 @@ function failedChecks(checks) {
   return (checks || []).filter((c) => !c.ok).map((c) => `${c.name}：${c.detail || "没过"}`).join("；");
 }
 
+/** 这次撤掉的退休来源的插件，按来源数个数 */
+function groupRetired(list) {
+  const n = new Map();
+  for (const { rule } of list || []) n.set(rule, (n.get(rule) || 0) + 1);
+  return n;
+}
+
+/** 书库那张表的“说明”：没上的写原因，上了的写会连哪些网站；带书单的再写书单查得怎么样（缺了哪几本） */
+function libraryNote(x) {
+  const detail = (name) => x.checks?.find((c) => c.name === name && c.ok)?.detail;
+  const shelves = detail(WIKI_CHECK_NAMES.shelves);
+  const domains = detail("申报的网站");
+  const why = ["fail", "review", "kept", "revoked"].includes(x.status) ? x.reason : domains ? `会连 ${domains}` : x.reason || "";
+  return [why, shelves && `书单 ${shelves}`].filter(Boolean).join("；");
+}
+
+/** 主题、字体这种一行就说得清的小表 */
+function simpleTable(L, title, rows) {
+  if (!rows.length) return;
+  L.push(`## ${title}`, "", `| ${title} | 来源 | 结果 | 说明 |`, "|---|---|---|---|");
+  for (const x of rows) {
+    // 字体在等人工看的时候，机器查得怎么样也要写出来：签名的人要看
+    const facts = x.type === "font" || x.type === "skin" ? (x.checks || []).filter((c) => c.ok && c.detail && c.name !== "许可证").map((c) => c.detail).join("；") : "";
+    L.push(`| ${cell(x.name)}（${cell(x.id)}@${cell(x.version || "")}） | ${KIND_NAME[x.sourceKind] || x.sourceKind} | ${STATUS_NAME[x.status]} | ${cell([x.reason, facts].filter(Boolean).join("；"))} |`);
+  }
+  L.push("");
+}
+
 export function renderReport(r) {
   const L = [];
   const listed = r.index.plugins;
-  const count = (t) => listed.filter((e) => e.type === t).length;
   const by = (st) => r.results.filter((x) => x.status === st);
   L.push("# 插件机器人报告", "");
   L.push(`- 时间：${r.nowIso}${r.dry ? "（试跑，没有签名）" : ""}`);
   L.push(`- 清单编号（seq）：${r.index.seq}`);
-  L.push(`- 上架：${listed.length} 个（皮肤 ${count("skin")}、书库 ${count("library")}、读法包 ${count("readingStyle")}）`);
+  L.push(`- 上架：${listed.length} 个（${countByType(listed)}）`);
   L.push(`- 这次：新上架 ${by("new").length}、更新 ${by("updated").length}、下架 ${r.revokedToday.length}、待人工看 ${r.reviewQueue.length}`);
+  for (const [rule, n] of groupRetired(r.retired)) L.push(`- 撤掉${rule.what} ${n} ${rule.unit}（${rule.name}不收了；已经装了的读者照常能用，所以没有写进下架列表）`);
   L.push(`- 联网：${r.stats.requests} 个请求，${(r.stats.bytes / 1024 / 1024).toFixed(1)} MB，用时 ${Math.round(r.elapsedMs / 1000)} 秒`);
   L.push("");
 
@@ -47,39 +85,12 @@ export function renderReport(r) {
   if (libs.length) {
     L.push("## 书库", "", "| 书库 | 来源 | 结果 | 说明 | 请求数 |", "|---|---|---|---|---|");
     for (const x of libs) {
-      const why = x.status === "fail" || x.status === "review" || x.status === "kept" || x.status === "revoked" ? x.reason : x.checks?.find((c) => c.name === "申报的网站")?.detail ? `会连 ${x.checks.find((c) => c.name === "申报的网站").detail}` : x.reason || "";
-      L.push(`| ${cell(x.name)}（${cell(x.id)}） | ${KIND_NAME[x.sourceKind] || x.sourceKind} | ${STATUS_NAME[x.status]} | ${cell(why)} | ${x.requests ?? ""} |`);
+      L.push(`| ${cell(x.name)}（${cell(x.id)}） | ${KIND_NAME[x.sourceKind] || x.sourceKind} | ${STATUS_NAME[x.status]} | ${cell(libraryNote(x))} | ${x.requests ?? ""} |`);
     }
     L.push("");
   }
 
-  const skins = r.results.filter((x) => x.type === "skin");
-  if (skins.length) {
-    const ok = skins.filter((x) => ["new", "updated", "same", "kept"].includes(x.status));
-    L.push("## 皮肤", "", `通过 ${ok.length} 套 / 共 ${skins.length} 套。`, "");
-    const bad = skins.filter((x) => x.status === "fail" || x.status === "revoked");
-    if (bad.length) {
-      const groups = new Map();
-      for (const x of bad) {
-        // 按原因归类：把具体的对比度数字去掉再归
-        const key = String(x.reason || "").replace(/（对比度 [\d.]+，/g, "（").replace(/只有 [\d.]+，/g, "不够，");
-        if (!groups.has(key)) groups.set(key, []);
-        groups.get(key).push(x.name);
-      }
-      L.push("没通过的，按原因：", "");
-      for (const [why, names] of [...groups.entries()].sort((a, b) => b[1].length - a[1].length)) {
-        L.push(`- ${why}（${names.length} 套）：${names.slice(0, 12).join("、")}${names.length > 12 ? " 等" : ""}`);
-      }
-      L.push("");
-    }
-  }
-
-  const styles = r.results.filter((x) => x.type === "readingStyle");
-  if (styles.length) {
-    L.push("## 读法包", "", "| 读法包 | 来源 | 结果 | 说明 |", "|---|---|---|---|");
-    for (const x of styles) L.push(`| ${cell(x.name)}（${cell(x.id)}@${cell(x.version || "")}） | ${KIND_NAME[x.sourceKind] || x.sourceKind} | ${STATUS_NAME[x.status]} | ${cell(x.reason || "")} |`);
-    L.push("");
-  }
+  for (const type of ["skin", "font", "readingStyle"]) simpleTable(L, TYPE_NAME[type], r.results.filter((x) => x.type === type));
 
   const gh = r.results.filter((x) => x.sourceKind === "github");
   if (r.sources.github?.ran) {
@@ -103,7 +114,7 @@ export function renderReport(r) {
   const older = r.index.revoked.length - r.revokedToday.length;
   if (older > 0) L.push(`以前下架的还有 ${older} 个，记在清单的 revoked 里。`, "");
 
-  const fails = r.results.filter((x) => x.status === "fail" && x.sourceKind !== "github" && !["skin", "library", "readingStyle"].includes(x.type));
+  const fails = r.results.filter((x) => x.status === "fail" && x.sourceKind !== "github" && !TYPE_NAME[x.type]);
   if (fails.length) {
     L.push("## 其它没上的", "");
     for (const x of fails) L.push(`- ${x.repo || x.id || "（没有编号）"}：${x.reason}`);

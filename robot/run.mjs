@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 插件机器人：每天跑一次（.github/workflows/robot.yml）。
 //
-//   node robot/run.mjs --out <市场目录> [--offline <假数据目录>] [--only base16,seeds,...] [--dry] [--full] [--now <时间>]
+//   node robot/run.mjs --out <市场目录> [--offline <假数据目录>] [--only own,seeds,...] [--dry] [--full] [--now <时间>]
 //
 // 流程（docs/plugins.md“机器人这边”）：读上一份清单和 state/robot-state.json → 从各来源收候选 → 逐项检查
 // → 合格的转成插件文件（validateManifest 必须过）→ 内容没变保留原版本、变了换日期版本 → 写 plugins/<id>/<version>/plugin.json
@@ -19,13 +19,15 @@ import { readJson, writeFileAtomic } from "./lib/files.mjs";
 import { buildEntry, buildManifest, checkApproval, contentHash, manifestBytes, orderManifest, serializeIndex, signIndex } from "./lib/market.mjs";
 import { createNet } from "./lib/net.mjs";
 import { createFakeFetch } from "./lib/offline.mjs";
-import { renderReport } from "./lib/report.mjs";
+import { countByType, renderReport } from "./lib/report.mjs";
 import { publicKeyFromSeed, verifyBytes } from "./lib/sign.mjs";
 import { prettyJson, sha256Hex } from "./lib/text.mjs";
 import { nextVersion } from "./lib/version.mjs";
+import { checkFont } from "./checks/font.mjs";
 import { checkLibrary } from "./checks/library.mjs";
+import { checkWikisource, WIKI_CHECK_NAMES } from "./checks/wikisource.mjs";
 import { decide } from "./checks/recheck.mjs";
-import { collectBase16 } from "./sources/base16.mjs";
+import { retiredEntry, retiredState } from "./retired.mjs";
 import { collectGithub } from "./sources/github.mjs";
 import { collectOwn } from "./sources/own.mjs";
 import { collectRegistry } from "./sources/opds-registry.mjs";
@@ -35,12 +37,14 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 export const MARKET_ROOT = resolve(HERE, "..");
 
 /** 来源的顺序就是优先级：编号撞了，排在前面的算数（别人在 GitHub 上不能冒用我们的编号） */
-export const SOURCES = ["own", "seeds", "base16", "opds-registry", "github"];
-const KIND_OF = { own: "own", seeds: "seed", base16: "base16", "opds-registry": "opds-registry", github: "github" };
-const COLLECT = { own: collectOwn, seeds: collectSeeds, base16: collectBase16, "opds-registry": collectRegistry, github: collectGithub };
+export const SOURCES = ["own", "seeds", "opds-registry", "github"];
+const KIND_OF = { own: "own", seeds: "seed", "opds-registry": "opds-registry", github: "github" };
+const COLLECT = { own: collectOwn, seeds: collectSeeds, "opds-registry": collectRegistry, github: collectGithub };
 /** 完整检查（含下载一本书）最多隔几天做一次；中间几天只看入口能不能打开（对书库少打扰） */
 const FULL_CHECK_DAYS = 7;
 const DAY = 24 * 3600 * 1000;
+/** 主题能配的系统字体叫什么（检查记录里给人看） */
+const THEME_FONT_NAMES = { songti: "宋体", kaiti: "楷体", fangsong: "仿宋", heiti: "黑体", yuanti: "圆体" };
 
 export class RobotError extends Error {}
 
@@ -98,11 +102,24 @@ export async function runRobot(opts) {
   const statePath = join(out, "state", "robot-state.json");
   const state = readJson(statePath, null) || { format: 1, seq: 0, items: {} };
   state.items ||= {};
-  const prevById = new Map((prevIndex?.plugins || []).map((e) => [e.id, e]));
+  // 退休来源的（见 retired.mjs）从这里就当没有：清单里直接拿掉、不写进下架列表，文件和记录最后一并清掉
+  const retired = new Map();
+  for (const e of prevIndex?.plugins || []) {
+    const r = retiredEntry(e);
+    if (r) retired.set(e.id, r);
+  }
+  for (const [id, item] of Object.entries(state.items)) {
+    const r = retiredState(id, item);
+    if (!r) continue;
+    if (!retired.has(id)) retired.set(id, r);
+    delete state.items[id];
+  }
+  const retiredListed = (prevIndex?.plugins || []).filter((e) => retired.has(e.id)).map((e) => ({ id: e.id, rule: retired.get(e.id) }));
+  const prevById = new Map((prevIndex?.plugins || []).filter((e) => !retired.has(e.id)).map((e) => [e.id, e]));
 
   const net = createNet({ fetch, sleep, githubToken: env.GITHUB_TOKEN || "", minGapMs });
   const sourcesFile = (name) => (sourcesOverride && existsSync(join(sourcesOverride, name)) ? join(sourcesOverride, name) : join(sourcesRoot, name));
-  const ctx = { net, sourcesFile, sourcesDir: sourcesFile, now };
+  const ctx = { net, sourcesFile, now };
 
   // —— 收候选 ——
   const sources = {};
@@ -162,7 +179,7 @@ export async function runRobot(opts) {
       continue;
     }
 
-    // 要人工签名的（读法包、抽样像新书的书库）：没签 / 签名不对 → 进待人工看；上一版签过的照旧留着
+    // 要人工签名的（读法包、字体、抽样像新书的书库）：没签 / 签名不对 → 进待人工看；上一版签过的照旧留着
     if (res.status === "review") {
       reviewQueue.push({ id, type: c.type, name: row.name, version: res.entry.version, file: res.entry.file, sha256: res.entry.sha256, size: res.entry.size, permissions: res.entry.permissions, reason: res.reason, checks: res.checks, source: c.source, approvalMessage: approvalMessage(res.entry) });
       toWrite.set(join(out, res.entry.file), res.bytes);
@@ -242,11 +259,12 @@ export async function runRobot(opts) {
     rmSync(join(out, "index.json.sig"));
   }
   cleanOldVersions(out, index, reviewQueue);
+  cleanRetired(out, retired, index, reviewQueue);
   state.seq = seq;
   state.lastRun = nowIso;
   writeFileAtomic(statePath, prettyJson(state));
   writeFileAtomic(join(out, "review-queue.json"), prettyJson({ generatedAt: nowIso, items: reviewQueue }));
-  const report = { nowIso, dry: !autoSeed, index, results, revokedToday, reviewQueue, sources, stats: net.stats, elapsedMs: Date.now() - started };
+  const report = { nowIso, dry: !autoSeed, index, results, revokedToday, retired: retiredListed, reviewQueue, sources, stats: net.stats, elapsedMs: Date.now() - started };
   writeFileAtomic(join(out, "REPORT.md"), renderReport(report));
   log(`写好了：上架 ${index.plugins.length} 个，seq ${seq}${autoSeed ? "，已签名" : "，没签名（试跑）"}`);
   return report;
@@ -307,28 +325,38 @@ async function processCandidate(c, { net, state, prevById, now, nowIso, full, ou
     const wide = manifestDomains(manifest).filter(isSuffixWildcard);
     if (wide.length) return fail("broken", `申报的网站太宽（${wide.join("、")} 是很多人共用的后缀，等于放行所有人的网站）`, [{ name: "申报的网站", ok: false, detail: wide.join("、") }]);
     checks.push({ name: "格式", ok: true }, { name: "许可证", ok: true, detail: `仓库 ${c.repoLicense}，插件 ${manifest.license}` });
-    if (manifest.type === "skin") checks.push({ name: "看得清", ok: true, detail: `正文对比度 ${contrast(manifest.skin.colors.ink, manifest.skin.colors.paper).toFixed(1)}` });
   }
 
   if (c.type === "library") {
     const prevEntry = prevById.get(c.id);
     const fresh = item.fullCheckAt && now.getTime() - Date.parse(item.fullCheckAt) < FULL_CHECK_DAYS * DAY;
-    const canQuick = !full && prevEntry && fresh && item.url === c.library.url && !c.rawManifest;
-    let r = await checkLibrary(c.library, net, { now, quick: canQuick });
+    // 只看入口时沿用上一份插件文件，所以地址、名字、简介、书单有一样改过，就要重新完整查、重新写文件
+    const seedHash = sha256Hex(JSON.stringify([c.meta, c.library]));
+    const canQuick = !full && prevEntry && fresh && item.seedHash === seedHash && !c.rawManifest;
+    const check = (quick) => (c.library.kind === "wikisource" ? checkWikisource(c.library, net, { quick }) : checkLibrary(c.library, net, { now, quick }));
+    let r = await check(canQuick);
     requests += r.requests;
     if (canQuick && r.status === "pass") {
       if (r.hosts.every((h) => hostAllowed(h, prevEntry.permissions.domains))) {
-        const entry = { ...prevEntry, checkedAt: nowIso, checks: [...prevEntry.checks.filter((x) => x.name !== "复查"), { name: "复查", ok: true, detail: `入口能打开；上次完整检查在 ${item.fullCheckAt.slice(0, 10)}` }] };
+        // 这次又查了一遍的（书单）换成新的结果
+        const again = r.checks.filter((x) => x.name === WIKI_CHECK_NAMES.shelves);
+        const old = prevEntry.checks.filter((x) => x.name !== "复查").map((x) => again.find((a) => a.name === x.name) || x);
+        const entry = { ...prevEntry, checkedAt: nowIso, checks: [...old, { name: "复查", ok: true, detail: `入口能打开；上次完整检查在 ${item.fullCheckAt.slice(0, 10)}` }] };
         return { status: "pass", entry, reused: true, checks: entry.checks, requests, manifest: { name: prevEntry.name } };
       }
-      r = await checkLibrary(c.library, net, { now });
+      r = await check(false);
       requests += r.requests;
     }
     checks.push(...r.checks);
     if (r.status === "fail") return fail(r.severity, r.reason, checks, { requests });
     item.fullCheckAt = nowIso;
-    item.url = c.library.url;
-    if (!manifest) body = { library: { url: c.library.url, domains: r.domains, ...(r.lang?.length ? { lang: r.lang } : {}) } };
+    item.seedHash = seedHash;
+    delete item.url; // 以前记的是地址，现在由 seedHash 管
+    if (!manifest) {
+      const lang = r.lang?.length ? r.lang : c.library.kind ? c.library.lang : null;
+      const { kind, url, shelves } = c.library;
+      body = { library: { ...(kind ? { kind } : {}), url, domains: r.domains, ...(lang?.length ? { lang } : {}), ...(shelves ? { shelves } : {}) } };
+    }
     if (r.status === "review") {
       newnessReview = true;
       reviewReason = r.reason;
@@ -336,8 +364,16 @@ async function processCandidate(c, { net, state, prevById, now, nowIso, full, ou
   }
 
   if (!manifest) manifest = buildManifest(c, body || {});
-  if (c.type === "readingStyle" && !c.rawManifest) checks.push({ name: "格式", ok: true }, { name: "许可证", ok: true, detail: manifest.license });
-  if (manifest.type === "readingStyle") checks.push({ name: "文字", ok: true, detail: "没有网址、邮箱，长度合规" });
+  if (c.type === "font") {
+    // 先按规矩核对一遍再去下载：地址不在名单里的、写的大小超标的，不该真的去下
+    const v = validateManifest(manifest);
+    if (!v.ok) return fail("broken", `插件文件不合规矩：${v.problems.slice(0, 4).join("；")}`, [{ name: "格式", ok: false, detail: v.problems.join("；") }]);
+    const r = await checkFont(manifest, net, { now, item, full });
+    requests += r.requests;
+    checks = r.checks;
+    if (r.status === "fail") return fail(r.severity, r.reason, checks, { requests });
+  }
+  if (c.source.kind === "own" && c.type !== "font") checks.push({ name: "格式", ok: true }, { name: "许可证", ok: true, detail: manifest.license });
 
   // —— 版本号 ——
   const hash = contentHash(manifest);
@@ -350,6 +386,13 @@ async function processCandidate(c, { net, state, prevById, now, nowIso, full, ou
   manifest = orderManifest({ ...manifest, version });
   const v = validateManifest(manifest);
   if (!v.ok) return fail("broken", `插件文件不合规矩：${v.problems.slice(0, 4).join("；")}`, [...checks, { name: "格式", ok: false, detail: v.problems.join("；") }], { requests });
+  // 下面这几样 validateManifest 已经逐条核对过，这里只是写成给人看的话
+  if (manifest.type === "skin") {
+    checks.push({ name: "看得清", ok: true, detail: `正文对比度 ${contrast(manifest.skin.colors.ink, manifest.skin.colors.paper).toFixed(1)}` });
+    const t = manifest.skin.typography;
+    if (t) checks.push({ name: "字体和行距", ok: true, detail: [t.font && `系统自带的${THEME_FONT_NAMES[t.font] || t.font}`, t.lineHeight && `行距 ${t.lineHeight}`].filter(Boolean).join("，") });
+  }
+  if (manifest.type === "readingStyle") checks.push({ name: "文字", ok: true, detail: `没有网址、邮箱，长度合规${manifest.readingStyle.asks ? `；带 ${manifest.readingStyle.asks.length} 个快问按钮` : ""}` });
   const bytes = manifestBytes(manifest);
   if (bytes.length > MAX_PLUGIN_BYTES) return fail("broken", "插件文件超过 64 KB", checks, { requests });
   item.version = version;
@@ -372,10 +415,18 @@ async function processCandidate(c, { net, state, prevById, now, nowIso, full, ou
           ? "有人工签名，但机器人不知道人工公钥（keys.json），没法核对"
           : newnessReview
             ? reviewReason
-            : "读法包要人工看过、用人工钥匙签名才能上架";
+            : c.type === "font"
+              ? "字体要人工看过出处、用人工钥匙签名才能上架"
+              : "读法包要人工看过、用人工钥匙签名才能上架";
     return { status: "review", severity: "review", reason: why, entry, bytes, manifest, checks, requests, newnessReview };
   }
   return { status: "pass", entry, bytes, manifest, checks, requests };
+}
+
+/** 退休来源留下的插件文件整个清掉。编号后来被别的来源用了的（清单里、待人工看里有）不动 */
+function cleanRetired(out, retired, index, reviewQueue) {
+  const used = new Set([...index.plugins, ...reviewQueue].map((e) => e.id));
+  for (const id of retired.keys()) if (!used.has(id)) rmSync(join(out, "plugins", id), { recursive: true, force: true });
 }
 
 /** 每个插件只留最近两个版本的文件（清单里的、待人工看的一定留） */
@@ -400,7 +451,7 @@ function cleanOldVersions(out, index, reviewQueue) {
 
 async function main() {
   const { opts } = parseArgs(process.argv.slice(2), ["dry", "full"]);
-  if (!opts.out) throw new RobotError("用法：node robot/run.mjs --out <市场目录> [--offline <假数据目录>] [--only base16,seeds,opds-registry,github,own] [--dry] [--full] [--now <时间>]");
+  if (!opts.out) throw new RobotError("用法：node robot/run.mjs --out <市场目录> [--offline <假数据目录>] [--only own,seeds,opds-registry,github] [--dry] [--full] [--now <时间>]");
   const out = resolve(opts.out);
   const only = opts.only ? String(opts.only).split(",").map((s) => s.trim()).filter(Boolean) : SOURCES;
   for (const s of only) if (!SOURCES.includes(s)) throw new RobotError(`不认识的来源“${s}”，能用的有：${SOURCES.join("、")}`);
@@ -417,7 +468,7 @@ async function main() {
   }
   const report = await runRobot({ out, only, fetch, sleep, sourcesOverride, dry: !!opts.dry, full: !!opts.full, now: opts.now ? new Date(opts.now) : new Date() });
   const listed = report.index.plugins;
-  console.log(`上架 ${listed.length} 个（皮肤 ${listed.filter((e) => e.type === "skin").length}、书库 ${listed.filter((e) => e.type === "library").length}、读法包 ${listed.filter((e) => e.type === "readingStyle").length}），待人工看 ${report.reviewQueue.length}，请求 ${report.stats.requests} 个。详情见 ${join(out, "REPORT.md")}`);
+  console.log(`上架 ${listed.length} 个（${countByType(listed)}），待人工看 ${report.reviewQueue.length}，请求 ${report.stats.requests} 个。详情见 ${join(out, "REPORT.md")}`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

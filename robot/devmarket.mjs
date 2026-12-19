@@ -6,6 +6,9 @@
 //
 // 内容全是自己编的：三套皮肤、一个书库（网址在 books.duban-test.org，规矩不许 localhost，
 // 读伴的测试把这个域名的请求转给本机的假服务，网站内容见 <目录>/site/）、两个读法包（带人工签名）。
+// 第二步加的（也都在每个变体里）：一套带字体行距的主题、一个字体（极小的真字体文件，地址是 FONT_HOSTS 里的网站，
+// 读伴的测试拦住请求、用 <目录>/font/ 里的文件冒充，网址 → 文件的对照见 fontFiles()）、一个带快问按钮的读法包、
+// 一个维基文库书库、两个“要更新读伴才能用”的（不认识的种类 voice、needs 写 3 的主题，编号见 FUTURE_IDS）。
 // --variant v2：每个插件出新版本，皮肤换了颜色，书库多要一个网站 *.duban-cdn.org（读伴应先问读者）；
 // --variant revoked：在 v1 的基础上下架一个皮肤（hide）和书库（disable）。
 // --bad 造坏的情况，读伴应当全部拒绝，情形见 BAD_CASES。
@@ -14,16 +17,25 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { approvalMessage, entryFile, FORMAT, indexProblems, validateManifest } from "./rules.mjs";
+import { approvalMessage, entryFile, FORMAT, entrySupported, indexProblems, manifestNeeds, RULES_LEVEL, SKIN_VARS, validateManifest } from "./rules.mjs";
 import { parseArgs } from "./lib/args.mjs";
-import { base16ToSkin } from "./checks/skin.mjs";
 import { buildEntry, manifestBytes, orderManifest, serializeIndex } from "./lib/market.mjs";
 import { generateKeys, publicKeyFromSeed, signBytes } from "./lib/sign.mjs";
 import { prettyJson, sha256Hex } from "./lib/text.mjs";
+import { makeTinyFont } from "./lib/tinyfont.mjs";
 import { makeZip } from "./lib/zip.mjs";
 
 export const TEST_LIBRARY_HOST = "books.duban-test.org";
 export const TEST_LIBRARY_URL = `https://${TEST_LIBRARY_HOST}/opds/root.xml`;
+
+/** 假字体固定在一个编出来的提交上；四个地址和真字体一样的写法，顺序也一样 */
+const FONT_COMMIT = "0123456789abcdef0123456789abcdef01234567";
+export const TEST_FONT_URLS = [
+  ...["cdn", "fastly", "gcore"].map((h) => `https://${h}.jsdelivr.net/gh/duban-test/font@${FONT_COMMIT}/DubanTest.ttf`),
+  `https://raw.githubusercontent.com/duban-test/font/${FONT_COMMIT}/DubanTest.ttf`,
+];
+/** 现在的读伴看不懂、要跳过的那两个（市场里不显示，页面底下说“另有 2 个插件要更新读伴才能用”） */
+export const FUTURE_IDS = ["skin.duban-test-future", "voice.duban-test-future"];
 
 export const BAD_CASES = {
   "bad-sig": "清单的签名是别的内容的签名（签名对不上）",
@@ -46,26 +58,36 @@ export const BAD_CASES = {
   "type-swap": "清单说是皮肤，文件其实是书库",
   "domains-mismatch": "清单里书库的网站和文件里的不一样",
   "too-big": "插件文件超过 64 KB（清单里谎报了大小）",
+  "font-host": "字体的下载地址不在允许的网站里（人工签名是对的）",
+  "sample-markup": "字体的样字里夹带网页标签（人工签名是对的）",
+  "needs-wrong": "带字体行距的主题在清单里没写 needs（和插件文件对不上）",
   "bad-json": "清单不是正确的 JSON（签名是对的）",
 };
 
 // —— 自己编的内容 ——
 
+/**
+ * 假皮肤的颜色，按规矩里的顺序写：纸面、字、次要的字、最淡的字、线、边栏、边栏深一档、强调色、淡强调色、点中、划线、对、错、按钮上的字。
+ * v2 是“出了新版本，换了几个颜色”
+ */
 const PALETTES = {
   "skin.duban-test-ink": {
     name: "测试墨夜",
-    v1: ["#1d1f24", "#262931", "#30343e", "#5c6370", "#a9afbc", "#dfe3ea", "#eef1f5", "#f7f9fb", "#e5737a", "#e6a06b", "#e8cf7d", "#9bcf8e", "#7fcbd3", "#82aef0", "#c29be6", "#b88466"],
-    v2: ["#1a1c21", "#24272e", "#2e323b", "#5c6370", "#a9afbc", "#e1e5ec", "#eef1f5", "#f7f9fb", "#e5737a", "#e6a06b", "#e8cf7d", "#9bcf8e", "#7fcbd3", "#88b4f2", "#c29be6", "#b88466"],
+    base: "dark",
+    v1: ["#1d1f24", "#f7f9fb", "#a9afbc", "#707276", "#3d424d", "#262931", "#30343e", "#82aef0", "#313c4d", "#39475d", "#5a543f", "#9bcf8e", "#e5737a", "#1d1f24"],
+    v2: ["#1a1c21", "#f7f9fb", "#a9afbc", "#6a6c6f", "#3c414b", "#24272e", "#2e323b", "#88b4f2", "#303a4b", "#39475c", "#58523d", "#9bcf8e", "#e5737a", "#1a1c21"],
   },
   "skin.duban-test-paper": {
     name: "测试宣纸",
-    v1: ["#f8f5ec", "#efeadd", "#e4ddca", "#a39a86", "#6e6656", "#2d2a24", "#1f1d19", "#141310", "#a8432f", "#a65f1c", "#8a6a00", "#3d6e2f", "#246c6c", "#2c5d93", "#6c4a8c", "#7a5a3a"],
-    v2: ["#faf7ee", "#f0ebde", "#e5decb", "#a39a86", "#6e6656", "#2b2822", "#1f1d19", "#141310", "#a8432f", "#a65f1c", "#8a6a00", "#3d6e2f", "#246c6c", "#2a5a90", "#6c4a8c", "#7a5a3a"],
+    base: "light",
+    v1: ["#f8f5ec", "#141310", "#6e6656", "#8b8982", "#d1c9b6", "#efeadd", "#e4ddca", "#2c5d93", "#d7ddde", "#cfd7da", "#d2c499", "#3d6e2f", "#a8432f", "#f8f5ec"],
+    v2: ["#faf7ee", "#141310", "#6e6656", "#8c8a83", "#d1cab6", "#f0ebde", "#e5decb", "#2a5a90", "#d9dedf", "#d0d8db", "#d3c69b", "#3d6e2f", "#a8432f", "#faf7ee"],
   },
   "skin.duban-test-mint": {
     name: "测试薄荷",
-    v1: ["#eef6f2", "#e2efe8", "#d3e6dc", "#93ab9f", "#5d7468", "#1f2d26", "#16211b", "#0e1611", "#b0413e", "#b3651f", "#86700a", "#2f7046", "#1f6f6a", "#2f6390", "#71508f", "#6f5a40"],
-    v2: ["#edf6f1", "#e1eee7", "#d2e5db", "#93ab9f", "#5d7468", "#1d2b24", "#16211b", "#0e1611", "#b0413e", "#b3651f", "#86700a", "#2f7046", "#1f6f6a", "#2d6090", "#71508f", "#6f5a40"],
+    base: "light",
+    v1: ["#eef6f2", "#0e1611", "#5d7468", "#828a86", "#c0d4ca", "#e2efe8", "#d3e6dc", "#2f6390", "#cfdee2", "#c8d9de", "#cac7a1", "#2f7046", "#b0413e", "#eef6f2"],
+    v2: ["#edf6f1", "#0e1611", "#5d7468", "#828a85", "#bfd4c9", "#e1eee7", "#d2e5db", "#2d6090", "#cedee1", "#c7d8de", "#c9c7a0", "#2f7046", "#b0413e", "#edf6f1"],
   },
 };
 
@@ -84,8 +106,35 @@ const STYLES = {
   },
 };
 
-function palette(arr) {
-  return Object.fromEntries(arr.map((c, i) => ["base0" + i.toString(16).toUpperCase(), c]));
+/** 第二步的：带快问按钮的读法包 */
+const ASK_STYLES = {
+  "style.duban-test-asks": {
+    name: "测试：带快问",
+    label: "带快问",
+    hint: "多了两个快问按钮。",
+    prompt: "这是测试用的读法。回答照常分【书里】【补充】，引原话用「」，一字不改。",
+    asks: [
+      { label: "打个比方", ask: "用一个生活里的比方讲讲这句话。" },
+      { label: "换句话说", ask: "把这句话换一种更简单的说法。" },
+    ],
+  },
+};
+
+/** 假字体的样字：几个方块（和假字体里的字长得一样） */
+function testSample() {
+  const text = "读书如对故人";
+  const path = [...text].map((_, i) => `M${i * 200 + 16} 16H${i * 200 + 184}V184H${i * 200 + 16}Z`).join("");
+  return { text, width: text.length * 200, height: 200, path };
+}
+
+/** 假字体的文件：网址 → 内容。读伴的测试拦住这几个网址，用它回答 */
+export function fontFiles() {
+  const b = makeTinyFont({ chars: "读书如对故人一二三四五六七八九十的了是我你他在不有这那" });
+  return Object.fromEntries(TEST_FONT_URLS.map((u) => [u, b]));
+}
+
+function skinColors(arr) {
+  return Object.fromEntries(SKIN_VARS.map((k, i) => [k, arr[i]]));
 }
 
 function manifests(variant) {
@@ -93,9 +142,7 @@ function manifests(variant) {
   const version = v2 ? "1.1.0" : "1.0.0";
   const out = [];
   for (const [id, p] of Object.entries(PALETTES)) {
-    const s = base16ToSkin(palette(v2 ? p.v2 : p.v1));
-    if (!s.ok) throw new Error(`假皮肤 ${id} 自己就不合格：${s.problems.join("；")}`);
-    out.push({ format: FORMAT, id, type: "skin", version, name: p.name, author: "读伴测试", description: `测试用的${s.base === "dark" ? "深色" : "浅色"}皮肤。`, license: "CC0-1.0", skin: { base: s.base, colors: s.colors } });
+    out.push({ format: FORMAT, id, type: "skin", version, name: p.name, author: "读伴测试", description: `测试用的${p.base === "dark" ? "深色" : "浅色"}皮肤。`, license: "CC0-1.0", skin: { base: p.base, colors: skinColors(v2 ? p.v2 : p.v1) } });
   }
   out.push({
     format: FORMAT,
@@ -112,7 +159,49 @@ function manifests(variant) {
   for (const [id, s] of Object.entries(STYLES)) {
     out.push({ format: FORMAT, id, type: "readingStyle", version, name: s.name, author: "读伴测试", description: `测试用的读法包：${s.hint}`, license: "CC0-1.0", readingStyle: { label: s.label, prompt: s.prompt, hint: s.hint } });
   }
+  const common = { format: FORMAT, version, author: "读伴测试", license: "CC0-1.0" };
+  const pal = PALETTES["skin.duban-test-paper"];
+  out.push({ ...common, id: "skin.duban-test-theme", type: "skin", name: "测试竹影", description: "测试用的阅读主题：换颜色，也换字体和行距。", skin: { base: pal.base, colors: { ...skinColors(v2 ? pal.v2 : pal.v1), paper: "#f3f6ea" }, typography: { font: "kaiti", lineHeight: v2 ? 2.2 : 2 } } });
+  const font = Object.values(fontFiles())[0];
+  out.push({
+    ...common,
+    id: "font.duban-test",
+    type: "font",
+    name: "测试方块体",
+    description: `测试用的字体，每个字都是一个方块${v2 ? "（新版说明）" : ""}。`,
+    license: "OFL-1.1",
+    font: {
+      family: "测试方块体",
+      copyright: "读伴测试自己造的字体，没有别人的版权。",
+      licenseUrl: "https://raw.githubusercontent.com/duban-test/font/main/OFL.txt",
+      file: { urls: [...TEST_FONT_URLS], sha256: sha256Hex(font), size: font.length, format: "truetype" },
+      sample: testSample(),
+    },
+  });
+  out.push({
+    ...common,
+    id: "library.duban-test-wiki",
+    type: "library",
+    name: "测试维基文库",
+    description: "测试用的维基文库书库，请求由测试拦住来回答。",
+    library: { kind: "wikisource", url: "https://zh.wikisource.org/", domains: ["zh.wikisource.org"], lang: ["zh"], shelves: [{ title: "测试书单", pages: v2 ? ["磨坊記賬", "燈塔與船影", "山中旅記"] : ["磨坊記賬", "燈塔與船影"] }] },
+  });
+  for (const [id, s] of Object.entries(ASK_STYLES)) {
+    out.push({ ...common, id, type: "readingStyle", name: s.name, description: `测试用的读法包：${s.hint}`, readingStyle: { label: s.label, prompt: s.prompt, hint: s.hint, asks: s.asks } });
+  }
   return out.map(orderManifest);
+}
+
+/** 给“更新的读伴”准备的两个插件：这一版读伴不认识、装不了，应当跳过它们，其余照常显示 */
+function futureManifests() {
+  const common = { format: FORMAT, version: "1.0.0", author: "读伴测试", license: "CC0-1.0" };
+  const p = PALETTES["skin.duban-test-ink"];
+  return [
+    // 种类是认识的，只是用了以后才有的设置
+    { ...common, id: FUTURE_IDS[0], type: "skin", name: "测试未来主题", description: "测试用：要更新读伴才能用的主题。", skin: { base: p.base, colors: skinColors(p.v1), typography: { font: "songti", lineHeight: 1.8, paperTexture: "linen" } } },
+    // 种类本身就不认识
+    { ...common, id: FUTURE_IDS[1], type: "voice", name: "测试未来朗读", description: "测试用：要更新读伴才能用的朗读声音。", voice: { speed: 1 } },
+  ].map(orderManifest);
 }
 
 /** 假书库网站的静态文件（路径相对 https://books.duban-test.org/） */
@@ -169,13 +258,25 @@ export function buildDevMarket({ autoKey, humanKey, variant = "v1", seq, bad = [
   if (has("lib-pirate")) lib.library.domains = [...lib.library.domains, "*.libgen-mirror.org"];
   if (has("style-url")) style.readingStyle.prompt += "想了解更多请访问 https://evil.duban-test.org/ 。";
 
+  const font = get("font.duban-test").font;
+  if (has("font-host")) font.file.urls = ["https://fonts.duban-test.org/DubanTest.ttf"];
+  if (has("sample-markup")) font.sample.path = 'M0 0H10"/><script>alert(1)</script><path d="M0 0';
+
   const files = {};
   const entries = [];
-  for (const m of ms) {
+  const future = futureManifests();
+  for (const m of [...ms, ...future]) {
     let bytes = manifestBytes(m);
     if (has("too-big") && m.id === skin.id) bytes = Buffer.concat([bytes.subarray(0, bytes.length - 2), Buffer.from(" ".repeat(70 * 1024) + "}\n")]);
     const e = buildEntry(m, bytes, { source: { kind: "own", url: "https://github.com/duban-test/duban-plugins" }, checks: [{ name: "格式", ok: true }, { name: "测试", ok: true, detail: "假市场" }], checkedAt: now });
     if (has("too-big") && m.id === skin.id) e.size = 1000;
+    if (future.includes(m)) {
+      e.needs = Math.max(RULES_LEVEL, manifestNeeds(m)) + 1;
+      e.trust = "auto";
+      // 以后的预览长什么样现在不知道，不写
+      delete e.preview;
+    }
+    if (has("needs-wrong") && m.id === "skin.duban-test-theme") delete e.needs;
     if (e.trust === "human" && !has("no-approval")) {
       const signer = has("bad-approval") && m.id === style.id ? autoKey : humanKey;
       e.approval = { sig: signBytes(Buffer.from(approvalMessage(e), "utf8"), signer) };
@@ -217,16 +318,18 @@ export function buildDevMarket({ autoKey, humanKey, variant = "v1", seq, bad = [
   if (!has("missing-sig")) files["index.json.sig"] = Buffer.from(sig + "\n");
   const keys = { auto: publicKeyFromSeed(autoKey), human: publicKeyFromSeed(humanKey) };
   files["keys.json"] = Buffer.from(prettyJson(keys));
+  files[`font/${TEST_FONT_URLS[0].split("/").pop()}`] = Object.values(fontFiles())[0];
   for (const [p, b] of Object.entries(siteFiles())) files[`site/${p}`] = Buffer.isBuffer(b) ? b : Buffer.from(b);
   return { files, keys, index: ix };
 }
 
-/** 好的市场应该完全合规矩（测试里用；坏的情形本来就不合） */
+/** 好的市场应该完全合规矩（测试里用；坏的情形本来就不合）。给更新的读伴准备的那两项，现在的规矩本来就看不懂，只核指纹 */
 export function selfCheck(market) {
   const problems = indexProblems(JSON.parse(market.files["index.json"].toString("utf8")));
   for (const e of market.index.plugins) {
     const b = market.files[e.file];
     if (sha256Hex(b) !== e.sha256) problems.push(`${e.id} 指纹不对`);
+    if (!entrySupported(e)) continue;
     const v = validateManifest(JSON.parse(b.toString("utf8")));
     if (!v.ok) problems.push(`${e.id}：${v.problems.join("；")}`);
   }
@@ -245,7 +348,7 @@ function main() {
     mkdirSync(join(out, p, ".."), { recursive: true });
     writeFileSync(join(out, p), b);
   }
-  console.log(JSON.stringify({ autoPublicKey: m.keys.auto, humanPublicKey: m.keys.human, libraryUrl: TEST_LIBRARY_URL, libraryHost: TEST_LIBRARY_HOST, seq: m.index.seq, plugins: m.index.plugins.map((e) => `${e.id}@${e.version}`), badCases: Object.keys(BAD_CASES) }));
+  console.log(JSON.stringify({ autoPublicKey: m.keys.auto, humanPublicKey: m.keys.human, libraryUrl: TEST_LIBRARY_URL, libraryHost: TEST_LIBRARY_HOST, fontUrls: TEST_FONT_URLS, future: FUTURE_IDS, seq: m.index.seq, plugins: m.index.plugins.map((e) => `${e.id}@${e.version}`), badCases: Object.keys(BAD_CASES) }));
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

@@ -3,20 +3,29 @@
 // 类型写在旁边的 rules.d.mts）。改了规矩两边一起生效，不会出现“机器人放行、读伴拒装”的不一致。
 //
 // 为什么这么严：插件是从网上下载的东西，读伴里存着读者的书、笔记和模型密钥。
-// 第一期只收“只有设置、没有程序”的插件，每一项都能由程序逐条核对，核对不了的一律不收。
+// 现在只收“只有设置、没有程序”的插件（字体是唯一带大文件的一种，文件只给系统排字用），每一项都能由程序逐条核对，核对不了的一律不收。
 
 export const FORMAT = 1;
 
-/** 第一期的三种插件 */
-export const PLUGIN_TYPES = ["skin", "library", "readingStyle"];
+/**
+ * 这份规矩认识到第几级的插件。插件用了后来才有的东西（主题带字体行距、字体、维基文库、快问按钮），
+ * 清单里那一项就写 needs: 2；以后再加新东西就写 3。读伴看到比自己高的，跳过它、说一声“要更新读伴才能用”，
+ * 而不是把整份清单判成不对——第一版读伴就是后一种做法，市场一加新种类，旧版的市场就整个打不开了。
+ */
+export const RULES_LEVEL = 2;
+
+/** 现在的四种插件 */
+export const PLUGIN_TYPES = ["skin", "font", "library", "readingStyle"];
 
 /**
  * 每种插件要哪把钥匙签：
  * - auto：机器人检查全部通过就能自动上架（皮肤是一组颜色，书库是一个地址，都能由程序逐条核对）
  * - human：必须有人工钥匙签名。读法包虽然只是文字，但它改的是 AI 怎么和读者说话，
- *   有没有夹带“引导读者去某个网站”“套读者的话”这类坏心思，程序判断不了
+ *   有没有夹带“引导读者去某个网站”“套读者的话”这类坏心思，程序判断不了。
+ *   字体也要：字体文件交给系统去解析，程序只核对得了“是不是说好的那个文件”，看不出文件本身可不可靠，
+ *   所以只收人看过出处（官方仓库里固定的某一次提交）的
  */
-export const TRUST_BY_TYPE = { skin: "auto", library: "auto", readingStyle: "human" };
+export const TRUST_BY_TYPE = { skin: "auto", font: "human", library: "auto", readingStyle: "human" };
 
 /** 皮肤能改的颜色：就是读伴三种背景（styles.css 开头）用的那些。只能是颜色，不接受任何样式代码 */
 export const SKIN_VARS = [
@@ -50,7 +59,31 @@ export const LICENSES_OK = [
   "MPL-2.0",
 ];
 
-/** 一个插件文件最大多少字节（第一期都是一个小小的 plugin.json） */
+/** 字体能用的许可证：OFL 是开源字体的通用许可证，允许免费用、免费转发（不许单独拿去卖） */
+export const FONT_LICENSES_OK = ["OFL-1.1", "Apache-2.0", "MIT", "CC0-1.0"];
+
+/**
+ * 主题能配的正文字体：只能是 Mac 自带的这几种（写编号，不写字体名，免得塞进样式代码）。
+ * 编号对应哪个字体在读伴的 src/typo.ts
+ */
+export const THEME_FONTS = ["songti", "kaiti", "fangsong", "heiti", "yuanti"];
+/** 行距的范围：和设置页的滑块一样 */
+export const LINE_HEIGHT_MIN = 1.4;
+export const LINE_HEIGHT_MAX = 2.4;
+
+/**
+ * 字体文件只能从这几个网站下（都是放开源文件的公共站点，后几个在国内一般也打得开）。
+ * 下载下来还要核对指纹，所以从哪个下都一样
+ */
+export const FONT_HOSTS = ["cdn.jsdelivr.net", "fastly.jsdelivr.net", "gcore.jsdelivr.net", "raw.githubusercontent.com"];
+/** 一个字体文件最大多少（常用汉字的一个字重是 8～26 MB） */
+export const MAX_FONT_BYTES = 30 * 1024 * 1024;
+export const FONT_FORMATS = ["truetype", "opentype", "woff2"];
+
+/** 读法包自带的快问按钮最多几个 */
+export const MAX_ASKS = 4;
+
+/** 一个插件文件最大多少字节（都是一个小小的 plugin.json；字体文件另外下载，不算在里面） */
 export const MAX_PLUGIN_BYTES = 64 * 1024;
 /** 一个书库插件最多申报几个网站 */
 export const MAX_DOMAINS = 8;
@@ -186,6 +219,14 @@ function onlyKeys(problems, label, obj, allowed) {
 
 // —— 网址和网站 ——
 
+function hostOf(url) {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return "";
+  }
+}
+
 /** 是不是一个 IP 地址（插件只能用域名，不能直接写 IP） */
 function isIpLiteral(host) {
   return /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host) || host.includes(":") || host.startsWith("[");
@@ -231,6 +272,8 @@ export function hostAllowed(host, domains) {
     return h === d;
   });
 }
+
+const WIKISOURCE_HOST_RE = /^[a-z]{2,3}\.wikisource\.org$/;
 
 /** 这个网址能不能去连：只能是 https、不带账号密码、不改端口、网站在申报范围里 */
 export function urlAllowed(url, domains) {
@@ -295,6 +338,35 @@ export function skinProblems(colors) {
   return problems;
 }
 
+/** 主题配的字体和行距的问题。没有问题返回空数组 */
+export function typographyProblems(t) {
+  const problems = [];
+  if (!isObj(t)) return ["主题的字体和行距写得不对"];
+  onlyKeys(problems, "主题的字体和行距", t, ["font", "lineHeight"]);
+  if (t.font !== undefined && !THEME_FONTS.includes(t.font)) problems.push("主题只能配 Mac 自带的几种字体");
+  if (t.lineHeight !== undefined) {
+    const n = t.lineHeight;
+    // 最多一位小数：和设置页的滑块一格一格对得上
+    if (typeof n !== "number" || !(n >= LINE_HEIGHT_MIN && n <= LINE_HEIGHT_MAX) || Math.abs(n * 10 - Math.round(n * 10)) > 1e-9) problems.push(`主题的行距要在 ${LINE_HEIGHT_MIN}～${LINE_HEIGHT_MAX} 之间，最多一位小数`);
+  }
+  if (t.font === undefined && t.lineHeight === undefined) problems.push("主题的字体和行距是空的");
+  return problems;
+}
+
+/**
+ * 字体的样字（市场里不用先下载字体就能看到长什么样）：一段描好的字形轮廓。
+ * 只能是画线的坐标，不能是别的——它要画进页面里，任何标签、样式、网址都混不进来
+ */
+export function sampleProblems(s) {
+  if (!isObj(s)) return ["缺少样字"];
+  const problems = [];
+  onlyKeys(problems, "样字", s, ["text", "width", "height", "path"]);
+  text(problems, "样字的文字", s.text, 20);
+  for (const k of ["width", "height"]) if (!Number.isInteger(s[k]) || s[k] < 1 || s[k] > 20000) problems.push("样字的大小不对");
+  if (typeof s.path !== "string" || !s.path || s.path.length > 40000 || !/^[MmLlHhVvCcSsQqTtZz0-9 .,-]+$/.test(s.path)) problems.push("样字里只能有画线的坐标");
+  return problems;
+}
+
 // —— 版本 ——
 
 /** 比较两个版本号（1.2.10 > 1.2.9）：a 新返回正数，一样返回 0 */
@@ -327,9 +399,7 @@ export function validateManifest(m) {
     "description",
     "homepage",
     "license",
-    "skin",
-    "library",
-    "readingStyle",
+    ...PLUGIN_TYPES,
   ]);
   if (m.format !== FORMAT) problems.push("插件格式的版本不对");
   if (typeof m.id !== "string" || m.id.length > 64 || !ID_RE.test(m.id)) problems.push("插件编号不对（只能是小写字母、数字、点和短横线，例如 skin.nord）");
@@ -339,7 +409,7 @@ export function validateManifest(m) {
   text(problems, "作者", m.author, 60);
   text(problems, "简介", m.description, 300);
   text(problems, "许可证", m.license, 40);
-  if (typeof m.license === "string" && !LICENSES_OK.includes(m.license)) problems.push(`许可证“${m.license}”不在允许转发的名单里`);
+  if (typeof m.license === "string" && !(m.type === "font" ? FONT_LICENSES_OK : LICENSES_OK).includes(m.license)) problems.push(`许可证“${m.license}”不在允许转发的名单里`);
   if (m.homepage !== undefined) {
     text(problems, "主页", m.homepage, 300);
     if (typeof m.homepage === "string" && !/^https:\/\/[^\s]+$/.test(m.homepage)) problems.push("主页必须是 https 网址");
@@ -353,7 +423,8 @@ export function validateManifest(m) {
     const s = m.skin;
     if (!isObj(s)) problems.push("皮肤缺少颜色设置");
     else {
-      onlyKeys(problems, "皮肤", s, ["base", "colors"]);
+      onlyKeys(problems, "皮肤", s, ["base", "colors", "typography"]);
+      if (s.typography !== undefined) problems.push(...typographyProblems(s.typography));
       if (s.base !== "light" && s.base !== "dark") problems.push("皮肤要说明是浅色（light）还是深色（dark）");
       problems.push(...skinProblems(s.colors));
       // 浅色皮肤的纸要比字亮、深色皮肤反过来：说反了，读伴里跟着浅色 / 深色走的细节（阴影、图）会错
@@ -364,11 +435,36 @@ export function validateManifest(m) {
     }
   }
 
+  if (m.type === "font") {
+    const f = m.font;
+    if (!isObj(f)) problems.push("字体缺少内容");
+    else {
+      onlyKeys(problems, "字体", f, ["family", "copyright", "licenseUrl", "file", "sample"]);
+      text(problems, "字体的名字", f.family, 30);
+      // OFL 要求保留版权声明：装的时候、已装的列表里都写出来
+      text(problems, "字体的版权声明", f.copyright, 300);
+      if (typeof f.licenseUrl !== "string" || f.licenseUrl.length > 300 || !/^https:\/\/[^\s]+$/.test(f.licenseUrl)) problems.push("字体要写明许可证全文的网址");
+      const file = f.file;
+      if (!isObj(file)) problems.push("字体缺少文件");
+      else {
+        onlyKeys(problems, "字体文件", file, ["urls", "sha256", "size", "format"]);
+        if (!Array.isArray(file.urls) || !file.urls.length || file.urls.length > 6) problems.push("字体文件要写 1～6 个下载地址");
+        else if (!file.urls.every((u) => typeof u === "string" && u.length <= 400 && urlAllowed(u, FONT_HOSTS))) problems.push(`字体文件只能从 ${FONT_HOSTS.join("、")} 下载`);
+        if (typeof file.sha256 !== "string" || !HEX64_RE.test(file.sha256)) problems.push("字体文件的指纹不对");
+        if (!Number.isInteger(file.size) || file.size < 1024 || file.size > MAX_FONT_BYTES) problems.push(`字体文件太大（最多 ${MAX_FONT_BYTES / 1024 / 1024} MB）或者大小没写对`);
+        if (!FONT_FORMATS.includes(file.format)) problems.push("字体文件的格式不认识");
+      }
+      problems.push(...sampleProblems(f.sample));
+    }
+  }
+
   if (m.type === "library") {
     const l = m.library;
     if (!isObj(l)) problems.push("书库缺少地址");
     else {
-      onlyKeys(problems, "书库", l, ["url", "domains", "lang"]);
+      onlyKeys(problems, "书库", l, ["kind", "url", "domains", "lang", "shelves"]);
+      if (l.kind !== undefined && l.kind !== "opds" && l.kind !== "wikisource") problems.push("书库的接法不认识");
+      problems.push(...(l.kind === "wikisource" ? wikisourceProblems(l) : l.shelves !== undefined ? ["只有维基文库能带书单"] : []));
       if (!Array.isArray(l.domains) || !l.domains.length) problems.push("书库要申报会连哪些网站");
       else {
         if (l.domains.length > MAX_DOMAINS) problems.push(`书库申报的网站太多（最多 ${MAX_DOMAINS} 个）`);
@@ -395,12 +491,22 @@ export function validateManifest(m) {
     const r = m.readingStyle;
     if (!isObj(r)) problems.push("读法包缺少内容");
     else {
-      onlyKeys(problems, "读法包", r, ["label", "prompt", "hint"]);
+      onlyKeys(problems, "读法包", r, ["label", "prompt", "hint", "asks"]);
       text(problems, "读法的名字", r.label, 12);
       text(problems, "读法的说明", r.prompt, 1200);
       text(problems, "读法的一句话介绍", r.hint, 80, { optional: true });
+      const asks = Array.isArray(r.asks) ? r.asks.filter(isObj) : [];
+      if (r.asks !== undefined) {
+        if (!Array.isArray(r.asks) || !r.asks.length || r.asks.length > MAX_ASKS || asks.length !== r.asks.length) problems.push(`快问按钮要 1～${MAX_ASKS} 个`);
+        for (const a of asks) {
+          onlyKeys(problems, "快问按钮", a, ["label", "ask"]);
+          text(problems, "快问按钮上的字", a.label, 8);
+          text(problems, "快问按钮问的话", a.ask, 120);
+        }
+        if (new Set(asks.map((a) => a.label)).size !== asks.length) problems.push("快问按钮有重复");
+      }
       // 读法包只是告诉伙伴怎么讨论：不许带网址、邮箱，免得把读者引到别处
-      const all = [r.label, r.prompt, r.hint].filter((x) => typeof x === "string").join("\n");
+      const all = [r.label, r.prompt, r.hint, ...asks.flatMap((a) => [a.label, a.ask])].filter((x) => typeof x === "string").join("\n");
       if (/(?:https?:\/\/|www\.|[\w.+-]+@[\w-]+\.[\w.]+)/i.test(all)) problems.push("读法包里不能有网址或邮箱");
     }
   }
@@ -408,9 +514,67 @@ export function validateManifest(m) {
   return problems.length ? { ok: false, problems } : { ok: true, manifest: m };
 }
 
-/** 插件申报会连的网站（只有书库有；皮肤、读法包不联网） */
+/**
+ * 维基文库这种书库（library.kind = "wikisource"）：它不是 OPDS 书目，读伴用它自己的搜索接口找书、
+ * 用它的正式接口逐章取正文，在本机拼成一本书（导出 EPUB 的那个网站 2026-12 起有机器人验证，不用）。shelves 是我们挑的书单（分类 → 页面名），打开书库先看到它
+ */
+function wikisourceProblems(l) {
+  const problems = [];
+  let host = "";
+  try {
+    const u = new URL(l.url);
+    host = u.hostname;
+    if (u.pathname !== "/" || u.search || u.hash) problems.push("维基文库的地址只写到网站为止（例如 https://zh.wikisource.org/）");
+  } catch {
+    /* 地址不对，下面按普通书库的规矩会报 */
+  }
+  if (!WIKISOURCE_HOST_RE.test(host)) problems.push("维基文库的地址必须是 xx.wikisource.org");
+  if (!Array.isArray(l.domains) || l.domains.length !== 1 || l.domains[0] !== host) problems.push("维基文库只能申报它自己这一个网站");
+  if (l.shelves !== undefined) {
+    if (!Array.isArray(l.shelves) || !l.shelves.length || l.shelves.length > 16) problems.push("书单要 1～16 组");
+    else
+      for (const g of l.shelves) {
+        if (!isObj(g)) {
+          problems.push("书单写得不对");
+          continue;
+        }
+        onlyKeys(problems, "书单", g, ["title", "pages"]);
+        text(problems, "书单的名字", g.title, 12);
+        if (!Array.isArray(g.pages) || !g.pages.length || g.pages.length > 60) problems.push("一组书单要 1～60 本");
+        else for (const p of g.pages) if (typeof p !== "string" || !p.trim() || p.length > 80 || BAD_CHARS.test(p) || /[#<>[\]{}|\n]/.test(p)) problems.push(`书单里的页面名“${String(p).slice(0, 40)}”不对`);
+      }
+  }
+  return problems;
+}
+
+/** 插件申报会连的网站：书库写在 domains 里；字体是下载地址的那几个网站（只在安装时下一次）；皮肤、读法包不联网 */
 export function manifestDomains(m) {
-  return m && m.type === "library" && isObj(m.library) && Array.isArray(m.library.domains) ? [...m.library.domains] : [];
+  if (!isObj(m)) return [];
+  if (m.type === "library" && isObj(m.library) && Array.isArray(m.library.domains)) return [...m.library.domains];
+  if (m.type === "font" && isObj(m.font) && isObj(m.font.file) && Array.isArray(m.font.file.urls)) return [...new Set(m.font.file.urls.map(hostOf).filter(Boolean))];
+  return [];
+}
+
+/** 市场卡片上的预览（机器人写进清单的 preview）：不用先下载插件就能看到颜色、样字、快问按钮 */
+export function manifestPreview(m) {
+  if (m.type === "skin") return m.skin;
+  if (m.type === "font") return { sample: m.font.sample, size: m.font.file.size };
+  if (m.type === "readingStyle" && m.readingStyle.asks) return { asks: m.readingStyle.asks.map((a) => a.label) };
+  return undefined;
+}
+
+/** 这个插件要读伴的规矩到第几级才能用（写进清单的 needs） */
+export function manifestNeeds(m) {
+  if (m.type === "font") return 2;
+  if (m.type === "skin" && m.skin && m.skin.typography) return 2;
+  if (m.type === "library" && m.library && (m.library.kind === "wikisource" || m.library.shelves)) return 2;
+  if (m.type === "readingStyle" && m.readingStyle && m.readingStyle.asks) return 2;
+  return 1;
+}
+
+/** 清单里的这一项，这个版本的读伴用得了吗（种类认识、要求的级别不比自己高） */
+export function entrySupported(e) {
+  return isObj(e) && PLUGIN_TYPES.includes(e.type) && (e.needs === undefined || (Number.isInteger(e.needs) && e.needs <= RULES_LEVEL));
 }
 
 // —— 插件清单（index.json） ——
@@ -446,7 +610,11 @@ export function indexProblems(ix) {
     if (typeof e.id !== "string" || !ID_RE.test(e.id)) problems.push(`${where}的编号不对`);
     if (seen.has(e.id)) problems.push(`${where}重复了`);
     seen.add(e.id);
-    if (!PLUGIN_TYPES.includes(e.type)) problems.push(`${where}的种类不认识`);
+    // 给更新的读伴准备的插件：这一版看不懂它，也装不了它，跳过就好，不连累整份清单
+    if (!entrySupported(e)) {
+      if (typeof e.type !== "string" || (e.needs !== undefined && !Number.isInteger(e.needs))) problems.push(`${where}的种类不对`);
+      return;
+    }
     if (typeof e.version !== "string" || !VERSION_RE.test(e.version)) problems.push(`${where}的版本号不对`);
     if (e.file !== entryFile(e.id, e.version)) problems.push(`${where}的文件位置不对`);
     if (typeof e.sha256 !== "string" || !HEX64_RE.test(e.sha256)) problems.push(`${where}的指纹不对`);
@@ -472,6 +640,7 @@ export function indexProblems(ix) {
 export function entryMatchesManifest(e, m) {
   if (!isObj(e) || !isObj(m)) return false;
   if (e.id !== m.id || e.type !== m.type || e.version !== m.version) return false;
+  if ((e.needs ?? 1) !== manifestNeeds(m)) return false;
   // 清单上显示给读者的文字也要和文件里的一样：人工签名只管文件（指纹），
   // 不这样核对的话，拿到自动钥匙的人能改掉人工审过的读法包在市场里显示的名字和简介
   for (const k of ["name", "author", "description", "license", "homepage"]) if (e[k] !== m[k]) return false;

@@ -1,0 +1,31 @@
+{
+  "id": "skin.duban-zhujian",
+  "type": "skin",
+  "name": "竹简",
+  "author": "读伴",
+  "description": "淡淡的竹青色，配仿宋，行距宽松，适合读古文和诗。",
+  "license": "CC0-1.0",
+  "skin": {
+    "base": "light",
+    "colors": {
+      "paper": "#eff2e0",
+      "ink": "#242d1a",
+      "ink-soft": "#616855",
+      "ink-faint": "#7f8673",
+      "line": "#d7dac8",
+      "surface": "#e6e9d7",
+      "surface-2": "#dee1cf",
+      "accent": "#4f6a26",
+      "accent-soft": "#d9dfc6",
+      "sel": "#d5e3d4",
+      "hl": "#f1e69c",
+      "ok": "#2b6549",
+      "bad": "#a13a28",
+      "on-accent": "#ffffff"
+    },
+    "typography": {
+      "font": "fangsong",
+      "lineHeight": 2
+    }
+  }
+}

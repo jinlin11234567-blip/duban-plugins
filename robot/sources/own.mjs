@@ -1,27 +1,47 @@
-// 来源五：我们自己写的读法包（sources/reading-styles/*.json）。每个文件是一个插件文件去掉 format 和 version
-// （这两项由机器人填）。读法包改的是 AI 怎么和读者说话，就算是我们自己写的，也要人工钥匙签过才上架。
+// 来源一：我们自己做的插件，分三个文件夹，一个文件夹只放一种：
+//   sources/themes          阅读主题（颜色 + 字体 + 行距），自动钥匙就能上架
+//   sources/fonts           字体，要人工钥匙
+//   sources/reading-styles  读法包，要人工钥匙（它改的是 AI 怎么和读者说话，就算是我们自己写的也一样）
+// 每个文件是一个插件文件去掉 format 和 version（这两项由机器人填）。
 
 import { readdirSync } from "node:fs";
 import { readJson } from "../lib/files.mjs";
 
-export async function collectOwn({ sourcesDir }) {
-  const dir = sourcesDir("reading-styles");
-  let files = [];
-  try {
-    files = readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
-  } catch {
-    return { ok: false, error: "sources/reading-styles 读不出来", candidates: [], notes: [] };
+export const OWN_DIRS = [
+  { dir: "themes", type: "skin" },
+  { dir: "fonts", type: "font" },
+  { dir: "reading-styles", type: "readingStyle" },
+];
+const REPO_URL = "https://github.com/jinlin11234567-blip/duban-plugins/blob/main/sources";
+
+export async function collectOwn({ sourcesFile }) {
+  const candidates = [];
+  const errors = [];
+  for (const { dir, type } of OWN_DIRS) {
+    const root = sourcesFile(dir);
+    let files;
+    try {
+      files = readdirSync(root).filter((f) => f.endsWith(".json")).sort();
+    } catch {
+      errors.push(`sources/${dir} 读不出来`);
+      continue;
+    }
+    for (const f of files) {
+      let m;
+      try {
+        m = readJson(`${root}/${f}`);
+      } catch {
+        m = null;
+      }
+      const source = { kind: "own", url: `${REPO_URL}/${dir}/${f}` };
+      if (!m || typeof m !== "object" || typeof m.id !== "string" || m.type !== type) {
+        // 读不出来的文件不知道编号是什么：让整个来源算“出错了”，清单里我们自己的那些照旧，不会因为一个手误被当成“删掉了”
+        errors.push(`sources/${dir}/${f} 不是正确的插件文件（这个文件夹只放 ${type}）`);
+        continue;
+      }
+      const { id, name, author, description, homepage, license } = m;
+      candidates.push({ id, type, source, meta: { name, author, description, homepage, license }, body: { [type]: m[type] }, ...(type === "font" ? { font: m.font } : {}) });
+    }
   }
-  const candidates = files.map((f) => {
-    const m = readJson(`${dir}/${f}`);
-    const { id, type, name, author, description, homepage, license, readingStyle } = m || {};
-    return {
-      id,
-      type,
-      source: { kind: "own", url: `https://github.com/jinlin11234567-blip/duban-plugins/blob/main/sources/reading-styles/${f}` },
-      meta: { name, author, description, homepage, license },
-      body: { readingStyle },
-    };
-  });
-  return { ok: true, candidates, notes: [] };
+  return { ok: !errors.length, error: errors.join("；") || undefined, candidates, notes: [] };
 }
