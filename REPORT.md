@@ -1,16 +1,16 @@
 # 插件机器人报告
 
-- 时间：2026-12-19T03:27:41Z
-- 清单编号（seq）：4
-- 上架：368 个（皮肤 361、书库 3、读法包 4）
-- 这次：新上架 0、更新 0、下架 0、待人工看 0
-- 联网：12 个请求，0.4 MB，用时 48 秒
+- 时间：2026-12-19T14:57:08Z
+- 清单编号（seq）：5
+- 上架：20 个（主题 12、字体 0、书库 4、读法包 4）
+- 这次：新上架 13、更新 0、下架 0、待人工看 7
+- 撤掉旧配色 361 套（base16 配色方案不收了；已经装了的读者照常能用，所以没有写进下架列表）
+- 联网：29 个请求，26.8 MB，用时 43 秒
 
 ## 各来源
 
-- 我们写的读法包：找到 4 个候选
-- 我们挑的书库：找到 6 个候选
-- base16 配色方案：找到 374 个候选
+- 我们做的主题、字体、读法包：找到 23 个候选
+- 我们挑的书库：找到 7 个候选
 - EDRLab 书库登记：找到 1 个候选
 - GitHub 上的插件：找到 0 个候选
 
@@ -18,37 +18,71 @@
 
 | 书库 | 来源 | 结果 | 说明 | 请求数 |
 |---|---|---|---|---|
-| 古腾堡计划（library.gutenberg） | 我们挑的书库 | 照旧 | 会连 *.gutenberg.org | 1 |
-| 古腾堡计划（新版书目）（library.gutenberg-opds2） | 我们挑的书库 | 照旧 | 会连 *.gutenberg.org、*.pglaf.org | 1 |
+| 中文维基文库（library.wikisource-zh） | 我们挑的书库 | 新上架 | 会连 zh.wikisource.org；书单 104 本里 104 本都在（1 本有多个版本） | 5 |
+| 古腾堡计划（library.gutenberg） | 我们挑的书库 | 照旧 | 会连 *.gutenberg.org | 5 |
+| 古腾堡计划（新版书目）（library.gutenberg-opds2） | 我们挑的书库 | 照旧 | 会连 *.gutenberg.org、*.pglaf.org | 2 |
 | 互联网档案馆（library.internet-archive） | 我们挑的书库 | 没上 | 入口：连不上（网络错误） | 1 |
-| 英文维基文库（library.wikisource-en） | 我们挑的书库 | 这次没查过，先留着 | 入口：等了太久没回应（超时）（第 1 天，连续 7 天才下架） | 1 |
+| 英文维基文库（library.wikisource-en） | 我们挑的书库 | 照旧 | 会连 *.ws-export.wmcloud.org | 2 |
 | Feedbooks 公版书（library.feedbooks-pd） | 我们挑的书库 | 没上 | 入口：地址不存在了（404） | 1 |
 | Standard Ebooks（library.standard-ebooks） | 我们挑的书库 | 没上 | 入口：要登录（服务器回 401） | 1 |
 
-## 皮肤
+## 主题
 
-通过 361 套 / 共 374 套。
+| 主题 | 来源 | 结果 | 说明 |
+|---|---|---|---|
+| 茶烟（skin.duban-chayan@2026.12.19） | 我们做的主题、字体、读法包 | 新上架 | 正文对比度 10.2；系统自带的楷体，行距 2 |
+| 老报纸（skin.duban-laobaozhi@2026.12.19） | 我们做的主题、字体、读法包 | 新上架 | 正文对比度 14.0；系统自带的宋体，行距 1.7 |
+| 墨水屏（skin.duban-moshuiping@2026.12.19） | 我们做的主题、字体、读法包 | 新上架 | 正文对比度 14.6；系统自带的宋体，行距 1.8 |
+| 牛皮纸（skin.duban-niupizhi@2026.12.19） | 我们做的主题、字体、读法包 | 新上架 | 正文对比度 10.3；系统自带的宋体，行距 1.9 |
+| 藕荷（skin.duban-ouhe@2026.12.19） | 我们做的主题、字体、读法包 | 新上架 | 正文对比度 13.3；系统自带的圆体，行距 1.9 |
+| 青灯（skin.duban-qingdeng@2026.12.19） | 我们做的主题、字体、读法包 | 新上架 | 正文对比度 10.7；系统自带的仿宋，行距 2 |
+| 宣纸（skin.duban-xuanzhi@2026.12.19） | 我们做的主题、字体、读法包 | 新上架 | 正文对比度 13.8；系统自带的楷体，行距 2 |
+| 雪夜（skin.duban-xueye@2026.12.19） | 我们做的主题、字体、读法包 | 新上架 | 正文对比度 11.3；系统自带的黑体，行距 1.9 |
+| 砚台（skin.duban-yantai@2026.12.19） | 我们做的主题、字体、读法包 | 新上架 | 正文对比度 10.0；系统自带的楷体，行距 2.1 |
+| 夜读（skin.duban-yedu@2026.12.19） | 我们做的主题、字体、读法包 | 新上架 | 正文对比度 10.1；系统自带的宋体，行距 2 |
+| 月白（skin.duban-yuebai@2026.12.19） | 我们做的主题、字体、读法包 | 新上架 | 正文对比度 13.8；系统自带的黑体，行距 1.8 |
+| 竹简（skin.duban-zhujian@2026.12.19） | 我们做的主题、字体、读法包 | 新上架 | 正文对比度 12.6；系统自带的仿宋，行距 2 |
 
-没通过的，按原因：
+## 字体
 
-- 正文的字和纸面对比度不够，至少要 7（13 套）：Brush Trees Dark、Brush Trees、Cupcake、dawnfox、Icy Dark、Nova、pandora、Rosé Pine Dawn、Sequoia Monochrome Dark、Sequoia Moonlight Dark、Sequoia Retro Dark、Swamp Light 等
+| 字体 | 来源 | 结果 | 说明 |
+|---|---|---|---|
+| 霞鹜文楷（font.lxgw-wenkai@2026.12.19） | 我们做的主题、字体、读法包 | 待人工看 | 字体要人工看过出处、用人工钥匙签名才能上架；4 个地址里 3 个能用，这次连不上的：gcore.jsdelivr.net；13.3 MB，大小、指纹、格式都对得上 |
+| 思源宋体（font.source-han-serif@2026.12.19） | 我们做的主题、字体、读法包 | 待人工看 | 字体要人工看过出处、用人工钥匙签名才能上架；4 个地址里 3 个能用，这次连不上的：gcore.jsdelivr.net；11.1 MB，大小、指纹、格式都对得上 |
 
 ## 读法包
 
 | 读法包 | 来源 | 结果 | 说明 |
 |---|---|---|---|
-| 讲给孩子听（style.child@2026.12.18） | 我们写的读法包 | 照旧 |  |
-| 辩论对手（style.debate@2026.12.18） | 我们写的读法包 | 照旧 |  |
-| 费曼复述（style.feynman@2026.12.18.1） | 我们写的读法包 | 照旧 |  |
-| 苏格拉底追问（style.socratic@2026.12.18.1） | 我们写的读法包 | 照旧 |  |
+| 读论证（style.argument@2026.12.19） | 我们做的主题、字体、读法包 | 待人工看 | 读法包要人工看过、用人工钥匙签名才能上架 |
+| 讲给孩子听（style.child@2026.12.18） | 我们做的主题、字体、读法包 | 照旧 |  |
+| 读古文（style.classical@2026.12.19） | 我们做的主题、字体、读法包 | 待人工看 | 读法包要人工看过、用人工钥匙签名才能上架 |
+| 辩论对手（style.debate@2026.12.18） | 我们做的主题、字体、读法包 | 照旧 |  |
+| 费曼复述（style.feynman@2026.12.18.1） | 我们做的主题、字体、读法包 | 照旧 |  |
+| 读历史（style.history@2026.12.19） | 我们做的主题、字体、读法包 | 待人工看 | 读法包要人工看过、用人工钥匙签名才能上架 |
+| 读小说（style.novel@2026.12.19） | 我们做的主题、字体、读法包 | 待人工看 | 读法包要人工看过、用人工钥匙签名才能上架 |
+| 读方法（style.practice@2026.12.19） | 我们做的主题、字体、读法包 | 待人工看 | 读法包要人工看过、用人工钥匙签名才能上架 |
+| 苏格拉底追问（style.socratic@2026.12.18.1） | 我们做的主题、字体、读法包 | 照旧 |  |
 
 ## GitHub 上的插件
 
 没有找到打了 duban-plugin 标签的仓库。
 
+## 待人工看
+
+看过没问题的，在 Mac 上运行 `node robot/approve.mjs --repo . <编号> <版本>` 签名，下次机器人跑的时候就会上架。
+
+- 霞鹜文楷（font.lxgw-wenkai@2026.12.19）：字体要人工看过出处、用人工钥匙签名才能上架
+- 思源宋体（font.source-han-serif@2026.12.19）：字体要人工看过出处、用人工钥匙签名才能上架
+- 读论证（style.argument@2026.12.19）：读法包要人工看过、用人工钥匙签名才能上架
+- 读古文（style.classical@2026.12.19）：读法包要人工看过、用人工钥匙签名才能上架
+- 读历史（style.history@2026.12.19）：读法包要人工看过、用人工钥匙签名才能上架
+- 读小说（style.novel@2026.12.19）：读法包要人工看过、用人工钥匙签名才能上架
+- 读方法（style.practice@2026.12.19）：读法包要人工看过、用人工钥匙签名才能上架
+
 ## 备注
 
-- 维基文库导出工具（ws-export）只给孟加拉文、英文、法文、旁遮普文、泰卢固文做了 OPDS 书目，没有中文，所以中文维基文库暂时收不进来
+- 维基文库导出工具（ws-export）只给孟加拉文、英文、法文、旁遮普文、泰卢固文做了 OPDS 书目，没有中文，所以中文维基文库不走 OPDS，用维基文库自己的接口搜书、逐章取正文（kind 写 wikisource，shelves 是我们挑的书单）
 - Standard Ebooks 的完整书目要捐款会员才能用，公开部分不是 OPDS 书目，不收
 - 法文维基文库的 OPDS 书目（Bon_pour_export.xml）一个文件 18 MB，读伴每次打开都要下这么大，不收；英文的 1 MB 左右，收
 - 「古腾堡计划」：原来写的 m.gutenberg.org/ebooks.opds/ 现在跳转到 www.gutenberg.org，直接用 www 省一次跳转
@@ -62,12 +96,16 @@
 
 ## 各网站的请求数
 
-- api.github.com：4
-- codeload.github.com：1
+- www.gutenberg.org：6
+- zh.wikisource.org：5
+- raw.githubusercontent.com：4
+- cdn.jsdelivr.net：2
+- fastly.jsdelivr.net：2
+- gcore.jsdelivr.net：2
+- ws-export.wmcloud.org：2
 - registry.thoriumreader.com：1
-- www.gutenberg.org：1
+- api.github.com：1
 - opds-test.pglaf.org：1
 - bookserver.archive.org：1
-- ws-export.wmcloud.org：1
 - catalog.feedbooks.com：1
 - standardebooks.org：1

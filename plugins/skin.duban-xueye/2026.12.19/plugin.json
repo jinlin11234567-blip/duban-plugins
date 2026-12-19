@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "skin.duban-xueye",
+  "type": "skin",
+  "version": "2026.12.19",
+  "name": "雪夜",
+  "author": "读伴",
+  "description": "偏冷的深蓝灰配黑体，字清楚，适合晚上读难懂的书。",
+  "license": "CC0-1.0",
+  "skin": {
+    "base": "dark",
+    "colors": {
+      "paper": "#181c23",
+      "ink": "#ccd3dd",
+      "ink-soft": "#969ca5",
+      "ink-faint": "#7d828b",
+      "line": "#2f343b",
+      "surface": "#22262d",
+      "surface-2": "#2a2e36",
+      "accent": "#8bacd8",
+      "accent-soft": "#2d3644",
+      "sel": "#26405c",
+      "hl": "#4a4523",
+      "ok": "#7fc49f",
+      "bad": "#e08a74",
+      "on-accent": "#13161c"
+    },
+    "typography": {
+      "font": "heiti",
+      "lineHeight": 1.9
+    }
+  }
+}
