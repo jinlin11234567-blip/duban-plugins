@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "seq": 7,
+  "seq": 8,
   "items": {
     "style.child": {
       "version": "2026.12.18",
@@ -196,7 +196,8 @@
       },
       "version": "2026.12.19",
       "contentHash": "d0076662dcd2be0862bb4c76ddd6e2e3b5de1bae524f96bb43bf012aecb041a5",
-      "sourceKind": "own"
+      "sourceKind": "own",
+      "listedVersion": "2026.12.19"
     },
     "dict.moe-revised": {
       "dictCheck": {
@@ -205,8 +206,9 @@
       },
       "version": "2026.12.19",
       "contentHash": "af41014c52323fda28df74bba3b7476dc2ad9567565537323db9cde710646bf9",
-      "sourceKind": "own"
+      "sourceKind": "own",
+      "listedVersion": "2026.12.19"
     }
   },
-  "lastRun": "2026-12-19T17:15:59Z"
+  "lastRun": "2026-12-19T17:17:49Z"
 }
