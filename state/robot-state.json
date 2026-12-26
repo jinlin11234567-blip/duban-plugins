@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "seq": 14,
+  "seq": 15,
   "items": {
     "style.child": {
       "version": "2026.12.18",
@@ -46,13 +46,12 @@
       "lastProblem": "入口：连不上（网络错误）"
     },
     "library.wikisource-en": {
-      "fullCheckAt": "2026-12-19T14:57:08Z",
+      "fullCheckAt": "2026-12-26T03:31:21Z",
       "version": "2026.12.18",
       "contentHash": "7f9479f9b1d3b9bab0b1963a53a16722556ba725940feab14519b75c44b6830e",
       "sourceKind": "seed",
       "listedVersion": "2026.12.18",
-      "seedHash": "e917826e73f9c2321606eee3185217e52bc5e1315838fd3f832eb3d9b3455827",
-      "lastProblem": "入口：拒绝访问（服务器回 403，可能要登录，或者拦着程序访问）"
+      "seedHash": "e917826e73f9c2321606eee3185217e52bc5e1315838fd3f832eb3d9b3455827"
     },
     "library.feedbooks-pd": {
       "lastProblem": "入口：地址不存在了（404）"
@@ -211,5 +210,5 @@
       "listedVersion": "2026.12.19"
     }
   },
-  "lastRun": "2026-12-25T03:39:45Z"
+  "lastRun": "2026-12-26T03:31:21Z"
 }

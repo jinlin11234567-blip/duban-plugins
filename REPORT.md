@@ -1,10 +1,10 @@
 # 插件机器人报告
 
-- 时间：2026-12-25T03:39:45Z
-- 清单编号（seq）：14
-- 上架：28 个（主题 12、字体 2、书库 3、词典 2、读法包 9）
-- 这次：新上架 0、更新 0、下架 1、待人工看 0
-- 联网：35 个请求，0.1 MB，用时 32 秒
+- 时间：2026-12-26T03:31:21Z
+- 清单编号（seq）：15
+- 上架：29 个（主题 12、字体 2、书库 4、词典 2、读法包 9）
+- 这次：新上架 1、更新 0、下架 0、待人工看 0
+- 联网：36 个请求，1.3 MB，用时 43 秒
 
 ## 各来源
 
@@ -21,7 +21,7 @@
 | 古腾堡计划（library.gutenberg） | 我们挑的书库 | 照旧 | 会连 *.gutenberg.org | 1 |
 | 古腾堡计划（新版书目）（library.gutenberg-opds2） | 我们挑的书库 | 照旧 | 会连 *.gutenberg.org、*.pglaf.org | 1 |
 | 互联网档案馆（library.internet-archive） | 我们挑的书库 | 没上 | 入口：连不上（网络错误） | 1 |
-| 英文维基文库（library.wikisource-en） | 我们挑的书库 | 下架 | 入口：拒绝访问（服务器回 403，可能要登录，或者拦着程序访问） | 1 |
+| 英文维基文库（library.wikisource-en） | 我们挑的书库 | 新上架 | 会连 *.ws-export.wmcloud.org | 2 |
 | Feedbooks 公版书（library.feedbooks-pd） | 我们挑的书库 | 没上 | 入口：地址不存在了（404） | 1 |
 | Standard Ebooks（library.standard-ebooks） | 我们挑的书库 | 没上 | 入口：要登录（服务器回 401） | 1 |
 
@@ -46,15 +46,15 @@
 
 | 字体 | 来源 | 结果 | 说明 |
 |---|---|---|---|
-| 霞鹜文楷（font.lxgw-wenkai@2026.12.19） | 我们做的主题、字体、读法包、词典 | 照旧 | 4 个地址里 3 个能用，这次连不上的：gcore.jsdelivr.net；13.3 MB，大小、指纹、格式都对得上（2026-12-19 下载核对过）；人工钥匙签过 |
-| 思源宋体（font.source-han-serif@2026.12.19） | 我们做的主题、字体、读法包、词典 | 照旧 | 4 个地址里 3 个能用，这次连不上的：gcore.jsdelivr.net；11.1 MB，大小、指纹、格式都对得上（2026-12-19 下载核对过）；人工钥匙签过 |
+| 霞鹜文楷（font.lxgw-wenkai@2026.12.19） | 我们做的主题、字体、读法包、词典 | 照旧 | 4 个地址里 2 个能用，这次连不上的：cdn.jsdelivr.net、gcore.jsdelivr.net；13.3 MB，大小、指纹、格式都对得上（2026-12-19 下载核对过）；人工钥匙签过 |
+| 思源宋体（font.source-han-serif@2026.12.19） | 我们做的主题、字体、读法包、词典 | 照旧 | 4 个地址里 2 个能用，这次连不上的：cdn.jsdelivr.net、gcore.jsdelivr.net；11.1 MB，大小、指纹、格式都对得上（2026-12-19 下载核对过）；人工钥匙签过 |
 
 ## 词典
 
 | 词典 | 来源 | 结果 | 说明 |
 |---|---|---|---|
-| ECDICT 英汉词典（dict.ecdict@2026.12.19） | 我们做的主题、字体、读法包、词典 | 照旧 | 4 个地址里 3 个能用，这次连不上的：gcore.jsdelivr.net；7.7 MB，分 1 段，大小、指纹都对得上（2026-12-19 下载核对过）；248205 条，每一条都解得开，抽查的词都查得到（2026-12-19 下载核对过）；人工钥匙签过 |
-| 重編國語辭典修訂本（dict.moe-revised@2026.12.19） | 我们做的主题、字体、读法包、词典 | 照旧 | 第 1 段：4 个地址里 3 个能用，这次连不上的：gcore.jsdelivr.net；第 2 段：4 个地址里 3 个能用，这次连不上的：gcore.jsdelivr.net；21.8 MB，分 2 段，大小、指纹都对得上（2026-12-19 下载核对过）；163909 条，每一条都解得开，抽查的词都查得到（2026-12-19 下载核对过）；人工钥匙签过 |
+| ECDICT 英汉词典（dict.ecdict@2026.12.19） | 我们做的主题、字体、读法包、词典 | 照旧 | 4 个地址里 2 个能用，这次连不上的：cdn.jsdelivr.net、gcore.jsdelivr.net；7.7 MB，分 1 段，大小、指纹都对得上（2026-12-19 下载核对过）；248205 条，每一条都解得开，抽查的词都查得到（2026-12-19 下载核对过）；人工钥匙签过 |
+| 重編國語辭典修訂本（dict.moe-revised@2026.12.19） | 我们做的主题、字体、读法包、词典 | 照旧 | 第 1 段：4 个地址里 2 个能用，这次连不上的：cdn.jsdelivr.net、gcore.jsdelivr.net；第 2 段：4 个地址里 2 个能用，这次连不上的：cdn.jsdelivr.net、gcore.jsdelivr.net；21.8 MB，分 2 段，大小、指纹都对得上（2026-12-19 下载核对过）；163909 条，每一条都解得开，抽查的词都查得到（2026-12-19 下载核对过）；人工钥匙签过 |
 
 ## 读法包
 
@@ -73,10 +73,6 @@
 ## GitHub 上的插件
 
 没有找到打了 duban-plugin 标签的仓库。
-
-## 今天下架的
-
-- 英文维基文库（library.wikisource-en）：市场里不再显示——入口：拒绝访问（服务器回 403，可能要登录，或者拦着程序访问）
 
 ## 备注
 
@@ -99,12 +95,12 @@
 - fastly.jsdelivr.net：5
 - gcore.jsdelivr.net：5
 - zh.wikisource.org：3
+- ws-export.wmcloud.org：2
 - registry.thoriumreader.com：1
 - api.github.com：1
 - creativecommons.org：1
 - www.gutenberg.org：1
 - opds-test.pglaf.org：1
 - bookserver.archive.org：1
-- ws-export.wmcloud.org：1
 - catalog.feedbooks.com：1
 - standardebooks.org：1
