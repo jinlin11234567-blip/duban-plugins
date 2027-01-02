@@ -1,10 +1,10 @@
 # 插件机器人报告
 
-- 时间：2027-01-01T10:30:34Z
-- 清单编号（seq）：21
+- 时间：2027-01-02T09:47:14Z
+- 清单编号（seq）：22
 - 上架：29 个（主题 12、字体 2、书库 4、词典 2、读法包 9）
 - 这次：新上架 0、更新 0、下架 0、待人工看 0
-- 联网：35 个请求，1.2 MB，用时 40 秒
+- 联网：36 个请求，1.3 MB，用时 45 秒
 
 ## 各来源
 
@@ -21,7 +21,7 @@
 | 古腾堡计划（library.gutenberg） | 我们挑的书库 | 照旧 | 会连 *.gutenberg.org | 1 |
 | 古腾堡计划（新版书目）（library.gutenberg-opds2） | 我们挑的书库 | 照旧 | 会连 *.gutenberg.org、*.pglaf.org | 1 |
 | 互联网档案馆（library.internet-archive） | 我们挑的书库 | 没上 | 入口：连不上（网络错误） | 1 |
-| 英文维基文库（library.wikisource-en） | 我们挑的书库 | 照旧 | 会连 *.ws-export.wmcloud.org | 1 |
+| 英文维基文库（library.wikisource-en） | 我们挑的书库 | 照旧 | 会连 *.ws-export.wmcloud.org | 2 |
 | Feedbooks 公版书（library.feedbooks-pd） | 我们挑的书库 | 没上 | 入口：地址不存在了（404） | 1 |
 | Standard Ebooks（library.standard-ebooks） | 我们挑的书库 | 没上 | 入口：要登录（服务器回 401） | 1 |
 
@@ -95,12 +95,12 @@
 - fastly.jsdelivr.net：5
 - gcore.jsdelivr.net：5
 - zh.wikisource.org：3
+- ws-export.wmcloud.org：2
 - registry.thoriumreader.com：1
 - api.github.com：1
 - creativecommons.org：1
 - www.gutenberg.org：1
 - opds-test.pglaf.org：1
 - bookserver.archive.org：1
-- ws-export.wmcloud.org：1
 - catalog.feedbooks.com：1
 - standardebooks.org：1

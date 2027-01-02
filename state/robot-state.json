@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "seq": 21,
+  "seq": 22,
   "items": {
     "style.child": {
       "version": "2026.12.18",
@@ -46,7 +46,7 @@
       "lastProblem": "入口：连不上（网络错误）"
     },
     "library.wikisource-en": {
-      "fullCheckAt": "2026-12-26T03:31:21Z",
+      "fullCheckAt": "2027-01-02T09:47:14Z",
       "version": "2026.12.18",
       "contentHash": "7f9479f9b1d3b9bab0b1963a53a16722556ba725940feab14519b75c44b6830e",
       "sourceKind": "seed",
@@ -210,5 +210,5 @@
       "listedVersion": "2026.12.19"
     }
   },
-  "lastRun": "2027-01-01T10:30:34Z"
+  "lastRun": "2027-01-02T09:47:14Z"
 }
